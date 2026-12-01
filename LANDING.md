@@ -50,7 +50,7 @@ The first section's URL comes from `getSidebarTabs(source.getPageTree())` (the o
 
 ### The section overview hero
 
-Each section's root index page (`/NeuralNetworks/`, `/Library/`, `/Academy/`, `/Workshop/`) shows `SectionOverviewHero` instead of a title and body: the section icon in a rounded square filled with a faded tint of the accent, the section name below it, over the grid tinted to that accent. The sidebar still lists the section's contents.
+Each section's root index page (`/NeuralNetworks/`, `/Library/`, `/Academy/`, `/Workshop/`) shows `SectionOverviewHero` instead of a title and body: the section icon in a rounded square filled with a faded tint of the accent, the section name below it, over the grid tinted to that accent. The sidebar still lists the section's contents. On desktop (`lg`, where the sidebar shows) the hero is a fixed viewport height so it never scrolls and stays centred; on mobile it is at least a viewport tall.
 
 `app/(docs)/[...slug]/page.tsx` detects a root index page (`page.slugs.length === 1`), looks up the section's name + resolved icon from `getSidebarTabs` and its accent from `getSection` (`lib/sections.tsx`), and renders the hero with `full` (so the grid fills the whole content pane edge-to-edge) and with the TOC, breadcrumb and prev/next footer all disabled. The four `index.mdx` files carry only front matter (`hideToc: true`); their bodies are empty.
 

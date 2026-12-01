@@ -17,7 +17,9 @@ export function SectionOverviewHero({
 }) {
   return (
     <div
-      className="graph-grid flex min-h-[calc(100svh-3.5rem)] flex-1 flex-col items-center justify-center px-5 py-16 text-center"
+      // Mobile: at least a viewport tall (grows if needed). Desktop (lg, where the sidebar shows): a
+      // fixed viewport height so the overview never scrolls and stays centred.
+      className="graph-grid flex min-h-[calc(100svh-3.5rem)] flex-1 flex-col items-center justify-center px-5 py-16 text-center lg:h-[calc(100svh-3.5rem)] lg:min-h-0 lg:overflow-hidden"
       style={{ '--grid-accent': accent } as React.CSSProperties}
     >
       <div
