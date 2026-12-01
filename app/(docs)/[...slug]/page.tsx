@@ -40,7 +40,9 @@ export default async function Page(props: PageProps<'/[...slug]'>) {
   if (overview) {
     return (
       // `full` fills the whole content pane (no centred max-width column) so the grid is edge-to-edge;
-      // no TOC, breadcrumb or prev/next footer on the overview.
+      // no TOC, breadcrumb or prev/next footer on the overview. The article fills the scroll wrapper
+      // (flex-1, no padding) so the hero can centre against the real height instead of pinning to the
+      // top — on desktop the wrapper is a fixed viewport height, so the overview is one screen.
       <DocsPage
         full
         toc={[]}
@@ -48,7 +50,7 @@ export default async function Page(props: PageProps<'/[...slug]'>) {
         tableOfContentPopover={{ enabled: false }}
         footer={{ enabled: false }}
         breadcrumb={{ enabled: false }}
-        className="p-0"
+        className="flex-1 self-stretch p-0 md:h-full md:py-0"
       >
         <SectionOverviewHero name={overview.name} icon={overview.icon} accent={overview.accent} />
         <SectionAccent section={page.slugs[0]} />
