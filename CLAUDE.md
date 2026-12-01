@@ -22,7 +22,7 @@ Personal documentation site (notes, Jupyter notebooks, book notes on AI), served
 - **Docs layout:** the Fumadocs **spacious** layout (as on fumadocs.dev). It adds two pieces of the classic layout: the collapsed-sidebar pill and the `'normal'` TOC style.
 - **Styling:** Tailwind CSS 4, the Fumadocs `neutral` preset, the Inter font (`next/font`), #121212 dark background, subtle per-section accent colours.
 - **Search:** Orama static search. The index is exported to `/api/search.json`.
-- **Landing page:** `HomeLayout` with interactive figures ported from the fumadocs.dev landing (MIT, see "Landing page" below): a hand-written WebGL2 renderer (no three.js), Canvas2D, CSS keyframes. Extra dependencies: `motion` (springs, easing, reduced-motion hook), `world-atlas` + `topojson-client` (the globe's land, imported dynamically), `geist` (Geist Pixel, OFL). Fonts on the landing only: Geist Pixel (small machine text, as a local font from `geist/font/pixel/square`: loaded from Google Fonts, Turbopack warns on every build that it has no fallback metrics for it) and JetBrains Mono (the CRT's terminal, via `next/font/google`).
+- **Landing page:** `HomeLayout` with a single, non-scrolling viewport (see "Landing page" below): a graph-paper grid, the logo, tagline and buttons centred in it, a small footer. Plain server-rendered HTML/CSS, no canvas or client JS, no landing-only fonts or dependencies. The same grid, tinted per section, is reused on the section overview pages.
 - **Tooling:** TypeScript (strict) and Biome (lint + format). npm only.
 
 ## Commands
@@ -51,7 +51,7 @@ npm run check:parity      # after build: old MkDocs URLs exist, pages/folders = 
   - route handlers set `dynamic = 'force-static'`.
 - **URL parity with the old MkDocs site.** Docs are served at the site root (`baseUrl: '/'`), and folder and file names, including their case, are the URLs. Never rename content files or folders without adding redirects. `scripts/old-urls.txt` lists the URLs that must keep working. Redirects live in `scripts/write-redirects.mjs` (run by `npm run build` after `next build`): for a renamed prefix it writes a small forwarding page (meta refresh + JS that keeps `#anchor`) at every old path. `ZeroToHero/` → `NeuralNetworks/` and `Books/` → `Library/` were renamed this way; the old `/ZeroToHero/` itself goes to `/NeuralNetworks/Zero-To-Hero-Series/` (it used to be that page). Old `/notebooks/ZeroToHero/*.ipynb` download links are not redirected. Headings carry explicit MkDocs-style ids (`## Title [#id]`), so old `#anchor` links keep working too.
 - **Notebooks are never executed.** The converter only reads the saved outputs.
-- **Biome is limited by an allow-list** in `biome.jsonc` (JSONC, so it can carry comments). It also formats YAML and Markdown, so keep `content/`, `notebooks/`, `archive/`, `*.md` and `.github/` out of its scope. One scoped `overrides` entry relaxes four style rules for `components/landing/**` only (ported code; the comment there says why); never relax rules repo-wide.
+- **Biome is limited by an allow-list** in `biome.jsonc` (JSONC, so it can carry comments). It also formats YAML and Markdown, so keep `content/`, `notebooks/`, `archive/`, `*.md` and `.github/` out of its scope. Never relax rules repo-wide; if ported code ever needs a style exception again, scope it with an `overrides` entry.
 - **Read the versioned docs before using framework APIs:**
   - Next.js docs ship in `node_modules/next/dist/docs/` (see `AGENTS.md`).
   - Fumadocs: https://www.fumadocs.dev/docs, but trust the installed package source and types in `node_modules/fumadocs-*` when they differ.
@@ -61,10 +61,10 @@ npm run check:parity      # after build: old MkDocs URLs exist, pages/folders = 
 - **`content/docs/`** holds the docs content, with one root folder per sidebar section. Root folders show up in the section dropdown at the top of the sidebar.
   - `NeuralNetworks/` is "Neural Networks" (formerly `ZeroToHero/`, see URL parity). `index.mdx` is the section's "Contents"; the series "Overview" is `Zero-To-Hero-Series.mdx`. It contains `Micrograd/`, `Makemore-part1..5/`, `GPT-1/`, `GPT-2/`, `GPT-Tokenizer/` and `General-MISC/`, listed flat under the `---Zero to Hero Series---` separator.
   - `Library/` is "Library" (formerly `Books/`, see URL parity). It contains `AI-Engineering/`: `index.mdx` (the book's "Overview") and `(chapter-notes)/` (the chapters; the parentheses keep the folder out of the URL, so they stay at `/Library/AI-Engineering/chapter-1/`).
-  - `Academy/` is "Academy" (course notes). Its overview uses `CourseCards`/`CourseCard`. It contains `Agentic-AI/`, which has `notes/` (one page per module, from the old blog post) and `notebooks/<Category>/` (generated, plus a hand-written `index.mdx` per category).
+  - `Academy/` is "Academy" (course notes). It contains `Agentic-AI/`, which has `notes/` (one page per module, from the old blog post) and `notebooks/<Category>/` (generated, plus a hand-written `index.mdx` per category).
   - `Workshop/` is "Workshop" (software engineering). Its overview is a `Cards` list like Library's; no content yet.
 - **Sidebar pattern** (every section):
-  1. `index.mdx` (`title: "<Section> – Contents"`, `sidebarTitle: "Contents"`, `icon: List`) lists everything in the section, cards only (no intro text);
+  1. `index.mdx` (`title: "<Section> – Contents"`, `sidebarTitle: "Contents"`, `icon: List`, `hideToc: true`) is the section overview. Its body is empty: `app/(docs)/[...slug]/page.tsx` renders `SectionOverviewHero` (the section icon + name over the accent-tinted grid) for a root index page instead of the title and body. The sidebar lists the section's contents;
   2. then one separator with an icon per group (a book, a course, a series), e.g. `"---[Feather]AI Engineering---"`;
   3. under it, the group's overview page (no icon): `title: "<Group> – Overview"` with `sidebarTitle: "Overview"`;
   4. then the group's notes in collapsible folders.
@@ -98,17 +98,17 @@ npm run check:parity      # after build: old MkDocs URLs exist, pages/folders = 
 ## App code map
 
 - **Routes:**
-  - `app/(home)/` is the landing page. `layout.tsx` loads the landing fonts as variables on `.landing-surface`; `page.tsx` gathers the sections on the server (`getSidebarTabs` over `source.getPageTree()`, in dropdown order, plus `lib/sections.tsx`) and passes plain props to the components in `components/landing/`: hero, section board (`#intro`), CRT scene, footer.
+  - `app/(home)/` is the landing page. `layout.tsx` is the `HomeLayout` with a transparent-at-top navbar; `page.tsx` is the single-viewport landing (grid, logo, tagline, buttons, footer), server-rendered, using `getSidebarTabs` only to find the first section's URL. See "Landing page".
   - `app/(docs)/layout.tsx` is the spacious `DocsLayout` + `CollapsedSidebarControls`.
-  - `app/(docs)/[...slug]/page.tsx` is the docs pages: TOC style `'normal'`, TOC titles stripped of links, `SectionAccent`.
+  - `app/(docs)/[...slug]/page.tsx` is the docs pages: TOC style `'normal'`, TOC titles stripped of links, `SectionAccent`. For a section root index page (one slug segment) it renders `SectionOverviewHero` (icon + name over the accent-tinted grid, no TOC) instead of the title and MDX body.
   - `app/api/search.json/route.ts` builds the static search index.
 - **`app/global.css`:**
   - the theme, plus `@import "fumadocs-ui/css/generated/spacious.css"`;
-  - section colours (`--section-*`), the landing tokens (`--lp-*` on `.landing-surface`, exposed to Tailwind as `lp-*` colours), the landing cards' corner glows (`.landing-section-card`), the theme crossfade (`::view-transition-*`), wide table/image handling and the tweet card styles.
+  - section colours (`--section-*`), the `.graph-grid` background utility (used by the landing and the section overview hero, tinted via `--grid-accent`), the theme crossfade (`::view-transition-*`), wide table/image handling and the tweet card styles.
   - Fumadocs' `preset.css` does not include the spacious layout's classes. Any layout from `fumadocs-ui/css/generated/` that preset.css doesn't list needs the same import, otherwise its pages render unstyled.
 - **`lib/`:**
   - `source.ts`: loader, MDX options, `getDocumentTitle`.
-  - `sections.tsx`: dropdown icons, the `sections` map (accent colour + optional longer `landing` card text per root folder), `SectionAccent`.
+  - `sections.tsx`: dropdown icons (`resolveIcon`), the `sections` map (accent colour per root folder, used by `SectionAccent` and the overview hero), `SectionAccent`.
   - `layout.shared.tsx`: navbar title and links (add links here).
   - `shared.ts`: site name, URL, GitHub repo.
 - **`components/`:**
@@ -119,8 +119,9 @@ npm run check:parity      # after build: old MkDocs URLs exist, pages/folders = 
   - `mdx/github-repo.tsx`: `GithubRepo`, a repo card with stars/forks fetched at build time. If the fetch fails it renders without counts and never fails the build; it uses `GITHUB_TOKEN` when set.
   - `mdx/notebook-html-output.tsx`: `NotebookHtmlOutput`, a sandboxed (no scripts) auto-height iframe for `text/html` notebook outputs.
   - `collapsed-sidebar-controls.tsx`: the classic "open sidebar + search" pill.
-  - `landing/`: the landing page, see "Landing page" below.
-  - `site-footer.tsx`: `Copyright` (landing page only; the year comes from `current-year.tsx`, which updates in the browser). Docs pages end with a divider (`<hr>` in `app/(docs)/[...slug]/page.tsx`) instead.
+  - `github-icon.tsx`: the GitHub mark (lucide-react 1.x has no brand icons); used by the landing and its footer.
+  - `section-overview-hero.tsx`: `SectionOverviewHero`, the section overview's icon tile + name over the accent-tinted grid (rendered by the docs route, see "Routes").
+  - `site-footer.tsx`: `Copyright` (the landing footer in `app/(home)/page.tsx`; the year comes from `current-year.tsx`, which updates in the browser). Docs pages end with a divider (`<hr>` in `app/(docs)/[...slug]/page.tsx`) instead.
 - **Switching to navbar tabs instead of the dropdown:** change `fumadocs-ui/layouts/spacious` (+ `/page`) back to `fumadocs-ui/layouts/docs` and pass `tabMode="top"`. The collapsed-sidebar pill then becomes unnecessary, because the classic layout has its own.
 - **MDX components available in content:**
   - from Fumadocs: `Callout`, `Cards`/`Card`, `Accordions`/`Accordion`;
@@ -130,23 +131,11 @@ npm run check:parity      # after build: old MkDocs URLs exist, pages/folders = 
 ## Landing page
 
 - **Full write-up:** `LANDING.md`. The essentials follow.
-- **Where:** `components/landing/`, adapted from the fumadocs.dev landing (Fumadocs commit `55decd9`). Every ported file starts with a licence header; the MIT text is in `components/landing/LICENSE-fumadocs.txt`. The Fumadocs mascot, wordmark, copy and assets were not copied. The character, the mechanisms, the globe's shading and the CRT session are this site's own.
-  - `lib/`: `mesh.ts` (the WebGL2 renderer: instanced parts, shadow map, outline pass, 8×8 Bayer dither), `dither.ts`, `motion.ts` (the 120 bpm tick grid, `TICK` = 125 ms), `theme.ts` (`onTheme`, `cssRgb`, which converts `oklch()`/`hsl()`/`color-mix()` through a cached 1×1 canvas), `script.ts` (`mount`/`nearby`, clocks, pops), `cable.ts`, `status.ts` (a no-op stub: no status bar here).
-  - `ui/`: `chip.tsx` (the hero's section links), `github-icon.tsx`.
-  - `hero/`: `index.tsx` (text column, buttons, horizon line), `starfield.tsx` (static stars over the text column), `stage.tsx` (canvases, bubble, the Bangalore pin, section labels), `engine.ts` (boot on `BEAT_AT`, pointer sun, the moon and satellites, the pin, set on scroll via `ViewTimeline`), `scene.ts` (Earth, ring, moon, solar panel and star shaders; `orbiters()`: the first section is the moon, every other one a satellite), `earth.ts` (the land mask), `talk.ts` (speech bubbles).
-  - `character/`: `sprite.ts` (the pixel character as an ASCII grid), `paint.ts`.
-  - `sections/`: `board.tsx`, `engine.ts` (the entrance and cables), `stage.tsx` (the mechanism helpers), `mechanisms.tsx`.
-  - `start/`: the pinned scene of a Bondi-blue all-in-one computer (no Apple logo) running a macOS Terminal window (`index.tsx`, `stage.tsx`, `engine.ts`, `scene.ts` (the computer is a signed-distance shape there), `data.ts`).
-  - `footer/`: `wordmark.tsx` (falling glyphs), `footer.tsx` (GitHub, Website and Blog links; `lib/shared.ts` has the URLs).
-- **Tokens:** the engines read `--lp-*` from `.landing-surface` with `getComputedStyle`; never scope them with `:root:has(...)` as Fumadocs does. The accent (CRT numbers, the moon behind the hills) is `--lp-sun` = `--section-library`; highlights are `--lp-yellow` = `--section-workshop`. Fixed colours that are the same in both themes are tokens too: the Earth and its moon (`--lp-ocean*`, `--lp-land*`, `--lp-moon*`, `--lp-pin`) and the computer and its Terminal window (`--lp-mac-*`).
-- **Edit the content:**
-  - speech bubbles: `LINES` in `hero/talk.ts` (two lines each);
-  - the character: `SPRITE` in `character/sprite.ts` (`.` clear, `#` line, `w` lit, `:` half tone, `y` accent, `o` the laptop logo; eyes and glint positions below it);
-  - a section's mechanism: `mechanisms` in `sections/mechanisms.tsx`, keyed by folder name (96×40-cell stage, `choreograph` tracks on the tick grid);
-  - the CRT session: `start/data.ts`; its numbers are copied from the saved outputs of `notebooks/NeuralNetworks/Makemore-part5/Main-notebook-part-5.ipynb`. Any non-ASCII glyph it uses needs a hand-drawn path in `SHAPES` in `start/scene.ts`;
-  - the wordmark's grains: `GLYPHS` in `footer/wordmark.tsx`, only characters in Inter's loaded subsets (latin, greek);
-  - the pin: `HOME` (latitude, longitude) in `hero/engine.ts`, its label in `hero/stage.tsx`.
-- **Check by hand** on `npx serve out -l 4173` after changing it: light and dark, 375/768/1280/1440 px, reduced motion (DevTools → Rendering), and with WebGL off; no console errors (the mesh logs shader compile errors there).
+- **What it is:** a single, non-scrolling viewport in `app/(home)/page.tsx` (server component): the `.graph-grid` background, the logo (light/dark swap), the tagline from `appDescription` with "Artificial Intelligence" set apart, a button bar ("Start reading" → the first docs section's URL, "GitHub"), and a small footer (GitHub / Website / Blog links + `Copyright`). Plain HTML/CSS, no canvas, no client JS. `app/(home)/layout.tsx` is the `HomeLayout` with a transparent-at-top navbar — no landing-only fonts.
+- **The grid:** `.graph-grid` in `app/global.css` — straight 1px lines plus a solid dot at each intersection, all tinted through `--grid-accent` (two `color-mix` shades derive the line and dot; `--grid-cell` sets the square size, smaller below 768px). The landing uses the default neutral ink; a section overview page sets `--grid-accent` to its `--section-*` accent inline.
+- **Section overview hero:** `SectionOverviewHero` (`components/section-overview-hero.tsx`) — the section icon in a rounded square with a faded-accent fill, the section name below it, over the tinted grid. The docs route renders it for a root index page; the four `content/docs/<Section>/index.mdx` carry only front matter (`hideToc: true`) with empty bodies.
+- **The previous design** (a pixel-art hero, a section board of WebGL/CSS mechanisms, a WebGL CRT scene, a falling-sand wordmark footer, and the `--lp-*` tokens, `motion`/`world-atlas`/`topojson-client`/`geist` deps and landing-only fonts it needed) is in `archive/site-designs/pixel-art-landing/`, with a README on how to revive it.
+- **Check by hand** on `npx serve out -l 4173` after changing it: light and dark, 375/768/1280/1440 px. The grid is crisp and subtle in both themes with a sensible cell ratio on mobile; the landing is centred and fits one viewport (no scroll); each section overview shows its tinted grid, icon tile and name, with the sidebar still listing contents.
 
 ## Deployment
 
@@ -169,11 +158,7 @@ npm run check:parity      # after build: old MkDocs URLs exist, pages/folders = 
 ## Performance notes
 
 - **CSS selectors:** avoid `body:has(...)` / layout-wide `:has(...)` selectors. The browser re-checks them on every DOM change, and the TOC changes the DOM while scrolling. Emit small `<style>` rules from the component that knows the state instead (see `SectionAccent`, `CollapsedSidebarControls`).
-- **Landing figures** (keep these properties when changing them):
-  - each WebGL figure draws only when something changed (`invalidate()`), pauses off screen (`IntersectionObserver`), asks for a `low-power` context without antialiasing, renders at most 2 device px a dot and drops to 1 while the GPU lags;
-  - scripts are created about a screen before they're reached (`mount`/`nearby` in `lib/script.ts`); the board's mechanisms are CSS keyframes and pause off screen (`data-paused`);
-  - every figure has a still final state with reduced motion, and without WebGL the figure is simply absent (the text, links and buttons are real DOM);
-  - idle with the board on screen, no `requestAnimationFrame` runs. The hero draws every frame while visible (the moon and satellites move).
+- **Landing:** the landing and the section overview hero are static HTML with a pure-CSS grid background — no canvas, no client JS, no `requestAnimationFrame`, no animation. Keep `.graph-grid` a plain background (no `:has()`, no per-frame work).
 - **Judge speed on the export:** use `npm run build && npx serve out -l 4173`, not `npm run dev`.
 
 ## How to add a page
@@ -190,8 +175,8 @@ A new sub-folder needs its own `meta.json` (`title`, `pages`) and must be listed
 ## How to add a section
 
 1. Create `content/docs/<Section>/meta.json` with `"root": true`, `title`, `description`, `icon` and `pages`, and add the folder to the root `content/docs/meta.json` (dropdown order).
-2. In `lib/sections.tsx`, add the Lucide icon to `sectionIcons` and add the folder name to `sections` with its `accent` colour (used by `SectionAccent` and the landing card) and, optionally, a longer `landing` description for the landing card (otherwise the meta.json `description` is used). In `app/global.css`, define the `--section-*` colour (light and dark) and its `[data-section-icon]` rule.
-3. Optionally add a navbar link in `lib/layout.shared.tsx`. On the landing page the section appears automatically: a board card (1 column on phones, 2 from `md`, 3 from `xl` when the count is odd) with the fallback mechanism until it gets its own in `components/landing/sections/mechanisms.tsx`, a satellite round the hero's globe with solar panels in its accent (the first section is the moon; up to 8 are tinted).
+2. In `lib/sections.tsx`, add the Lucide icon to `sectionIcons` and add the folder name to `sections` with its `accent` colour (used by `SectionAccent` and the section overview hero). In `app/global.css`, define the `--section-*` colour (light and dark) and its `[data-section-icon]` rule.
+3. Optionally add a navbar link in `lib/layout.shared.tsx`. The section's overview page gets its tinted-grid hero automatically (icon + name, from the root `meta.json` and the `accent`).
 
 The build fails with "Unknown icon" if the `meta.json` icon is missing from `sectionIcons`. The MDX `<Icon>` component has its own short list in `components/mdx/icon.tsx`.
 

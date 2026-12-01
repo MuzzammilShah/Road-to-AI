@@ -47,23 +47,6 @@
       "tailwindDirectives": true
     }
   },
-  "overrides": [
-    {
-      // components/landing/ is ported from the Fumadocs landing (see its LICENSE-fumadocs.txt) and
-      // keeps that code's style so it can be compared with the original: non-null assertions on
-      // lookups it knows succeed, assignments and commas in expressions. `gl.useProgram()` and
-      // similar WebGL calls are not React hooks, but their `use` prefix trips the hook rule.
-      "includes": ["components/landing/**"],
-      "linter": {
-        "rules": {
-          "style": { "noNonNullAssertion": "off" },
-          "suspicious": { "noAssignInExpressions": "off" },
-          "complexity": { "noCommaOperator": "off" },
-          "correctness": { "useHookAtTopLevel": "off" }
-        }
-      }
-    }
-  ],
   "assist": {
     "actions": {
       "source": {

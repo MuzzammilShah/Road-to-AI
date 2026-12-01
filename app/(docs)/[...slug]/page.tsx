@@ -1,14 +1,31 @@
+import { getSidebarTabs } from 'fumadocs-ui/components/sidebar/tabs';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/spacious/page';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import { tocWithoutLinks } from '@/components/mdx/heading';
-import { SectionAccent } from '@/lib/sections';
+import { SectionOverviewHero } from '@/components/section-overview-hero';
+import { getSection, SectionAccent } from '@/lib/sections';
 import { getDocumentTitle, source } from '@/lib/source';
 
 // Required catch-all at the site root: it never matches `/`, which is the landing page.
 export const dynamicParams = false;
+
+/** The section overview is a root index page: one slug segment, e.g. `/NeuralNetworks`. */
+function sectionOverview(section: string) {
+  // Identity transform keeps the plain resolved icon instead of the dropdown's wrapper.
+  const tab = getSidebarTabs(source.getPageTree(), { transform: (t) => t }).find(
+    (t) => t.url === `/${section}`,
+  );
+  const accent = getSection(section)?.accent;
+  if (!tab || !accent) return undefined;
+  return {
+    name: typeof tab.title === 'string' ? tab.title : section,
+    icon: tab.icon,
+    accent,
+  };
+}
 
 export default async function Page(props: PageProps<'/[...slug]'>) {
   const params = await props.params;
@@ -16,6 +33,22 @@ export default async function Page(props: PageProps<'/[...slug]'>) {
   if (!page) notFound();
 
   const MDX = page.data.body;
+  // A section's "Contents" index page gets the overview hero instead of the title/body; the sidebar
+  // still lists its contents.
+  const overview = page.slugs.length === 1 ? sectionOverview(page.slugs[0]) : undefined;
+
+  if (overview) {
+    return (
+      <DocsPage
+        toc={[]}
+        tableOfContent={{ enabled: false }}
+        tableOfContentPopover={{ enabled: false }}
+      >
+        <SectionOverviewHero name={overview.name} icon={overview.icon} accent={overview.accent} />
+        <SectionAccent section={page.slugs[0]} />
+      </DocsPage>
+    );
+  }
 
   return (
     <DocsPage
