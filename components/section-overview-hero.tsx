@@ -17,7 +17,7 @@ export function SectionOverviewHero({
 }) {
   return (
     <div
-      className="graph-grid -mx-4 -my-8 flex min-h-[60vh] flex-col items-center justify-center rounded-none px-4 py-16 text-center sm:-mx-6 sm:px-6"
+      className="graph-grid flex min-h-[calc(100svh-3.5rem)] flex-1 flex-col items-center justify-center px-5 py-16 text-center"
       style={{ '--grid-accent': accent } as React.CSSProperties}
     >
       <div

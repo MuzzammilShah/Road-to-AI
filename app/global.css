@@ -53,8 +53,8 @@
 .graph-grid {
   --grid-accent: var(--color-fd-foreground);
   --grid-cell: 2.25rem;
-  --grid-line: color-mix(in srgb, var(--grid-accent) 9%, transparent);
-  --grid-dot: color-mix(in srgb, var(--grid-accent) 22%, transparent);
+  --grid-line: color-mix(in srgb, var(--grid-accent) 5.5%, transparent);
+  --grid-dot: color-mix(in srgb, var(--grid-accent) 14%, transparent);
   background-color: var(--color-fd-background);
   background-image:
     radial-gradient(circle at center, var(--grid-dot) 1px, transparent 1.4px),
@@ -70,8 +70,8 @@
 }
 
 .dark .graph-grid {
-  --grid-line: color-mix(in srgb, var(--grid-accent) 11%, transparent);
-  --grid-dot: color-mix(in srgb, var(--grid-accent) 26%, transparent);
+  --grid-line: color-mix(in srgb, var(--grid-accent) 7%, transparent);
+  --grid-dot: color-mix(in srgb, var(--grid-accent) 18%, transparent);
 }
 
 @media (max-width: 767px) {

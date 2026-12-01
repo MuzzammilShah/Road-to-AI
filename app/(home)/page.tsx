@@ -23,10 +23,10 @@ const footerLink =
 export default function HomePage() {
   const first = firstSectionUrl();
   return (
-    // One viewport: the grid fills the space under the h-14 navbar; the content centres in it and the
-    // footer sits at the bottom. No scroll.
-    <main className="graph-grid flex min-h-[calc(100svh-3.5rem)] flex-col">
-      <div className="flex flex-1 flex-col items-center justify-center px-4 text-center">
+    // One viewport under the h-14 navbar: the grid region centres the hero, and a plain footer strip
+    // sits below it so the grid reads as "ending" there. No scroll.
+    <main className="flex min-h-[calc(100svh-3.5rem)] flex-col">
+      <div className="graph-grid flex flex-1 flex-col items-center justify-center px-5 text-center">
         <h1 className="sr-only">Road to AI</h1>
         {/* logo: the dark-ink logo on light mode, the light logo in dark mode */}
         <Image
@@ -35,7 +35,7 @@ export default function HomePage() {
           width={999}
           height={250}
           priority
-          className="h-auto w-56 dark:hidden sm:w-72"
+          className="h-auto w-72 dark:hidden sm:w-[30rem]"
         />
         <Image
           src="/assets/images/black-bg-logo.png"
@@ -43,9 +43,9 @@ export default function HomePage() {
           width={999}
           height={250}
           priority
-          className="hidden h-auto w-56 dark:block sm:w-72"
+          className="hidden h-auto w-72 dark:block sm:w-[30rem]"
         />
-        <p className="mt-5 max-w-sm text-balance text-base text-fd-muted-foreground sm:text-lg">
+        <p className="mt-6 text-lg text-fd-muted-foreground sm:whitespace-nowrap sm:text-2xl">
           {before}
           {after !== undefined && (
             <>
@@ -54,16 +54,16 @@ export default function HomePage() {
             </>
           )}
         </p>
-        <div className="mt-7 inline-flex flex-wrap items-center justify-center gap-2 rounded-xl border border-fd-border/60 bg-fd-muted/40 p-1.5 backdrop-blur-sm">
+        <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-2 rounded-xl border border-fd-border/60 bg-fd-muted/40 p-1.5 backdrop-blur-sm">
           <Link
             href={first}
-            className="inline-flex h-10 items-center justify-center rounded-lg bg-fd-primary px-4 text-sm font-medium text-fd-primary-foreground transition-colors hover:bg-fd-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-ring"
+            className="inline-flex h-9 items-center justify-center rounded-lg bg-fd-primary px-3.5 text-sm font-medium text-fd-primary-foreground transition-colors hover:bg-fd-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-ring sm:h-11 sm:px-5 sm:text-base"
           >
             Start reading
           </Link>
           <a
             href={githubUrl}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-ring [&_svg]:size-4"
+            className="inline-flex h-9 items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-ring sm:h-11 sm:px-5 sm:text-base [&_svg]:size-4 sm:[&_svg]:size-5"
           >
             <GithubIcon />
             GitHub
@@ -71,30 +71,33 @@ export default function HomePage() {
         </div>
       </div>
 
-      <footer className="flex flex-col items-center justify-between gap-3 px-4 py-5 sm:flex-row sm:px-6">
-        <nav aria-label="Footer">
-          <ul className="-mx-2 flex flex-wrap items-center gap-x-1">
-            <li>
-              <a href={githubUrl} className={footerLink}>
-                <GithubIcon />
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href={websiteUrl} className={footerLink}>
-                Website
-                <ArrowUpRight aria-hidden />
-              </a>
-            </li>
-            <li>
-              <a href={blogUrl} className={footerLink}>
-                Blog
-                <ArrowUpRight aria-hidden />
-              </a>
-            </li>
-          </ul>
-        </nav>
-        <Copyright />
+      {/* Plain footer strip: the grid stops above it, so the links sit on a flat background. */}
+      <footer className="border-t border-fd-border bg-fd-background">
+        <div className="mx-auto flex w-full max-w-(--fd-layout-width) flex-col items-center justify-between gap-3 px-4 py-4 sm:flex-row sm:px-6">
+          <nav aria-label="Footer">
+            <ul className="-mx-2 flex flex-wrap items-center gap-x-1">
+              <li>
+                <a href={githubUrl} className={footerLink}>
+                  <GithubIcon />
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a href={websiteUrl} className={footerLink}>
+                  Website
+                  <ArrowUpRight aria-hidden />
+                </a>
+              </li>
+              <li>
+                <a href={blogUrl} className={footerLink}>
+                  Blog
+                  <ArrowUpRight aria-hidden />
+                </a>
+              </li>
+            </ul>
+          </nav>
+          <Copyright />
+        </div>
       </footer>
     </main>
   );

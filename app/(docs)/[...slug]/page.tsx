@@ -39,10 +39,16 @@ export default async function Page(props: PageProps<'/[...slug]'>) {
 
   if (overview) {
     return (
+      // `full` fills the whole content pane (no centred max-width column) so the grid is edge-to-edge;
+      // no TOC, breadcrumb or prev/next footer on the overview.
       <DocsPage
+        full
         toc={[]}
         tableOfContent={{ enabled: false }}
         tableOfContentPopover={{ enabled: false }}
+        footer={{ enabled: false }}
+        breadcrumb={{ enabled: false }}
+        className="p-0"
       >
         <SectionOverviewHero name={overview.name} icon={overview.icon} accent={overview.accent} />
         <SectionAccent section={page.slugs[0]} />

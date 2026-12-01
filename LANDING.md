@@ -43,16 +43,16 @@ Two `color-mix` tints (`--grid-line`, `--grid-dot`) derive the faint line and th
 
 `app/(home)/page.tsx` is a server component. It is a flex column that fills the viewport under the `h-14` navbar (`min-h-[calc(100svh-3.5rem)]`), with the grid as its background:
 
-- the centred block holds the logo (a light-ink logo in light mode, a light logo in dark mode, swapped with `dark:hidden`/`dark:block`), the tagline from `appDescription` with "Artificial Intelligence" set apart, and a button bar grouped on a faint translucent rounded panel: "Start reading" (primary, → the first docs section's URL) and "GitHub" (secondary);
-- the footer row holds the GitHub / Website / Blog links and the `Copyright`.
+- the grid region (`flex-1`) centres the hero: the logo (a light-ink logo in light mode, a light logo in dark mode, swapped with `dark:hidden`/`dark:block`), the tagline from `appDescription` with "Artificial Intelligence" set apart (one line from `sm` up), and a button bar grouped on a faint translucent rounded panel: "Start reading" (primary, → the first docs section's URL) and "GitHub" (secondary). The buttons are a little smaller on phones;
+- below the grid, a plain footer strip (its own `bg-fd-background` with a top border, so the grid reads as ending there) holds the GitHub / Website / Blog links and the `Copyright`.
 
-The first section's URL comes from `getSidebarTabs(source.getPageTree())` (the order of `content/docs/meta.json`). There is no scroll: the content and footer fit one viewport in both themes and down to 375px.
+The first section's URL comes from `getSidebarTabs(source.getPageTree())` (the order of `content/docs/meta.json`). There is no scroll: the hero and footer fit one viewport in both themes and down to 375px.
 
 ### The section overview hero
 
 Each section's root index page (`/NeuralNetworks/`, `/Library/`, `/Academy/`, `/Workshop/`) shows `SectionOverviewHero` instead of a title and body: the section icon in a rounded square filled with a faded tint of the accent, the section name below it, over the grid tinted to that accent. The sidebar still lists the section's contents.
 
-`app/(docs)/[...slug]/page.tsx` detects a root index page (`page.slugs.length === 1`), looks up the section's name + resolved icon from `getSidebarTabs` and its accent from `getSection` (`lib/sections.tsx`), and renders the hero with the TOC disabled. The four `index.mdx` files carry only front matter (`hideToc: true`); their bodies are empty.
+`app/(docs)/[...slug]/page.tsx` detects a root index page (`page.slugs.length === 1`), looks up the section's name + resolved icon from `getSidebarTabs` and its accent from `getSection` (`lib/sections.tsx`), and renders the hero with `full` (so the grid fills the whole content pane edge-to-edge) and with the TOC, breadcrumb and prev/next footer all disabled. The four `index.mdx` files carry only front matter (`hideToc: true`); their bodies are empty.
 
 ## Colours and fonts
 
