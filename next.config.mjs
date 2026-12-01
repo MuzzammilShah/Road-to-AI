@@ -14,6 +14,8 @@ const config = (phase) => ({
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,
+  // Pin agent-driven Next.js upgrades to security patches only (set by `next upgrade --agent=security`).
+  experimental: { agentUpgrade: 'security' },
 });
 
 export default (phase) => withMDX(config(phase));
