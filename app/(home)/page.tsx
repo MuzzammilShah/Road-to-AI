@@ -1,78 +1,104 @@
 import { getSidebarTabs } from 'fumadocs-ui/components/sidebar/tabs';
-import { LandingFooter } from '@/components/landing/footer/footer';
-import { Hero } from '@/components/landing/hero';
-import { Board } from '@/components/landing/sections/board';
-import { mechanismFor } from '@/components/landing/sections/mechanisms';
-import { Start } from '@/components/landing/start';
-import { cn } from '@/lib/cn';
-import { getSection } from '@/lib/sections';
+import { ArrowUpRight } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { GithubIcon } from '@/components/github-icon';
+import { Copyright } from '@/components/site-footer';
+import { appDescription, blogUrl, githubUrl, websiteUrl } from '@/lib/shared';
 import { source } from '@/lib/source';
 
-/** The sections (root folders) as in the sidebar dropdown, in the order of content/docs/meta.json. */
-function getLandingSections() {
-  // Identity transform: keep the plain icon instead of the dropdown's wrapper.
-  return getSidebarTabs(source.getPageTree(), { transform: (tab) => tab }).map((tab) => {
-    const key = tab.url.split('/')[1];
-    const settings = getSection(key);
-    return {
-      ...tab,
-      key,
-      name: typeof tab.title === 'string' ? tab.title : key,
-      description: settings?.landing ?? tab.description,
-      accent: settings?.accent ?? 'var(--color-fd-primary)',
-    };
-  });
+/** the term of the site's description set apart */
+const KEY = 'Artificial Intelligence';
+const [before, after] = appDescription.split(KEY);
+
+/** the first docs section's URL (the order of content/docs/meta.json), for "Start reading" */
+function firstSectionUrl() {
+  const tabs = getSidebarTabs(source.getPageTree(), { transform: (tab) => tab });
+  return tabs[0]?.url ?? '/';
 }
 
+const footerLink =
+  'inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm text-fd-muted-foreground transition-colors hover:text-fd-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-ring [&_svg]:size-3.5';
+
 export default function HomePage() {
-  const sections = getLandingSections();
-  /** a section by folder for the closing call to action, the first without one */
-  const pick = (key?: string) => {
-    const section = key ? sections.find((s) => s.key === key) : sections[0];
-    return section && { title: section.name, url: section.url };
-  };
+  const first = firstSectionUrl();
   return (
-    <>
-      <Hero
-        sections={sections.map((section) => ({
-          title: section.title,
-          url: section.url,
-          icon: section.icon,
-          accent: section.accent,
-        }))}
-      />
-
-      {/* Section board: one card per root folder of the docs, each with its own mechanism. */}
-      <section
-        id="intro"
-        className={cn(
-          'mx-auto w-full scroll-mt-14 px-4 py-20 md:py-24',
-          // two columns of cards; three (when the count is odd) need a little more room
-          sections.length % 2 === 1 ? 'max-w-6xl' : 'max-w-5xl',
-        )}
-      >
-        <Board
-          header={
-            <h2 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">
-              Jump into any part of my journey
-            </h2>
-          }
-          sections={sections.map((section) => ({
-            key: section.key,
-            title: section.title,
-            name: section.name,
-            url: section.url,
-            description: section.description,
-            accent: section.accent,
-            icon: section.icon,
-            mechanism: mechanismFor(section.key),
-          }))}
+    // One viewport under the h-14 navbar: the grid region centres the hero, and a plain footer strip
+    // sits below it so the grid reads as "ending" there. No scroll.
+    <main className="flex min-h-[calc(100svh-3.5rem)] flex-col">
+      <div className="graph-grid flex flex-1 flex-col items-center justify-center px-5 text-center">
+        <h1 className="sr-only">Road to AI</h1>
+        {/* logo: the dark-ink logo on light mode, the light logo in dark mode */}
+        <Image
+          src="/assets/images/white-bg-logo.png"
+          alt="Road to AI"
+          width={999}
+          height={250}
+          priority
+          className="h-auto w-72 dark:hidden sm:w-[30rem]"
         />
-      </section>
+        <Image
+          src="/assets/images/black-bg-logo.png"
+          alt="Road to AI"
+          width={999}
+          height={250}
+          priority
+          className="hidden h-auto w-72 dark:block sm:w-[30rem]"
+        />
+        <p className="mt-6 text-lg text-fd-muted-foreground sm:whitespace-nowrap sm:text-2xl">
+          {before}
+          {after !== undefined && (
+            <>
+              <span className="font-semibold text-fd-foreground">{KEY}</span>
+              {after}
+            </>
+          )}
+        </p>
+        <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-2 rounded-xl border border-fd-border/60 bg-fd-muted/40 p-1.5 backdrop-blur-sm">
+          <Link
+            href={first}
+            className="inline-flex h-9 items-center justify-center rounded-lg bg-fd-primary px-3.5 text-sm font-medium text-fd-primary-foreground transition-colors hover:bg-fd-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-ring sm:h-11 sm:px-5 sm:text-base"
+          >
+            Start reading
+          </Link>
+          <a
+            href={githubUrl}
+            className="inline-flex h-9 items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-medium text-fd-foreground transition-colors hover:bg-fd-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-ring sm:h-11 sm:px-5 sm:text-base [&_svg]:size-4 sm:[&_svg]:size-5"
+          >
+            <GithubIcon />
+            GitHub
+          </a>
+        </div>
+      </div>
 
-      <Start start={pick('NeuralNetworks') ?? pick()} browse={pick('Library')} />
-
-      <LandingFooter />
-    </>
+      {/* Plain footer strip: the grid stops above it, so the links sit on a flat background. */}
+      <footer className="border-t border-fd-border bg-fd-background">
+        <div className="mx-auto flex w-full max-w-(--fd-layout-width) flex-col items-center justify-between gap-3 px-4 py-4 sm:flex-row sm:px-6">
+          <nav aria-label="Footer">
+            <ul className="-mx-2 flex flex-wrap items-center gap-x-1">
+              <li>
+                <a href={githubUrl} className={footerLink}>
+                  <GithubIcon />
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a href={websiteUrl} className={footerLink}>
+                  Website
+                  <ArrowUpRight aria-hidden />
+                </a>
+              </li>
+              <li>
+                <a href={blogUrl} className={footerLink}>
+                  Blog
+                  <ArrowUpRight aria-hidden />
+                </a>
+              </li>
+            </ul>
+          </nav>
+          <Copyright />
+        </div>
+      </footer>
+    </main>
   );
 }

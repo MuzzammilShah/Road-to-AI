@@ -1,0 +1,394 @@
+/*
+ * Landing-only CSS from app/global.css, cut when the pixel-art landing was archived (2026-12-01).
+ * These rules are NOT in the live stylesheet any more. To revive the pixel-art landing, paste them
+ * back into app/global.css (after the [data-section-icon] rules), restore the landing/ components and
+ * the home page/layout from this folder, and reinstall the deps (see README.md).
+ *
+ * Everything below depended on the `.landing-surface` wrapper class (set by the old
+ * app/(home)/layout.tsx) and on the --section-* tokens, which remain in app/global.css.
+ */
+
+/*
+ * Landing page tokens (components/landing/, adapted from the Fumadocs landing). Scoped to the home
+ * layout's `.landing-surface` class instead of Fumadocs' `:root:has(> body > .landing)`, which the
+ * performance rules forbid. The canvas engines read them with getComputedStyle(canvas), so
+ * inheriting from here is enough; `cssRgb()` in components/landing/lib/theme.ts converts the
+ * oklch()/hsl()/color-mix() values.
+ */
+.landing-surface {
+  --lp-paper: #ffffff;
+  --lp-paper-2: hsl(0, 0%, 98.5%);
+  --lp-ink: var(--color-fd-foreground);
+  --lp-ink-2: color-mix(in srgb, var(--lp-ink) 62%, transparent);
+  --lp-line: color-mix(in srgb, var(--lp-ink) 14%, transparent);
+  --lp-line-strong: color-mix(in srgb, var(--lp-ink) 80%, transparent);
+  /* the engines' accent (the globe's land, the CRT's numbers): the warm Library amber */
+  --lp-sun: var(--section-library);
+  --lp-orange: var(--section-library);
+  /* highlights (pushed sand grains, the text selection) */
+  --lp-yellow: var(--section-workshop);
+  /* ink on the yellow, the same dark in both themes */
+  --lp-on-yellow: #121212;
+
+  /* the hero's Earth, the same in both themes: oceans and land by day, then their night side; its
+     moon; the pin on Bangalore */
+  --lp-ocean: #1f4e9c;
+  --lp-ocean-night: #0f2856;
+  --lp-land: #2f8a3f;
+  --lp-land-night: #17482a;
+  --lp-moon: #d6d5cf;
+  --lp-moon-dark: #8a8984;
+  --lp-pin: #e5484d;
+
+  /* ---- the hero's pixel bedroom ----
+     A full day/night room: these are the NIGHT values (the default, and dark mode). Light mode
+     overrides them under `.light .landing-surface` below for a bright daytime room. Every object
+     references these semantic tokens, each with a base / shadow / highlight tone, lit from the
+     window and the desk lamp. */
+  /* surfaces */
+  --lp-room-wall: #22252c; /* back wall (lit) */
+  --lp-room-wall-sh: #191b20; /* wall in shadow / corners */
+  --lp-room-floor: #17181d; /* floor */
+  --lp-room-floor-hi: #202228; /* floor catching light */
+  --lp-room-rug: #2d3550; /* the rug */
+  --lp-room-rug-2: #3b4668; /* rug stripe */
+  --lp-room-line: #33363d; /* thin separators */
+  /* wood (bed frame, desk, shelf) */
+  --lp-room-wood: #5a4a3c;
+  --lp-room-wood-hi: #74604e;
+  --lp-room-wood-sh: #3e332a;
+  /* neutral metal / plastic (lamp, clock, mac stand) */
+  --lp-room-metal: #6b7079;
+  --lp-room-metal-hi: #9aa0a9;
+  --lp-room-metal-sh: #3a3d44;
+  /* soft furnishings (pillow, sheet, curtain) */
+  --lp-room-sheet: #2a4a86;
+  --lp-room-sheet-hi: #3a5fa8;
+  --lp-room-pillow: #c9ccd2;
+  --lp-room-curtain: #2b2f52;
+  --lp-room-curtain-hi: #3a3f6b;
+  /* the Macintosh body (beige CRT), its shadow + highlight */
+  --lp-room-mac: #d7d4cb;
+  --lp-room-mac-hi: #efece3;
+  --lp-room-mac-sh: #a9a69d;
+  --lp-room-screen: #10243f; /* the dark code screen */
+  /* syntax colours for the code on the screen */
+  --lp-code-blue: #4ea1e0;
+  --lp-code-yellow: #e6c45a;
+  --lp-code-green: #5fb48a;
+  --lp-code-dim: #3a5676;
+  /* the lamp's warm light */
+  --lp-room-glow: #ffd98a;
+  /* the city silhouette against the sky (night) */
+  --lp-city-night: #0b1d42;
+  --lp-city-night-hi: #16305c;
+  /* the day view outside the window (used by the day window layer, same in both themes) */
+  --lp-sky-day: #6fb3e6;
+  --lp-sky-day-2: #cbe6f6;
+  --lp-sun-day: #ffd34d;
+  --lp-cloud: #f3f8fb;
+  --lp-city-day: #6a8196;
+  --lp-city-day-hi: #8398ab;
+
+  /* the pre-footer computer: a Bondi blue translucent shell, its pale front bezel, and the macOS
+     Terminal window on its screen (title bar, title, the three window buttons) */
+  --lp-mac-blue: #0aa0bf;
+  --lp-mac-blue-dark: #05627a;
+  --lp-mac-ice: #eef3f4;
+  --lp-mac-ice-dark: #a9bcc2;
+  --lp-mac-bar: #353535;
+  --lp-mac-bar-text: #a6a6a6;
+  --lp-mac-red: #ff5f57;
+  --lp-mac-yellow: #febc2e;
+  --lp-mac-green: #28c840;
+
+  /* layout: the h-14 navbar, no status bar on this site */
+  --lp-max: var(--fd-layout-width, 1400px);
+  --lp-gutter: 1rem;
+  --lp-section: 64px;
+  --lp-menu-h: 3.5rem;
+  --lp-status-h: 0px;
+
+  /* the landing's mono (JetBrains Mono, loaded in app/(home)/layout.tsx) for code and the CRT */
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  background-color: var(--lp-paper);
+}
+
+.dark .landing-surface {
+  --lp-paper: #121212;
+  --lp-paper-2: #191919;
+}
+
+/* Light mode turns the pixel room into a bright daytime room: light walls, lighter wood, daylight
+   on every surface. Only the Macintosh screen stays dark (the computer is on) and the lamp glow
+   stays warm. These override the night values above. */
+.light .landing-surface {
+  --lp-room-wall: #e7e2d6; /* warm off-white wall (lit) */
+  --lp-room-wall-sh: #d3ccbd; /* wall shadow / corners */
+  --lp-room-floor: #c9b79d; /* light wood floor */
+  --lp-room-floor-hi: #d8c8b0;
+  --lp-room-rug: #b7c2d8;
+  --lp-room-rug-2: #9fb0cf;
+  --lp-room-line: #c2bcaf;
+  --lp-room-wood: #b08a62;
+  --lp-room-wood-hi: #c7a57c;
+  --lp-room-wood-sh: #8a6a48;
+  --lp-room-metal: #aeb4bd;
+  --lp-room-metal-hi: #d3d7dd;
+  --lp-room-metal-sh: #808791;
+  --lp-room-sheet: #5a84c8;
+  --lp-room-sheet-hi: #7ba0db;
+  --lp-room-pillow: #f3f1ea;
+  --lp-room-curtain: #c3cbe0;
+  --lp-room-curtain-hi: #d7dcec;
+  --lp-room-mac: #e9e6dd;
+  --lp-room-mac-hi: #fbf9f2;
+  --lp-room-mac-sh: #c4c0b5;
+  /* code screen + syntax stay dark/bright (the monitor is on in both themes) */
+  --lp-city-night-hi: #16305c;
+}
+
+/* The pixel room's window shows a night view by default (and in dark mode) and a day view in light
+   mode. Both layers are in the SVG; CSS picks which is visible, so no JS and no layout shift. */
+.room-day {
+  display: none;
+}
+.light .room-day {
+  display: inline;
+}
+.light .room-night {
+  display: none;
+}
+
+/* ---- the room's ambient animation ----
+   Subtle, always-on loops while the hero is on screen. All on transform/opacity so the compositor
+   plays them. They pause when an ancestor has [data-room-paused] (set off screen), and are off
+   entirely under prefers-reduced-motion (the static frame stands in). */
+@media (prefers-reduced-motion: no-preference) {
+  /* lamp glow: a slow warm breathe */
+  .room-glow {
+    animation: room-glow 4s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes room-glow {
+    0%,
+    100% {
+      opacity: 0.85;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  /* code typing: each row fades in staggered, the block loops; the caret blinks */
+  .room-code-row {
+    animation: room-type 6s steps(1, end) infinite;
+  }
+  @keyframes room-type {
+    0% {
+      opacity: 0;
+    }
+    8%,
+    92% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  /* clouds drift slowly right */
+  .room-cloud {
+    animation: room-cloud 40s linear infinite;
+  }
+  @keyframes room-cloud {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(8px);
+    }
+  }
+
+  /* stars twinkle, each offset by its own delay */
+  .room-star {
+    animation: room-star 3s ease-in-out infinite;
+  }
+  @keyframes room-star {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  /* the plant leaves sway a touch */
+  .room-leaves {
+    animation: room-sway 7s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: bottom center;
+  }
+  @keyframes room-sway {
+    0%,
+    100% {
+      transform: rotate(-1.5deg);
+    }
+    50% {
+      transform: rotate(1.5deg);
+    }
+  }
+
+  /* steam rises from the mug and fades */
+  .room-steam {
+    animation: room-steam 3.5s ease-in infinite;
+    transform-box: fill-box;
+    transform-origin: bottom center;
+  }
+  @keyframes room-steam {
+    0% {
+      opacity: 0;
+      transform: translateY(2px) scaleY(0.4);
+    }
+    40% {
+      opacity: 0.5;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-4px) scaleY(1);
+    }
+  }
+
+  /* paused off screen */
+  [data-room-paused] .room-glow,
+  [data-room-paused] .room-code-row,
+  [data-room-paused] .room-cloud,
+  [data-room-paused] .room-star,
+  [data-room-paused] .room-leaves,
+  [data-room-paused] .room-steam {
+    animation-play-state: paused;
+  }
+}
+
+@media (min-width: 768px) {
+  .landing-surface {
+    --lp-section: 80px;
+  }
+}
+
+@theme inline {
+  --color-lp-paper: var(--lp-paper);
+  --color-lp-paper-2: var(--lp-paper-2);
+  --color-lp-ink: var(--lp-ink);
+  --color-lp-ink-2: var(--lp-ink-2);
+  --color-lp-line: var(--lp-line);
+  --color-lp-line-strong: var(--lp-line-strong);
+  --color-lp-orange: var(--lp-orange);
+  --color-lp-sun: var(--lp-sun);
+  --color-lp-yellow: var(--lp-yellow);
+  --color-lp-on-yellow: var(--lp-on-yellow);
+  /* the machine's voice (Geist Pixel): small machine text only, never headings or body */
+  --font-pixel: var(--font-geist-pixel-square), ui-sans-serif, system-ui, sans-serif;
+  --text-pixel: 13.16px;
+  --text-pixel--line-height: 1rem;
+  --animate-lp-caret: lp-caret 1s steps(1, end) infinite;
+  /* a star in the hero's text column dims for a tick now and then (components/landing/hero/starfield.tsx) */
+  --animate-lp-twinkle: lp-twinkle 3s steps(1, end) infinite;
+
+  @keyframes lp-twinkle {
+    92% {
+      opacity: 0.2;
+    }
+    96% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes lp-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+/* The default light card grey reads too dark on the white landing surface. */
+:root:not(.dark) .landing-cards {
+  --color-fd-card: hsl(0, 0%, 98.5%);
+}
+
+/*
+ * Landing section cards: `--card-accent` (the section colour) is set inline per card. On hover and
+ * keyboard focus, soft glows fill the top-left and bottom-right corners.
+ */
+.landing-section-card {
+  --card-glow: color-mix(in oklab, var(--card-accent) 18%, transparent);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: border-color 300ms ease;
+}
+
+.dark .landing-section-card {
+  --card-glow: color-mix(in oklab, var(--card-accent) 16%, transparent);
+}
+
+.landing-section-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 0 0, var(--card-glow), transparent 60%),
+    radial-gradient(circle at 100% 100%, var(--card-glow), transparent 60%);
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+.landing-section-card:hover,
+.landing-section-card:focus-visible {
+  border-color: color-mix(in oklab, var(--card-accent) 45%, var(--color-fd-border));
+}
+
+.landing-section-card:hover::before,
+.landing-section-card:focus-visible::before {
+  opacity: 1;
+}
+
+.landing-section-card:focus-visible {
+  outline: 2px solid var(--card-accent);
+  outline-offset: 2px;
+}
+
+.landing-section-card-icon {
+  background-color: color-mix(in oklab, var(--card-accent) 10%, transparent);
+  border-color: color-mix(in oklab, var(--card-accent) 25%, transparent);
+}
+
+.landing-section-card-arrow {
+  color: var(--color-fd-muted-foreground);
+  transition:
+    color 300ms ease,
+    translate 300ms ease;
+}
+
+.landing-section-card:hover .landing-section-card-arrow,
+.landing-section-card:focus-visible .landing-section-card-arrow {
+  color: var(--card-accent);
+  translate: 2px -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-section-card,
+  .landing-section-card::before,
+  .landing-section-card-arrow {
+    transition: none;
+  }
+
+  .landing-section-card:hover .landing-section-card-arrow,
+  .landing-section-card:focus-visible .landing-section-card-arrow {
+    translate: none;
+  }
+}

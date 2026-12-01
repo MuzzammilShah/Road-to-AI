@@ -38,28 +38,14 @@ export function resolveIcon(name: string | undefined) {
 
 /**
  * Per-section settings, by root folder (first URL segment):
- * - `accent`: colour variable from app/global.css (docs pages, landing card glows);
- * - `landing`: optional longer description for the landing card (falls back to the meta.json
- *   `description`, which stays short for the dropdown).
+ * - `accent`: colour variable from app/global.css. Used for each docs page's subtle primary colour
+ *   (SectionAccent) and the section overview hero's icon tile and tinted grid.
  */
-const sections: Record<string, { accent: string; landing?: string }> = {
-  NeuralNetworks: {
-    accent: 'var(--section-neural-networks)',
-    landing: 'Zero to Hero: Micrograd, Makemore, GPT-1, GPT-2, tokenizers and more.',
-  },
-  Library: {
-    accent: 'var(--section-library)',
-    landing: 'Notes from AI/ML books, starting with AI Engineering by Chip Huyen.',
-  },
-  Academy: {
-    accent: 'var(--section-academy)',
-    landing: 'Notes from AI/ML courses, starting with Agentic AI by DeepLearning.AI.',
-  },
-  Workshop: {
-    accent: 'var(--section-workshop)',
-    landing:
-      'Exploring the craft of software engineering, starting with software architecture and system design.',
-  },
+const sections: Record<string, { accent: string }> = {
+  NeuralNetworks: { accent: 'var(--section-neural-networks)' },
+  Library: { accent: 'var(--section-library)' },
+  Academy: { accent: 'var(--section-academy)' },
+  Workshop: { accent: 'var(--section-workshop)' },
 };
 
 export function getSection(folder: string | undefined) {

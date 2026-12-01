@@ -64,7 +64,7 @@ Then:
 | Images for pages | `public/assets/images/…` → referenced as `/assets/images/…` |
 | Section icons and colours | `lib/sections.tsx` + `app/global.css` |
 | Navbar links | `lib/layout.shared.tsx` |
-| Landing page | `app/(home)/page.tsx` (its data) and `components/landing/` (its figures, see section 12) |
+| Landing page | `app/(home)/page.tsx` (+ `.graph-grid` in `app/global.css`, see section 12) |
 | Deploy workflow | `.github/workflows/deploy.yml` |
 
 The four current sections, in dropdown order, are `NeuralNetworks/` ("Neural Networks"), `Library/` ("Library"), `Academy/` ("Academy", course notes) and `Workshop/` ("Workshop", software engineering).
@@ -225,16 +225,15 @@ import { Brain, LibraryBig, type LucideIcon, ScrollText } from 'lucide-react';
 
 const sectionIcons: Record<string, LucideIcon> = { Brain, LibraryBig, ScrollText };
 
-const sections: Record<string, { accent: string; landing?: string }> = {
-  NeuralNetworks: { accent: 'var(--section-neural-networks)', landing: 'Zero to Hero: …' },
-  Library: { accent: 'var(--section-library)', landing: 'Notes from AI/ML books, …' },
-  // key = folder name; `landing` is optional
-  Papers: { accent: 'var(--section-papers)', landing: 'Notes on research papers, starting with …' },
+const sections: Record<string, { accent: string }> = {
+  NeuralNetworks: { accent: 'var(--section-neural-networks)' },
+  Library: { accent: 'var(--section-library)' },
+  // key = folder name
+  Papers: { accent: 'var(--section-papers)' },
 };
 ```
 
-- `accent` colours the docs pages of the section, the glow on its landing card and the solar panels of its satellite round the landing's globe.
-- `landing` is the description on the landing card. Without it, the card uses the (shorter) `description` from meta.json.
+- `accent` colours the docs pages of the section (the subtle primary colour) and the section's overview hero: its icon tile and its tinted grid background.
 
 The build fails with "Unknown icon" if the `meta.json` icon isn't registered here.
 
@@ -260,7 +259,7 @@ In `oklch(lightness chroma hue)`, the last number is the hue: 268 is indigo (Neu
 
 **4. Optional:**
 - **Navbar link:** add `{ text: 'Papers', url: '/Papers/', icon: <ScrollText />, active: 'nested-url' }` to `links` in `lib/layout.shared.tsx`.
-- **Landing page:** nothing to do. It builds everything per section from the sidebar data (title, icon, link), in dropdown order: a card on the board and a satellite round the globe (the first section in the dropdown is the moon). Set `landing` in step 2 for a longer card description. The card shows a generic "page being written" animation until the section gets its own (section 12).
+- **Landing page:** nothing to do. The section's overview page (`/Papers/`) gets its tinted-grid hero automatically — the icon and name come from the root `meta.json`, the tint from the `accent` in step 2.
 
 ## 8. Writing MDX: cheat sheet
 
@@ -364,45 +363,24 @@ On GitHub, open the failed check on the PR → the red step shows the same messa
 
 ## 12. Change the landing page
 
-The landing page's figures live in `components/landing/`; [LANDING.md](LANDING.md) explains how each one works. They are adapted from the fumadocs.dev landing page (MIT licence: keep the header at the top of each ported file and `components/landing/LICENSE-fumadocs.txt`). Each part below is a constant in one file; change it, then run the checks and look at `/` in `npx serve out -l 4173`, in light and dark mode.
+The landing is one file, `app/(home)/page.tsx` (server-rendered, plain HTML/CSS). [LANDING.md](LANDING.md) is the full write-up. Change it, then run the checks and look at `/` in `npx serve out -l 4173`, in light and dark mode.
 
-**What the character says:** `LINES` in `components/landing/hero/talk.ts`, two short lines per bubble:
+**The logo:** the two `<Image>` tags (`/assets/images/white-bg-logo.png` for light mode, `black-bg-logo.png` for dark). Change the `w-56 sm:w-72` classes to resize it.
 
-```ts
-export const LINES = [
-  ['Welcome! These are my notes', 'on the road to AI :)'],
-  ['From micrograd to GPT-2,', 'built one step at a time.'],
-  // …
-];
-```
+**The tagline:** comes from `appDescription` in `lib/shared.ts`. The word set apart ("Artificial Intelligence") is the `KEY` constant at the top of `page.tsx`.
 
-He shows them in turn, then ends on the first one again.
+**The buttons:** "Start reading" links to the first docs section (dropdown order); "GitHub" uses `githubUrl`. Both are plain links in `page.tsx`.
 
-**The character himself:** the `SPRITE` grid in `components/landing/character/sprite.ts`, one string per row of 30 cells: `.` empty, `#` outline/dark, `w` light, `:` grey dither, `y` accent, `o` the laptop logo (flickers on the beat). Keep every row 30 characters long. Row 40 is where he sits; his eyes are the 4×3 cells inside each lens (`EYES` below the grid).
+**The footer links:** GitHub / Website / Blog in `page.tsx`; the addresses are in `lib/shared.ts` (`githubUrl`, `websiteUrl`, `blogUrl`).
 
-**A section's animation on its card:** `components/landing/sections/mechanisms.tsx`. Each section has a small pixel scene keyed by its folder name (`NeuralNetworks`, `Library`, …):
+**The grid background:** `.graph-grid` in `app/global.css`. `--grid-cell` sets the square size, `--grid-line` and `--grid-dot` the faintness; the landing uses the neutral default, a section overview page sets `--grid-accent` to its accent.
 
-```tsx
-const mechanisms = {
-  NeuralNetworks: () => <NeuralNetworksMechanism />,
-  // Papers: () => <PapersMechanism />,
-};
-```
-
-A section without an entry gets `FallbackMechanism` (a page whose lines type in). To make one, copy an existing mechanism: draw with `rect`/`frame`/`art` on the 96×40 grid, and time its parts with `choreograph(name, ticks, rest, tracks)`, where a tick is 125 ms and `rest` is the tick it ends on. Its readout (`states`) and spec label sit under it.
-
-**The computer's screen (a macOS Terminal window running a training loop):** `components/landing/start/data.ts`. The window's title (`TITLE`), the zsh prompt (`PROMPT`) and the "Last login" line are at the top of the file. The numbers are copied from the saved outputs of `notebooks/NeuralNetworks/Makemore-part5/Main-notebook-part-5.ipynb` (the notebook is never run). If you add a character outside plain ASCII, also draw it in `SHAPES` in `components/landing/start/scene.ts`, otherwise it shows as a space.
-
-**Where the pin on the globe points:** `HOME` in `components/landing/hero/engine.ts` (latitude and longitude in degrees, Bangalore now) and its label in `components/landing/hero/stage.tsx`.
-
-**The Earth's, the moon's and the computer's colours:** the `--lp-ocean*`, `--lp-land*`, `--lp-moon*` and `--lp-mac-*` tokens on `.landing-surface` in `app/global.css`. They are the same in both themes.
-
-**The links in the footer:** `components/landing/footer/footer.tsx`; the addresses are in `lib/shared.ts` (`githubUrl`, `websiteUrl`, `blogUrl`).
-
-**The footer wordmark's falling characters:** `GLYPHS` in `components/landing/footer/wordmark.tsx`. Use only characters the site's Inter font has (Latin and Greek); others would fall back to a different font.
+**The section overview hero** (`/NeuralNetworks/`, `/Library/`, …): `components/section-overview-hero.tsx` (the icon tile + name over the tinted grid), rendered by `app/(docs)/[...slug]/page.tsx` for a section's root index page. Its icon and name come from the root `meta.json`; its tint from the `accent` in `lib/sections.tsx`.
 
 **Things to keep:**
-- Colours come from the `--lp-*` tokens on `.landing-surface` in `app/global.css`; don't hard-code colours in the figures.
+- Colours come from the theme (`--color-fd-*`) and the `--section-*` tokens; don't hard-code colours.
 - Never add `:has(...)` selectors for the landing (see `CLAUDE.md`, performance notes).
-- Check with reduced motion too (Chrome DevTools → Rendering → "prefers-reduced-motion: reduce"): every figure must show a still, finished picture.
+- The landing must fit one viewport without scrolling, in both themes and down to 375px.
+
+> The previous pixel-art landing is archived under `archive/site-designs/pixel-art-landing/` (with a README on how to revive it).
 
