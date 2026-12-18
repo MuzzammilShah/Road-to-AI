@@ -68,7 +68,7 @@ The grid region is a `TorchGrid` (below), which adds `relative isolate overflow-
 
 **Content.** Elements with `data-torch` get `--torch-x/--torch-y` (the torch position relative to themselves); the grid gets `--torch-r` (radius) and `--torch-i` (0..1 intensity). Both effects live in `app/global.css`:
 - `.torch-text`: added to the tagline (`data-torch="text"`) only while the torch is lit. It paints the text with a radial gradient clipped to the glyphs (`background-clip: text`), from full ink under the torch to the usual muted grey. "Artificial Intelligence" is already full ink.
-- `.torch-logo`: an `aria-hidden` overlay on the logo (`data-torch="logo"`), filled with a gradient of the four section accents. It is masked to the logo's own shape (the PNG for the current theme, via `--torch-logo-light/-dark`) intersected with the torch circle, at `opacity: --torch-i × 0.85`. It is invisible at rest.
+- `.torch-logo`: an `aria-hidden` overlay on the logo (`data-torch="logo"`), filled with a gradient of neutral greys (mixes of the ink, the muted grey and the background), so the lit part of the logo reads as a soft grey sheen, in keeping with the monochrome theme. It is masked to the logo's own shape (the PNG for the current theme, via `--torch-logo-light/-dark`) intersected with the torch circle, at `opacity: --torch-i × 0.85`. It is invisible at rest.
 
 **Input.**
 - Mouse and pen use pointer events on the grid region; they bubble from the content, so the torch keeps going over the logo and buttons.
@@ -108,4 +108,4 @@ On `npx serve out -l 4173` after a `npm run build`:
 ## History
 
 - **2026-12-01:** replaced the pixel-art landing (archived) with this minimal graph-paper design, and gave the section overview pages the matching tinted-grid hero in place of their content-listing cards.
-- **2026-12-18:** added the torch: an interactive liquid-lens light over the landing grid, with the tagline darkening and the logo tinting under it (landing only; the section overviews stay static).
+- **2026-12-18:** added the torch: an interactive liquid-lens light over the landing grid, with the tagline darkening and the logo turning shades of grey under it (a first try tinted the logo with the four section accents; the owner preferred neutral greys) (landing only; the section overviews stay static).

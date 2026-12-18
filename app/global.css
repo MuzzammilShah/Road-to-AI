@@ -105,7 +105,7 @@
 }
 
 /*
- * `.torch-logo`: an overlay on the logo, filled with the section accents and masked to the logo's
+ * `.torch-logo`: an overlay on the logo, filled with shades of grey and masked to the logo's
  * own shape (`--torch-logo-light` / `--torch-logo-dark`, set inline) intersected with the torch
  * circle. Invisible while the torch is off (`--torch-i` unset is 0).
  */
@@ -120,12 +120,14 @@
   position: absolute;
   inset: 0;
   opacity: calc(var(--torch-i, 0) * 0.85);
+  /* a few neutral shades between the ink and the muted grey, so the lit logo reads as a soft grey
+     sheen (like the tagline, but the other way: the logo is already full ink) */
   background-image: linear-gradient(
     90deg,
-    var(--section-neural-networks),
-    var(--section-library),
-    var(--section-academy),
-    var(--section-workshop)
+    color-mix(in oklab, var(--color-fd-foreground) 35%, var(--color-fd-muted-foreground)),
+    var(--color-fd-muted-foreground),
+    color-mix(in oklab, var(--color-fd-foreground) 55%, var(--color-fd-muted-foreground)),
+    color-mix(in oklab, var(--color-fd-muted-foreground) 75%, var(--color-fd-background))
   );
   mask-image: var(--torch-logo-light), var(--torch-spot);
   mask-size: 100% 100%;
