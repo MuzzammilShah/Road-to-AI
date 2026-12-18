@@ -2,6 +2,7 @@ import { loader } from 'fumadocs-core/source';
 import { metaSchema, pageSchema } from 'fumadocs-core/source/schema';
 import { applyMdxPreset } from 'fumadocs-mdx/config';
 import { defineDocs } from 'fumadocs-mdx/macro';
+import { createElement, isValidElement, type ReactNode } from 'react';
 import { z } from 'zod';
 import { resolveIcon } from './sections';
 import { docsRoute } from './shared';
@@ -51,15 +52,38 @@ export const source = loader({
         },
       },
     },
+    {
+      // Sidebar separators: `---Label---` is a heading (small caps, `.sidebar-heading` in
+      // app/global.css) and a bare `---` a thin divider line (`.sidebar-divider`). The spacious
+      // layout renders both as a plain <p> with no hook for styling, hence the wrapper element.
+      name: 'sidebar-separators',
+      transformPageTree: {
+        separator(node) {
+          return {
+            ...node,
+            name: node.name
+              ? createElement('span', { className: 'sidebar-heading' }, node.name)
+              : createElement('span', { className: 'sidebar-divider', 'aria-hidden': true }),
+          };
+        },
+      },
+    },
   ],
 });
+
+/** Text of a sidebar label: a plain string, or the text inside the separator wrapper above. */
+function labelText(name: ReactNode): string | undefined {
+  if (typeof name === 'string') return name;
+  if (isValidElement<{ children?: ReactNode }>(name)) return labelText(name.props.children);
+}
 
 type Page = ReturnType<typeof source.getPages>[number];
 type Node = ReturnType<typeof source.getPageTree>['children'][number];
 
 /**
- * Title for <title>: several pages share a nav label ("Lecture Notes", "Jupyter Notebook"), so those
- * get their sidebar context, e.g. "Lecture Notes (Set A) · Language Model-1".
+ * Title for <title>: a page whose title another page also has ("Set A · Notebook" in Language
+ * Model-1 and -2) gets its sidebar context: the separator above it and its folder, e.g.
+ * "Set A · Notebook (Notebooks) · Language Model-1". Unique titles are used as they are.
  */
 export function getDocumentTitle(page: Page): string {
   const title = page.data.title;
@@ -69,8 +93,7 @@ export function getDocumentTitle(page: Page): string {
   const find = (nodes: Node[], folder?: string): string | undefined => {
     let separator: string | undefined;
     for (const node of nodes) {
-      if (node.type === 'separator')
-        separator = typeof node.name === 'string' ? node.name : undefined;
+      if (node.type === 'separator') separator = labelText(node.name);
       else if (node.type === 'page' && node.url === page.url) {
         return [title, separator && `(${separator})`, folder && `· ${folder}`]
           .filter(Boolean)

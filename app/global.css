@@ -45,6 +45,22 @@
 }
 
 /*
+ * Sidebar separators (wrappers added by the `sidebar-separators` plugin in lib/source.ts): a group
+ * or heading label (`---Label---` in meta.json) in small caps, and a bare `---` as a thin line.
+ */
+.sidebar-heading {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sidebar-divider {
+  flex: 1;
+  height: 1px;
+  margin-block: 0.5rem 0.25rem;
+  background-color: var(--color-fd-border);
+}
+
+/*
  * Graph-paper grid background (the landing and the section overview pages). Straight 1px lines with a
  * solid dot at every intersection, all tinted by `--grid-accent`: a neutral ink on the landing, the
  * section's accent on a section overview page (set inline there). One `color-mix` tint per shade, so
