@@ -22,7 +22,7 @@ Personal documentation site (notes, Jupyter notebooks, book notes on AI), served
 - **Docs layout:** the Fumadocs **spacious** layout (as on fumadocs.dev). It adds two pieces of the classic layout: the collapsed-sidebar pill and the `'normal'` TOC style.
 - **Styling:** Tailwind CSS 4, the Fumadocs `neutral` preset, the Inter font (`next/font`), #121212 dark background, subtle per-section accent colours.
 - **Search:** Orama static search. The index is exported to `/api/search.json`.
-- **Landing page:** `HomeLayout` with a single, non-scrolling viewport (see "Landing page" below): a graph-paper grid, the logo, tagline and buttons centred in it, a small footer. Plain server-rendered HTML/CSS, no canvas or client JS, no landing-only fonts or dependencies. The same grid, tinted per section, is reused on the section overview pages.
+- **Landing page:** `HomeLayout` with a single, non-scrolling viewport (see "Landing page" below): a graph-paper grid, the logo, tagline and buttons centred in it, a small footer. Server-rendered HTML/CSS plus one small client component, the "torch" (`components/landing/torch-grid.tsx`): a light that follows the pointer or finger over the grid and bows the lines out like a liquid lens. No landing-only fonts or dependencies. The same grid, tinted per section and without the torch, is reused on the section overview pages.
 - **Tooling:** TypeScript (strict) and Biome (lint + format). npm only.
 
 ## Commands
@@ -120,6 +120,7 @@ npm run check:parity      # after build: old MkDocs URLs exist, pages/folders = 
   - `mdx/notebook-html-output.tsx`: `NotebookHtmlOutput`, a sandboxed (no scripts) auto-height iframe for `text/html` notebook outputs.
   - `collapsed-sidebar-controls.tsx`: the classic "open sidebar + search" pill.
   - `github-icon.tsx`: the GitHub mark (lucide-react 1.x has no brand icons); used by the landing and its footer.
+  - `landing/torch-grid.tsx`: `TorchGrid` (client), the landing's interactive grid (see "Landing page").
   - `section-overview-hero.tsx`: `SectionOverviewHero`, the section overview's icon tile + name over the accent-tinted grid (rendered by the docs route, see "Routes").
   - `site-footer.tsx`: `Copyright` (the landing footer in `app/(home)/page.tsx`; the year comes from `current-year.tsx`, which updates in the browser). Docs pages end with a divider (`<hr>` in `app/(docs)/[...slug]/page.tsx`) instead.
 - **Switching to navbar tabs instead of the dropdown:** change `fumadocs-ui/layouts/spacious` (+ `/page`) back to `fumadocs-ui/layouts/docs` and pass `tabMode="top"`. The collapsed-sidebar pill then becomes unnecessary, because the classic layout has its own.
@@ -131,11 +132,12 @@ npm run check:parity      # after build: old MkDocs URLs exist, pages/folders = 
 ## Landing page
 
 - **Full write-up:** `LANDING.md`. The essentials follow.
-- **What it is:** a single, non-scrolling viewport in `app/(home)/page.tsx` (server component): the `.graph-grid` background, the logo (light/dark swap), the tagline from `appDescription` with "Artificial Intelligence" set apart, a button bar ("Start reading" → the first docs section's URL, "GitHub"), and a small footer (GitHub / Website / Blog links + `Copyright`). Plain HTML/CSS, no canvas, no client JS. `app/(home)/layout.tsx` is the `HomeLayout` with a transparent-at-top navbar — no landing-only fonts.
+- **What it is:** a single, non-scrolling viewport in `app/(home)/page.tsx` (server component): the `.graph-grid` background, the logo (light/dark swap), the tagline from `appDescription` with "Artificial Intelligence" set apart, a button bar ("Start reading" → the first docs section's URL, "GitHub"), and a small footer (GitHub / Website / Blog links + `Copyright`). Server-rendered; the only client JS is the torch. `app/(home)/layout.tsx` is the `HomeLayout` with a transparent-at-top navbar — no landing-only fonts.
 - **The grid:** `.graph-grid` in `app/global.css` — straight 1px lines plus a solid dot at each intersection, all tinted through `--grid-accent` (two `color-mix` shades derive the line and dot; `--grid-cell` sets the square size, smaller below 768px). The landing uses the default neutral ink; a section overview page sets `--grid-accent` to its `--section-*` accent inline.
+- **The torch:** `TorchGrid` (`components/landing/torch-grid.tsx`, client) wraps the grid region. The CSS grid stays the base layer and is all you see at rest (the page is pixel-identical to the static design). A small canvas moves with the pointer and draws the lit, lens-bent grid, masked to a soft circle that crossfades into the CSS grid. A spring mesh of the grid crossings gives the wobble. `data-torch` elements get the torch position as CSS custom properties: the tagline (`data-torch="text"`, `.torch-text`) darkens to full ink, and a `.torch-logo` overlay tints the logo with the section accents, both clipped to the circle. Touch: it follows a finger while it is down. Reduced motion: light only, no lens. The tuning constants are at the top of the file.
 - **Section overview hero:** `SectionOverviewHero` (`components/section-overview-hero.tsx`) — the section icon in a rounded square with a faded-accent fill, the section name below it, over the tinted grid. The docs route renders it for a root index page; the four `content/docs/<Section>/index.mdx` carry only front matter (`hideToc: true`) with empty bodies.
 - **The previous design** (a pixel-art hero, a section board of WebGL/CSS mechanisms, a WebGL CRT scene, a falling-sand wordmark footer, and the `--lp-*` tokens, `motion`/`world-atlas`/`topojson-client`/`geist` deps and landing-only fonts it needed) is in `archive/site-designs/pixel-art-landing/`, with a README on how to revive it.
-- **Check by hand** on `npx serve out -l 4173` after changing it: light and dark, 375/768/1280/1440 px. The grid is crisp and subtle in both themes with a sensible cell ratio on mobile; the landing is centred and fits one viewport (no scroll); each section overview shows its tinted grid, icon tile and name, with the sidebar still listing contents.
+- **Check by hand** on `npx serve out -l 4173` after changing it: light and dark, 375/768/1280/1440 px. The grid is crisp and subtle in both themes with a sensible cell ratio on mobile; the landing is centred and fits one viewport (no scroll); the torch glides, bends and settles smoothly, with no seam at its rim, and also works on touch; each section overview shows its tinted grid, icon tile and name, with the sidebar still listing contents.
 
 ## Deployment
 
@@ -158,7 +160,7 @@ npm run check:parity      # after build: old MkDocs URLs exist, pages/folders = 
 ## Performance notes
 
 - **CSS selectors:** avoid `body:has(...)` / layout-wide `:has(...)` selectors. The browser re-checks them on every DOM change, and the TOC changes the DOM while scrolling. Emit small `<style>` rules from the component that knows the state instead (see `SectionAccent`, `CollapsedSidebarControls`).
-- **Landing:** the landing and the section overview hero are static HTML with a pure-CSS grid background — no canvas, no client JS, no `requestAnimationFrame`, no animation. Keep `.graph-grid` a plain background (no `:has()`, no per-frame work).
+- **Landing:** the section overview hero is static HTML on a pure-CSS grid. The landing adds only the torch: its `requestAnimationFrame` loop runs only while something moves (pointer active, springs not settled, fading) and stops once all is still, even while hovering. Its canvas is the torch's box, not the page, and it reads no layout per frame (offsets are cached on resize). Keep `.graph-grid` a plain background (no `:has()`, no per-frame work).
 - **Judge speed on the export:** use `npm run build && npx serve out -l 4173`, not `npm run dev`.
 
 ## How to add a page

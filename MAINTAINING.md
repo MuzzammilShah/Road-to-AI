@@ -363,9 +363,9 @@ On GitHub, open the failed check on the PR → the red step shows the same messa
 
 ## 12. Change the landing page
 
-The landing is one file, `app/(home)/page.tsx` (server-rendered, plain HTML/CSS). [LANDING.md](LANDING.md) is the full write-up. Change it, then run the checks and look at `/` in `npx serve out -l 4173`, in light and dark mode.
+The landing is `app/(home)/page.tsx` (server-rendered) plus the interactive grid, `components/landing/torch-grid.tsx`. [LANDING.md](LANDING.md) is the full write-up. Change it, then run the checks and look at `/` in `npx serve out -l 4173`, in light and dark mode.
 
-**The logo:** the two `<Image>` tags (`/assets/images/white-bg-logo.png` for light mode, `black-bg-logo.png` for dark). Change the `w-56 sm:w-72` classes to resize it.
+**The logo:** the two `<Image>` tags (`LOGO_LIGHT` = `/assets/images/white-bg-logo.png` for light mode, `LOGO_DARK` = `black-bg-logo.png` for dark). Change the `w-72 sm:w-[30rem]` classes on both to resize it; the torch's tint overlay next to them follows automatically.
 
 **The tagline:** comes from `appDescription` in `lib/shared.ts`. The word set apart ("Artificial Intelligence") is the `KEY` constant at the top of `page.tsx`.
 
@@ -374,6 +374,8 @@ The landing is one file, `app/(home)/page.tsx` (server-rendered, plain HTML/CSS)
 **The footer links:** GitHub / Website / Blog in `page.tsx`; the addresses are in `lib/shared.ts` (`githubUrl`, `websiteUrl`, `blogUrl`).
 
 **The grid background:** `.graph-grid` in `app/global.css`. `--grid-cell` sets the square size, `--grid-line` and `--grid-dot` the faintness; the landing uses the neutral default, a section overview page sets `--grid-accent` to its accent.
+
+**The torch** (the light that follows the pointer and bends the grid): `components/landing/torch-grid.tsx`. Its tuning constants are at the top of the file, all lengths in grid cells: `RADIUS` (size of the light), `LENS` and `SIGMA` (how far and how wide the lines bow), `GLIDE` and `FADE` (how quickly it follows and appears), `STIFFNESS`, `DAMPING` and `COUPLING` (how springy the wobble is), and `LIT` (how strong the lit lines and dots are, light and dark). The tagline and logo effects are `.torch-text` and `.torch-logo` in `app/global.css`. The logo tint's colours are the `linear-gradient` there (one colour instead: replace it with `var(--section-neural-networks)`). To turn the torch off, swap `<TorchGrid …>` back for a plain `<div …>` in `page.tsx`.
 
 **The section overview hero** (`/NeuralNetworks/`, `/Library/`, …): `components/section-overview-hero.tsx` (the icon tile + name over the tinted grid), rendered by `app/(docs)/[...slug]/page.tsx` for a section's root index page. Its icon and name come from the root `meta.json`; its tint from the `accent` in `lib/sections.tsx`.
 
