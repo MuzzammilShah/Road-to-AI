@@ -11,6 +11,12 @@ import { source } from '@/lib/source';
 /** the term of the site's description set apart */
 const KEY = 'Artificial Intelligence';
 const [before, after] = appDescription.split(KEY);
+/** on phones the tagline breaks on purpose before the word that leads into KEY:
+ * "Documenting My Journey" / "in Artificial Intelligence." */
+const lead = before.trimEnd();
+const cut = lead.lastIndexOf(' ');
+const firstLine = cut > 0 ? lead.slice(0, cut) : lead;
+const joiner = cut > 0 ? lead.slice(cut + 1) : '';
 
 const LOGO_LIGHT = '/assets/images/white-bg-logo.png';
 const LOGO_DARK = '/assets/images/black-bg-logo.png';
@@ -70,9 +76,13 @@ export default function HomePage() {
             data-torch="text"
             className="mt-6 text-lg text-fd-muted-foreground sm:whitespace-nowrap sm:text-2xl"
           >
-            {before}
-            {after !== undefined && (
+            {after === undefined ? (
+              before
+            ) : (
               <>
+                {firstLine}
+                {/* the phone line break; from sm up it is hidden and the space joins the line */}
+                <br className="sm:hidden" /> {joiner && `${joiner} `}
                 <span className="font-semibold text-fd-foreground">{KEY}</span>
                 {after}
               </>

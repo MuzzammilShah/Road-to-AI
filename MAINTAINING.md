@@ -367,7 +367,7 @@ The landing is `app/(home)/page.tsx` (server-rendered) plus the interactive grid
 
 **The logo:** the two `<Image>` tags (`LOGO_LIGHT` = `/assets/images/white-bg-logo.png` for light mode, `LOGO_DARK` = `black-bg-logo.png` for dark). Change the `w-72 sm:w-[30rem]` classes on both to resize it; the torch's tint overlay next to them follows automatically.
 
-**The tagline:** comes from `appDescription` in `lib/shared.ts`. The word set apart ("Artificial Intelligence") is the `KEY` constant at the top of `page.tsx`.
+**The tagline:** comes from `appDescription` in `lib/shared.ts`. The word set apart ("Artificial Intelligence") is the `KEY` constant at the top of `page.tsx`. On phones (below `sm`, 640px) the line breaks before the word just ahead of `KEY` ("Documenting My Journey" / "in Artificial Intelligence."); `firstLine` and `joiner` in `page.tsx` work that out from the text, so a new tagline keeps the same pattern.
 
 **The buttons:** "Start reading" links to the first docs section (dropdown order); "GitHub" uses `githubUrl`. Both are plain links in `page.tsx`.
 

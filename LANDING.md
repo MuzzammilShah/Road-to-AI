@@ -46,7 +46,7 @@ Two `color-mix` tints (`--grid-line`, `--grid-dot`) derive the faint line and th
 
 `app/(home)/page.tsx` is a server component. It is a flex column that fills the viewport under the `h-14` navbar (`min-h-[calc(100svh-3.5rem)]`), with the grid as its background:
 
-- the grid region (`flex-1`) centres the hero: the logo (a light-ink logo in light mode, a light logo in dark mode, swapped with `dark:hidden`/`dark:block`), the tagline from `appDescription` with "Artificial Intelligence" set apart (one line from `sm` up), and a button bar grouped on a faint translucent rounded panel: "Start reading" (primary, → the first docs section's URL) and "GitHub" (secondary). The buttons are a little smaller on phones;
+- the grid region (`flex-1`) centres the hero: the logo (a light-ink logo in light mode, a light logo in dark mode, swapped with `dark:hidden`/`dark:block`), the tagline from `appDescription` with "Artificial Intelligence" set apart (one line from `sm` up; below `sm` it breaks on purpose into "Documenting My Journey" / "in Artificial Intelligence.", via a `<br className="sm:hidden">` before the word that leads into the key term), and a button bar grouped on a faint translucent rounded panel: "Start reading" (primary, → the first docs section's URL) and "GitHub" (secondary). The buttons are a little smaller on phones;
 - below the grid, a plain footer strip (its own `bg-fd-background` with a top border, so the grid reads as ending there) holds the GitHub / Website / Blog links and the `Copyright`.
 
 The first section's URL comes from `getSidebarTabs(source.getPageTree())` (the order of `content/docs/meta.json`). There is no scroll: the hero and footer fit one viewport in both themes and down to 375px.
