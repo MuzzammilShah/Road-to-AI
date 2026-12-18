@@ -1,8 +1,4 @@
 {
   "title": "Agentic AI",
-  "pages": [
-    "index",
-    "notes",
-    "notebooks"
-  ]
+  "pages": ["index", "notes/1-introduction", "(module-2)", "(module-3)", "(module-4)", "(module-5)"]
 }

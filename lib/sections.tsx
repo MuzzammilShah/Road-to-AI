@@ -4,6 +4,8 @@ import {
   BookOpen,
   Bot,
   Brain,
+  ClipboardCheck,
+  Compass,
   Cpu,
   Feather,
   FileSearch,
@@ -15,7 +17,10 @@ import {
   List,
   type LucideIcon,
   MessageSquare,
+  Network,
   PenLine,
+  Plug,
+  Repeat,
   Rocket,
   Scissors,
   Sparkles,
@@ -35,7 +40,9 @@ import {
  * - units, neutral (`icon` in a unit folder's meta.json, or in a single-page unit's front matter):
  *   - Neural Networks: GitBranch, Type, Layers, Activity, Wrench, AudioWaveform, Sparkles, Scissors,
  *     Cpu, and MessageSquare / Telescope on the two talks;
- *   - Library (chapters are single pages): BookOpen, PenLine, FileSearch, Workflow.
+ *   - Library (chapters are single pages): BookOpen, PenLine, FileSearch, Workflow;
+ *   - Academy / Agentic AI modules: Compass (module 1, a single page), Repeat, Plug,
+ *     ClipboardCheck, Network.
  */
 const sectionIcons: Record<string, LucideIcon> = {
   // sections
@@ -66,6 +73,12 @@ const sectionIcons: Record<string, LucideIcon> = {
   PenLine,
   FileSearch,
   Workflow,
+  // units: Academy
+  Compass,
+  Repeat,
+  Plug,
+  ClipboardCheck,
+  Network,
 };
 
 export function resolveIcon(name: string | undefined) {

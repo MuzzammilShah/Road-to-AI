@@ -1,0 +1,13 @@
+{
+  "title": "2 · Reflection",
+  "icon": "Repeat",
+  "pages": [
+    "../notes/2-reflection",
+    "---Notebooks---",
+    "../notebooks/Reflection-Design-Pattern/index",
+    "../notebooks/Reflection-Design-Pattern/chart-generation-first-run",
+    "../notebooks/Reflection-Design-Pattern/chart-generation-full-workflow",
+    "../notebooks/Reflection-Design-Pattern/sql-query-generation",
+    "../notebooks/Reflection-Design-Pattern/graded-assignment"
+  ]
+}

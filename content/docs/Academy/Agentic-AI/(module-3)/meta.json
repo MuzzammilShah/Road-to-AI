@@ -1,0 +1,12 @@
+{
+  "title": "3 · Tool Use",
+  "icon": "Plug",
+  "pages": [
+    "../notes/3-tool-use",
+    "---Notebooks---",
+    "../notebooks/Tool-Use/index",
+    "../notebooks/Tool-Use/turning-functions-into-tools",
+    "../notebooks/Tool-Use/email-assistant-workflow",
+    "../notebooks/Tool-Use/graded-assignment"
+  ]
+}
