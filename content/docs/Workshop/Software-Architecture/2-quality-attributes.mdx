@@ -1,0 +1,234 @@
+---
+title: "Most Important Quality Attributes in Large-Scale Systems"
+sidebarTitle: "2 · Quality Attributes in Large-Scale Systems"
+icon: Gauge
+---
+
+-----
+
+## Performance [#performance]
+
+### The two most common performance metrics [#the-two-most-common-performance-metrics]
+
+- **Response time:** Time between a client sending a request and receiving a response.
+- **Throughput:** Amount of work/data processed by our system per unit of time.
+
+### Important Considerations when setting goals and analyzing the performance [#important-considerations-when-setting-goals-and-analyzing-the-performance]
+
+- **Proper measuring of Response time and Throughput**:
+	`Response Time = Processing Time + Waiting Time`
+	`Processing Time`: Time spent in our system actively process in the request and building/sending the response (Most engineers make the mistake of considering only this).
+	`Waiting Time`: Duration of time request/response spends inactively in our system. Usually that time is spent in transit in our network wires, switches and gateways or in our network or software queues waiting to be handled or sent to its destination.
+	
+	Additionally, turns out depending on the source, the term 'latency' is either used to define the Waiting time or the Response time as a whole too. So to avoid confusion: `Response Time -> End to End Latency` and `Waiting Time -> Latency`.
+	
+	Response time is an important metric when the request is in the critical path of a user interaction. Since normally users like to have their work to be done/processed very quickly (or more like they have very less patience for long response time).
+	
+	And while response time is important we shouldn't make that as the ultimate only priority, there is another one called **Throughput**. Because this actually determines how good our business services are.
+	
+	`Throughput` is another performance metric that is used to measure the ability to ingest and analyze large amounts of data at a given period of time. More data our system can ingest and analyze per unit of time, the higher the performance of our system.
+	
+	The formal definition for throughput can be in two ways:
+	- *Amount of **work performed** by our system per unit of time* (Measured in tasks/second).
+	- *Amount of **data processed** by our system per unit of time* (Measured in bits/second, Bytes/second, MBytes/second)
+
+- **Response time percentile distribution**:
+	Normally, we map this in a histogram where the x-axis is the 'Response Time (ms)' and y-axis is the 'Number of Requests'. So there maybe like 3 requests that had a response time of like 10ms. We use this chart and convert it into its percentile distribution, using the formula: *The "xth percentile" is the value below which the x% of the values can be found*.
+	
+	So if you look at the diagram chart below, the 20th percentile is at approx 10ms. So that means 20% of our user requests were all under 10ms of response time. Similarly for Median where 50% of our user requests were below 25ms of response time. But if you look at the tail end, we can see that about 20% of our users experience a very high response time. That is what we call *Tail Latency - The small percentage of response times from a system, that take the longest in comparison to the rest of the values.*
+	
+	![Performance Graph 1](/assets/images/workshop/software-architecture/2-quality-attributes/performance-1.png)
+	
+	So this helps us understand that we need to set response time goals wrt the percentile distribution and not just the direct average of all response time taken. The goal can be something like: "30ms at 95th percentile of response time" (so here we are leaving room for 5% to have it more than that), but bigger companies go more aggressive like "30ms at 99th percentile of response time" (here just that small 1% of jitter time provided).
+
+- **Performance degradation**:
+	This is the third consideration when it comes to measuring the performance of our system, it refers to both response time and throughput i.e. identifying the performance degradation point and how fast or steep this degradation is.
+	
+	The degradation point is that point in our performance graph where the performance is starting to get significantly worse as the load increases.
+    ![Performance Graph 2](/assets/images/workshop/software-architecture/2-quality-attributes/performance-2.png)
+	
+	There maybe many reasons for this, but the most common source are Potentially overly-utilized resources:
+	- High CPU utilization
+	- High Memory consumption
+	- Too many Connections/IO
+	- Message queue is at capacity.
+
+&nbsp;
+
+## Scalability [#scalability]
+
+### Definition [#definition]
+
+Scalability is the measure of a system's ability to handle a growing amount of work (like features, testing, fixing bugs, releases etc), in an easy and cost effective way, by adding resources (or engineers) to the system.
+
+### Types of Scalability [#types-of-scalability]
+
+![Types of Scalability](/assets/images/workshop/software-architecture/2-quality-attributes/scalability-1.png)
+
+1. **Vertical Scalability**: Adding resources or upgrading the existing resources on a single computer, to allow our system to handle higher traffic or load. Example: Increasing the server's capacity or the size of the database storage.
+	   Pros:
+		   - Any application can benefit from it.
+		   - No code changes are required.
+		   - The migration between different machine is very easy.
+	  Cons:
+		  - The scope of upgrade is limited (there is only a limit to how much more RAM or storage you can get for a single server)
+		  - We are locked to a centralized system which cannot provide: High Availability and Fault Tolerance (since at the end it's just THAT ONE server right, no matter how big)
+
+2. **Horizontal Scalability**: Adding more resources in a form of new instances running on different machines, to allow our system to handle traffic or load. Example: Add more number of servers or DB's connected together.
+	   Pros:
+		   - No limit on scalability.
+		   - It's easy to add/remove machines.
+		   - If designed correctly we get: High Availability and Fault Tolerance (since there is more than one server connected)
+	  Cons:
+		  - Initial code changes may be required.
+		  - Increased complexity and coordination overhead.
+
+3. **Organization Scalability**: Is increasing productivity while hiring more engineers into the team. 
+	   But this needs to be done and designed carefully since simply adding more people would degrade performance like people working on different things but within the same codebase, so conflicts, challenges during testing etc. Alternative to that is to split the main codebase into modules and make them work on features within that - still some overall friction but is much better. But the best one could be working on different 'Services' that are independent but communicate with each other - so services can be its own programming language too, should just ultimately work at the end for the system's goal.
+
+&nbsp;
+
+## Availability [#availability]
+
+### Definition and Importance [#definition-and-importance]
+
+The fraction of time/probability that our service is operationally functional and accessible to the user.
+
+This is important for both users and business. And especially for business as system downtime can lead to loss of revenue (if there is no service, there is no income) and loss of customers (who would instead naturally go to our competitors).
+
+### Formula [#formula]
+
+- **Uptime**: Time that our system is operationally functional and accessible to the user.
+- **Downtime**: Time that our system is unavailable to the user.
+- **Availability** (in %): `Uptime / (Entire time our system is running)` or `Uptime / (Uptime + Downtime)`
+
+Note: Sometimes 'Uptime' will be defined in percentage, thats essentially 'Availability' only.
+
+### Alternate Formula (Alt way to calculate or estimate Availability) [#alternate-formula-alt-way-to-calculate-or-estimate-availability]
+
+1. **MTBF (Mean Time Between Failures)**: Represents average time our system is operational.
+2. **MTTR (Mean Time To Recovery)**: Represents average time it takes to detect and recover from a failure i.e. Average downtime of our system.
+
+So keeping the above two terms in mind, the alternate formula is `Availability = MTBF / (MTBF + MTTR)`
+> Essentially the same as above, but this is more useful to give a *probability/estimation* rather than a *definitive measured value*.
+
+Now that formula does give us an important insight-
+	If we get 'MTTR' down to `0`, we essentially achieve `100%` availability. So, add that to Formula and we get - `Availablity (100%) = MTBF / (MTBF + MTTR (0)`. But MTTR cannot be `0` in real life practical applications.
+	So this essentially, it shows that *detectability* and *fast recovery* can help us achieve high availability (so thats definitely one way).
+
+### How much High Availability? [#how-much-high-availability]
+
+Okay this chart was pretty shocking if you look at the bigger picture.
+![Availability vs Downtime](/assets/images/workshop/software-architecture/2-quality-attributes/availability-1.png)
+
+Apparently in the industry, sometimes those Availability %s are referred to by the number of "nines" in their digits i.e. 99.9% (3 "nines"), 99.99% (4 "nines").
+
+&nbsp;
+
+## Fault Tolerance & High Availability [#fault-tolerance-high-availability]
+
+Now that we know what High Availability (HA) is and why it is important, it is also necessary for us to know what prevents us from getting HA out of the box and what measures/tactics we can use for achieving HA.
+
+### Sources of Failure for HA [#sources-of-failure-for-ha]
+
+Below are three general sources which prevents us from achieving HA:
+
+- **Human Errors**: Like pushing faulty config to prod, Running wrong command/script, Deploying incompletely tested new version of software.
+- **Software Errors**: Like long garbage collections, Out-of-memory exceptions, Null pointer exceptions or Segmentation faults (occurs when a program tries to access a restricted area of memory or write to read-only memory).
+- **Hardware Failures**: Like Servers/routers/storage devices breaking down, Power outages or Network failures.
+
+Now, failures will happen despite having improvements to our code, Review-Testing-Release processes or even performing regular maintenance of our hardware. And this is where **Fault Tolerance** comes in!
+
+### Fault Tolerance - Definition [#fault-tolerance-definition]
+
+Fault Tolerance enables our system to remain operational and available to the users ***despite*** failures within one or multiple of its components.
+
+### Fault Tolerance - Tactics [#fault-tolerance-tactics]
+
+Fault Tolerance revolves around 3 major tactics:
+- Failure Prevention
+- Failure Detection and Isolation
+- Recovery
+
+1. **Failure Prevention**: 
+   - To prevent our entire system from going down, eliminate any Single Point of Failure in our system.
+   - Examples of a Single Point of Failure can be:
+	   - One server where we're running our application.
+	   - Storing all our data on the one instance of our database that runs on a single computer.
+   - Best way to eliminate a single point of failure is through **Replication and Redundancy**.
+
+#### Replication and Redundancy- [#replication-and-redundancy-]
+
+**Examples and Types:**
+- They actually go hand in hand where instead of directing all of users traffic to a single server instance, we replicate those to have multiple instances running instead (this is called Spatial redundancy) so even if one fails, there are other instances available.
+- Similar for Database, rather than having all of those instances communicating to just one DB, we keep multiple replicas of it (each contain the same data), so even if one goes down, there are other DB available.
+- The above two examples are called ***Spatial Redundancy*** - Running replicas of our application on different computers.
+- There is another one called ***Time Redundancy*** - Repeating the same operation/request multiple times until we succeed/give up (This is essentially what we do while communicating via APIs).
+
+**Strategies:**
+There two types of strategies used extensively in the industry for different systems: Active-Active Architecture and Active-Passive Architecture.
+
+*Active-Active Architecture*: If we take above the database example, it means that requests go to all the replicas, which forces them to all be in sync with each other. So if one of the replicas goes down, then the other replicas can step in and take all the requests immediately.
+- Advantages: Load is spread among all replicas, Identical to horizontal scalability, Allows more traffic and Better performance.
+- Disadvantages: All the replicas are taking requests and Additional coordination is required to keep active replicas in sync.
+
+*Active-Passive Architecture*: Here we only have one primary instance or replica that takes all the requests, and the other passive replica(s) follow the primary replica by taking periodic snapshots of its state.
+- Advantages: Implementation is easier, There is a clear leader with up-to-date data and Rest of the replicas are just followers to it.
+- Disadvantages: Ability to scale our system is lost (oh boy) and All the requests still go to only one machine.
+
+
+2. **Failure Detection and Isolation**:
+	If we consider an application running as multiple instances on different computers, if one of the instances crashes because of software or hardware issues then we need the ability to detect that this instance is faulty and isolated from the rest of the group. This way we can take actions like stopping requests for going to this particular server.
+	
+	Typically, to detect such failures we need a separate system that acts as a monitoring service. The monitoring service can monitor the health of our instances by simply sending it period health check messages (**ping**). Or alternatively, it can listen to periodic messages called **heartbeat** that should come periodically from our healthy application instances.
+	
+	In either of those strategies, if the monitoring service does not hear from a particular server for a predefined duration of time it can assume that that server is no longer available.
+	
+	Now here ofcourse we might get false positives as well, maybe because of a network issue. But that is considered okay as long as there are no False Negatives where the system indeed is down but we aren't notified.
+	
+	Monitoring System Functions:
+	- Exchange of messages in the form of *pings and heartbeats* (as mentioned above).
+	- *Collect data about the number of errors each host gets per minute*. So if the error rate in one of the hosts is high, then it can interpret that as failure of the host.
+	- *Collect information about time taken for each host to respond*. If the time to respond to requests becomes long, it can decide that the host is slow.
+
+
+3. **Recovery**:
+	There are different actions we can take after detecting faulty instance/server:
+	- Stop sending traffic/workload to that host.
+	- Restart the host to make the problem go away.
+	- Rollback - going back to the version that was stable and correct (this is a much popular one and is applied in both databases and software application releases).
+
+&nbsp;
+
+## SLA, SLO, SLI [#sla-slo-sli]
+
+### Definitions and Summary [#definitions-and-summary]
+
+> This one had a lot of very interesting points, but I am sticking just to the essential summaries here.
+
+- Three important terms in designing a real-life system are:
+	- The Service Level Agreement (SLA)
+	- The Service Level Objectives (SLO)
+	- The Service Level Indicators (SLI)
+- SLA is a legal contract between a service provider and its customers.
+- SLA aggregates the most important SLOs that we promise our users.
+- SLIs are used to measure our compliance with those SLOs.
+
+> So, a SLA is a group of different SLOs. And Few/Most SLOs have SLIs set to them by the team.
+
+Four important considerations when defining SLOs:
+- Define the most important SLOs that our users care about and then find the SLIs based on those objectives (its recommended we don't make SLIs of each and every SLOs set - need to be very careful with what and how much is promised).
+- Commit to the bare minimum in terms of:
+	- Number of objectives
+	- Aggressiveness (Leaving a budget for error)
+- Have a recovery plan ahead of time to deal with situations of potential breach of SLOs (because part of setting SLAs with clients or with our client's clients is that if the conditions are not met, there are certain conditions triggered there as well including having to pay extra).
+
+### Real World Examples [#real-world-examples]
+
+- [AWS Service Level Agreements](https://aws.amazon.com/legal/service-level-agreements/?aws-sla-cards.sort-by=item.additionalFields.serviceNameLower&aws-sla-cards.sort-order=asc&awsf.tech-category-filter=*all)
+- [Google Cloud Platform SLAs](https://cloud.google.com/terms/sla)
+- [Microsoft Azure SLAs](https://azure.microsoft.com/en-us/support/legal/sla/)
+- [GitHub Enterprise SLAs](https://github.com/customer-terms/github-online-services-sla)
+- [Atlassian Products SLAs](https://support.atlassian.com/subscriptions-and-billing/docs/service-level-agreement-for-atlassian-cloud-products/)
+
+&nbsp;

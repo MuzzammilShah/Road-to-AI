@@ -3,7 +3,5 @@
   "description": "Exploring the craft of software engineering.",
   "icon": "Hammer",
   "root": true,
-  "pages": [
-    "index"
-  ]
+  "pages": ["index", "---[Building2]Software Architecture---", "...Software-Architecture"]
 }

@@ -1,0 +1,166 @@
+---
+title: "System Requirements and Architectural Drivers"
+sidebarTitle: "1 · System Requirements and Architectural Drivers"
+icon: ListChecks
+---
+
+-----
+
+## System Requirements [#system-requirements]
+
+### Introduction [#introduction]
+
+Requirements are a format description of what we need to build.
+
+When we are asked to build a new Method/Function in an existing application thats a whole lot simpler since we know what the input and output look like. We can even go backwards in the different layers above it like Method/Function -> Class -> Module -> Library -> Applications. But building/designing a large system is a whole lot bigger.
+
+System Design has a high level of ambiguity since the person providing the requirements may not be too technical. And we should also know that gathering those requirements is part of the solution too - because the client doesn't always know what they need i.e. they only generally know what problem they need solved.
+
+Which is why asking clarification questions become important here because large scale system cannot easily be changed, many engineers and months of work involved, Hardware/Software costs and more importantly, not delivering on time will cause irreversible damage to reputation of the brand.
+> Note: This is one of the factors tested in System Design interviews where they check if you gather requirements upfront or not.
+
+### Different types of requirements [#different-types-of-requirements]
+
+- **Features of the System aka Functional requirements**
+	- They describe the system behavior i.e. what "the system must do", they can be easily tied to the objective of our system. So if you image 'System' s a black box we determine what the User Actions and other events go as input into the 'System' what the Result/Outcome is the output.
+	- But its important to know, functional requirements do not determine the architecture as a whole, they simply dictate the functionality. But on the other hand, any architecture can achieve any feature.
+	- Example: Rapido app fucntionality. When ride is complete, the rider but pay the driver. So they system should charge the rider and credit it to the driver minus the platform fee.
+
+- **Quality Attributes aka Non-Functional requirements**
+	- These are the system properties that a 'system must have'. They vary depending on the system, but it includes: *Scalability, Availability, Reliability, Security, Performance etc.*
+	- The quality attributes dictate the software architecture of our system. Another way to look at this is that a Software architecture defines what different quality attributes it contains.
+
+- **System Constraints: Limitations and boundaries**
+	- These are other factors that may force us to make certain trade-offs and sacrifices in our system design, so they shift us towards making certain architectural decisions that we wouldn't have made if we didn't have those constraints. 
+	- They include: *Time constraints (Strict deadlines), Financial constraints (Limited budget) or even Staffing constraints (Small number of available engineers).*
+
+> The three above types of requirements are also sometimes called as **Architectural Drivers** because they essentially drive our architectural decisions from an infinite universe of possibilities towards one solution that satisfies our client's needs.
+
+&nbsp;
+
+## Feature Requirements - Step by Step process [#feature-requirements-step-by-step-process]
+
+### Some **powerful methods** of gathering feature/functional requirements [#some-powerful-methods-of-gathering-featurefunctional-requirements]
+
+- Use Cases: Situation/Scenario in which our system is used.
+- User Flows: A Step-by-Step / Graphical representation of each use case.
+
+### The Requirement Gathering Steps [#the-requirement-gathering-steps]
+
+1. Identify all the actors/users in our system.
+2. Capture and describe all the possible use-cases/scenarios.
+3. User Flow - Expand each use case through flow of events. Each event we capture the Actions and more important the input & output flow of data.
+
+**Unified Modeling Language (UML)** - The Standard for visualizing system design. Part of UML is where we have **Sequence Diagram** - Diagram that represents interactions between actors and objects.
+> In practice:
+> 
+> - UML diagrams are mostly used for software design.
+> - There isn't really a standard diagram which is used to represent software architecture at a higher level and UML is not strictly followed in the industry too.
+> - But Sequence diagrams are frequently used to represent interactions between different entities in the system and not just objects.
+
+![Sequence Graph](/assets/images/workshop/software-architecture/1-system-requirements/sequence-diagram.png)
+
+### Additional Notes [#additional-notes]
+
+There were two points I particularly wanted to note wrt Sequence diagrams is that:
+1. Data is not represented in this diagram (that will be noted in the future, but here we just purely see where the actions are between the different actors - Example used in the lecture was the rapido booking where driver needs to accept the rider and finally paying at the end of the ride).
+2. Keeping that above scenario in mind, the great benefit of capturing the interactions of actions between the actors in the User flow via the Sequence diagram is that we can use it as a reference to determine the different *API Calls* we need to design. And the data flowing between those actors and system are essentially the arguments that we add to our API Calls.
+
+&nbsp;
+
+## Quality Attributes/Non-Functional Requirements [#quality-attributesnon-functional-requirements]
+
+### Introduction [#introduction_1]
+
+As mentioned in the introduction, these type of requirements have a direct effect on the software architecture of the system we are building.
+
+Systems are frequently redesigned NOT because of functional requirements, but because the system as it stands:
+Isn't fast enough, Doesn't scale, Slow to develop, Hard to maintain or Not secure enough.
+
+So in most cases, after a major redesign, the system provides either equivalent or exactly the same functionalities as before. Therefore architecting our system in a way that provides us with the right quality attributes right from the start is extremely important to avoid such major redesigns.
+
+### Definition [#definition]
+
+The formal definition of Quality Attributes would be that *they are non-functional requirements that describe the **qualities** of the **functional** requirements and the overall **properties** of the **system**.*
+
+They also provide a **quality measure** on how well our system performs on a **particular dimension**. As mentioned before, they have direct correlation with the architecture of the system.
+
+Below are few example scenarios where different quality attributes come into play:
+
+![Sequence Graph](/assets/images/workshop/software-architecture/1-system-requirements/qa-example-1.png)
+![Sequence Graph](/assets/images/workshop/software-architecture/1-system-requirements/qa-example-2.png)
+![Sequence Graph](/assets/images/workshop/software-architecture/1-system-requirements/qa-example-3.png)
+
+
+### Important Quality Attributes Considerations [#important-quality-attributes-considerations]
+
+- **Testability and Measurability**:
+	Quality attributes need to be **Measurable** and **Testable**. Because if we cannot prove that our system satisfied the required quality attributes, we don't know if our system performs *well or poorly*.
+	
+	Example: Users asked for a button to load 'quickly'. That's not a direct or proper measurement right, since technically we might have achieved 200ms for the load time, but we do not know if that is good or bad.
+
+- **Tradeoffs**:
+	No single software architecture can provide all the quality attributes (else everyone in the industry would just follow that), certain quality attributes contradict each other or even some combinations of quality attributes are very hard to achieve. Therefore architects need to make the right tradeoff.
+	
+	Example: Performance vs Security for the login page functionality. Where for performance the users ask for \<1s login vs security where there are additional layers like Username, Password and SSL which is relatively slower *(But this personally I think might no longer be the case, because of SSO oAuth. So we can achieve both provided that the admin has added sufficient security layers at the backend. Have personally seen this for oAuth via MSAL)*.
+
+- **Feasibility**:
+	Architects need to make sure that the system is capable of delivering what the client is asking for as well. As there will be cases where client is asking for something which is technically impossible of prohibitively expensive to implement. So its important that those are called out early on.
+	
+	Examples: 
+	- Unrealistically low latency: The client is in South America and Data Center is in North America. So the latency by default is at 100-150ms, plus with the HTTP protocols multiple calls will be done. So requirement for having it under 100ms is unrealistic.
+	- 100% Availability: Asking for 0 downtime.
+	- Others: Full protection against hackers, HD streaming videos in areas with limited bandwidth, Very high storage growth etc.
+	  
+	Therefore sometimes we may even need to consult people with specific domain expertise to make sure we actually deliver what we promise.
+
+&nbsp;
+
+## System Constraints [#system-constraints]
+
+### Introduction [#introduction_2]
+
+A system constraint is essentially a decision that was already either fully or partially made for us, restricting our degrees of freedom.
+(This is not always a bad thing!)
+
+Instead of looking at a constraint as a choice that was taken away, we look at it as a decision that was already made.
+
+System constraints are referred as pillars for software architecture because:
+- They provide us with a solid starting point.
+- The rest of the system need to be designed around them.
+
+### The three types of constraints [#the-three-types-of-constraints]
+
+**1. Technical constraints:**
+
+Examples would include being locked to or having to use a particular hardware/cloud vendor, programming language, DB/technology, Platforms/Browsers/OS etc.
+
+Technical constraints may seem like they belong to implementation and not to software architecture. But in practice, they affect the decisions we make in the design phase and put restrictions in our architecture.
+
+Examples to that can be: 
+- Company opting for on-premise data centers. So here we can't use cloud architectures and the different pre-built infrastructures that they come with (we would have to implement them), like out of scaling or function as a service.
+- Supporting older browsers/low-end mobile devices. So we have to adopt to those APIs etc.
+
+
+**2. Business constraints:**
+
+As engineers, we make the right decisions and architectural choices from a technical perspective. But its important for us to remember that our final outcome should have an impact on what the business wants to achieve using that system. So may face certain restrictions with our architecture and implementation.
+
+The most common example is Budgeting or Strict deadlines.
+This also varies for the type of industry we are in like, Startups or Large organizations because they have their own software architectural patterns which fit based on their suitability and be within the business constraint imposed on them.
+
+Another example of business constraints is integrating certain third-party services (which come with their own APIs) into our system. Like billing services, Security services etc.
+
+
+**3. Regulatory/Legal constraints:**
+
+These maybe global or even specific to a particular region. For example:
+1) In US - There is HIPAA (Health Insurance Portability and Accountability) - Constraints on accessing patients' data.
+2) In Europe - There is GDPR (General Data Protection Regulation) - Limitation on collecting, storing and sharing users' data.
+	I have particularly worked in the European market and have specifically faced this. Which is why we couldn't keep our Database in India (where the developers are) and instead in one of our other office locations like Romania to follow the compliance of GDBR, and the trade-off was the. latency our applications had to face while communicating with the DB.
+
+### Considerations for System Constraints [#considerations-for-system-constraints]
+- We shouldn't take any given constraint lightly - *For example if there strict regulatory rules then we cannot compromise. But some flexibility in timeline or even alternatives for better software/tool/hardware should be taken into consideration.*
+- Use loosely coupled architecture - *Whatever is that we build should be flexible enough for future upgrades or enhancements. Integrating new features, APIs or frameworks. Rather than being tightly coupled to a fixed architecture only.*
+
+&nbsp;

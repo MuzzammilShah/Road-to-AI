@@ -1,0 +1,229 @@
+---
+title: "API Design"
+sidebarTitle: "3 · API Design"
+icon: Webhook
+---
+
+## Introduction to API Design [#introduction-to-api-design]
+
+- API are a contract that we define for other applications so they can use our system without having to know anything about its internal design and implementation.
+
+- The three categories of APIs are:
+	- Public APIs
+	- Private/Internal APIs
+	- Partner APIs
+
+- Best practices and patterns for designing a good API are:
+	- Complete Encapsulation
+	- Ease of use
+	- Making our operations idempotent
+	- API Pagination
+	- Asynchronous Operations
+		If an operation that would take time to provide a result (and it is a genuinely longer run since the response needs it) - the pattern used for these situations is an Asynchronous API. So then the client application receives a response immediately without having to wait for the final result. That response normally includes some form of an identifier that allows- to track the progress/status of the operation and finally receive the final result.
+	- API Versioning
+
+&nbsp;
+
+## RPC (Remote Procedure Calls) [#rpc-remote-procedure-calls]
+
+### Introduction and Summary [#introduction-and-summary]
+
+I think the attached diagrams best explain RPCs, but also along with these points:
+
+- RPC is just one of the different types of APIs that can be designed.
+- There are 3 components to a RPC:
+	- Interface Descriptive Language (IDL)
+	- Client Stub
+	- Server Stub
+
+![RPC Diagram 1](/assets/images/workshop/software-architecture/3-api-design/rpc-1.png)
+
+- RPC are used in communication between *two backend systems*.
+- Frameworks that support RPC from frontend clients are less common.
+
+![RPC Diagram 1](/assets/images/workshop/software-architecture/3-api-design/rpc-2.png)
+![RPC Diagram 1](/assets/images/workshop/software-architecture/3-api-design/rpc-3.png)
+
+- RPC is a perfect choice for:
+	- API provided to a different company instead of an end user app/web page (so the developers of the other(client) company choose how to communicate with our APIs - it can be via whichever language they are comfortable with to communicate with our stub).
+	  ![RPC Diagram 1](/assets/images/workshop/software-architecture/3-api-design/rpc-4.png)
+	- Communication between different component within a large system.
+- RPC approach would not be a good fit:
+	- Where we don't want to abstract the network communication away.
+	- When we want to take direct advantage of HTTP cookies or headers.
+
+- Other styles of APIs can be a better fit when:
+	- Designing an API that is more data-centric.
+	- All the operations needed are simple CRUD (Create, Read, Update, Delete) operations.
+
+### Popular RPC Frameworks and Technologies [#popular-rpc-frameworks-and-technologies]
+
+#### [**gRPC**](https://grpc.io/) [#grpc]
+
+[_gRPC_](https://grpc.io/) is a modern open source high performance Remote Procedure Call (RPC) framework. It was originally developed by Google in 2015 as the next generation of its own internal RPC infrastructure.
+
+It uses [HTTP/2](https://en.wikipedia.org/wiki/HTTP/2) as its transport protocol and [Protocol Buffers](https://developers.google.com/protocol-buffers) as its **_Interface Description Language.** 
+
+gRPC_ currently supports the following languages:
+- [C#](https://grpc.io/docs/languages/csharp/)
+- [C++](https://grpc.io/docs/languages/cpp/)
+- [Dart](https://grpc.io/docs/languages/dart/)
+- [Go](https://grpc.io/docs/languages/go/)
+- [Java](https://grpc.io/docs/languages/java/)
+- [Kotlin](https://grpc.io/docs/languages/kotlin/)
+- [Node](https://grpc.io/docs/languages/node/)
+- [Objective-C](https://grpc.io/docs/languages/objective-c/)
+- [PHP](https://grpc.io/docs/languages/php/)
+- [Python](https://grpc.io/docs/languages/python/)
+- [Ruby](https://grpc.io/docs/languages/ruby/)
+  
+#### [**Apache Thrift**](https://thrift.apache.org/) [#apache-thrift]
+
+[Thrift](https://thrift.apache.org/) is a lightweight, language-independent software stack for point-to-point RPC.
+
+Thrift makes it easy for programs written in different programming languages to share data and call remote procedures since it [supports more than 28 languages](https://github.com/apache/thrift/blob/master/LANGUAGES.md), including C++, Java, Python, Go, Scala, Swift, PHP, Ruby, Perl, C#, JavaScript, Node.js, and other languages.
+
+Thrift was created at Facebook for "scalable cross-language services development". It uses its own _Interface Description Language called_ [Thrift interface description language](https://thrift.apache.org/docs/idl).
+
+A full tutorial for all the supported languages can be found [here](https://thrift.apache.org/tutorial/).
+
+#### [**Java Remote Method Invocation (RMI)**](https://docs.oracle.com/javase/tutorial/rmi/) [#java-remote-method-invocation-rmi]
+
+RPC framework that allows one Java virtual machine to invoke methods on an object running in another Java virtual machine.
+
+RMI uses Java as the _Interface Description Language._ 
+
+You can find the full tutorial [here](https://docs.oracle.com/javase/tutorial/rmi/).
+
+&nbsp;
+
+## Rest API [#rest-api]
+
+### Introduction [#introduction]
+
+- REST stands for Representational State Transfer.
+- Set of architectural constraints and best practices for defining APIs of the web.
+- It is NOT a standard or a protocol.
+- It is an architectural style for designing APIs that are easy for our clients to use and understand.
+- An API that obeys the REST architectural constraints is called a RESTful API.
+
+### RPC vs REST API [#rpc-vs-rest-api]
+
+| The RPC API style                                                                             | The REST API style                                                                          |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Revolves around *methods* that are exposed to the client.                                     | Takes a more *resource*-oriented approach.                                                  |
+| *Methods* are organized in an interface/set of interfaces.                                    | The main abstraction to the user is a *names resource*.                                     |
+| Our system is abstracted away from the client through a set of *methods* the client can call. | The *resources* encapsulate different entities in our system.                               |
+| API expansion through adding more *methods*.                                                  | REST API allows the user to manipulate those *resources* through a small number of methods. |
+
+### RPC vs REST API - HATEOAS [#rpc-vs-rest-api-hateoas]
+
+- REST API is dynamic in nature.
+- In RPC, the actions the client can take regardless of its state are statically defined ahead of time by IDL.
+- In RESTful APIs, this interface is a lot more dynamic through ***Hypermedia as the Engine of the Application State (HATEOAS)***.
+- Achieved by accompanying a state representation response to the client with hypermedia links.
+
+For example: In a chat/email system. When the client requests for an information, we can provide links as additional information which they can use to take additional actions.
+
+```
+GET .../users/max-lewis
+
+Response:
+{
+	"accounts_status":{
+		"user_id":123,
+		"total_incoming_messages":1005,
+		"unread_messages":10,
+		"total_sent_messages":502
+	},
+	"links":{
+		"messages":"/users/123/messages",
+		"profile":"/users/123/profile",
+		"threads":"/users/123/threads"
+	}
+}
+```
+
+### REST API Quality Attributes [#rest-api-quality-attributes]
+
+- Statelessness - i.e. not maintaining any session info about client therefore each message is served in isolation. This way if client sends request to one server and another request to a different server of ours, they wouldn't even notice. This helps us achieve *High Scalability* and *Availability*.
+- Cacheability - *Performance*.
+
+### Named Resource, their Hierarchy and Best Practices [#named-resource-their-hierarchy-and-best-practices]
+
+- Each resource is names and addressed using a URI (Uniform Resource Identifier).
+- The resources are organized in a hierarchy, which is represented using `/`
+
+- Each resource is either:
+	- Simple resource - has a state and can contain one/more sub-resources.
+	- Collection resource - Contains a list of resources of the same type.
+- Example:
+	`http://hammedflix.com/movies`
+	^ Collection resource
+	
+	`http://hammedflix.com/movies/harry-potter-and-the-philosophers-stone`
+	`http://hammedflix.com/movies/harry-potter-and-the-chamber-of-secrets`
+	....
+	`http://hammedflix.com/movies/harry-potter-and-the-deathly-hallows`
+	^ Simple resource of type movie
+	
+	`http://hammedflix.com/movies/harry-potter-and-the-philosophers-stone`
+	^ Simple resource of type movie
+	`http://hammedflix.com/movies/harry-potter-and-the-philosophers-stone/directors`
+	^ Collection resource (or sub-resource)
+
+Best Practices:
+- Naming our resources using nouns.
+- Making distinction between collection resources and simple resources (plural and singular).
+- Giving the resources clear and meaningful names (and not keeping it too generic of a name like 'elements', 'entities', 'items', 'instances', 'values' or 'objects').
+- The resource identifiers should be unique and URL friendly.
+
+### REST API Methods and Operations [#rest-api-methods-and-operations]
+
+- Unlike RPCs, the REST API limits the number of methods we can perform on each resource.
+- These predefined operations are:
+	- **Creating** a new resource
+	- **Updating** an existing resource
+	- **Deleting** an existing resource
+	- **Getting** the current state of the resource (and if that is a collection resource then it means we are getting a list of sub-resources)
+
+- REST operations are mapped to HTTP methods as follows:
+	- Create -> POST
+	- Update -> PUT
+	- Delete -> DELETE
+	- Get/List -> GET
+	- In some situations we define additional custom methods but those are very uncommon.
+
+What HTTP Methods Guarentees:
+- GET method is considered safe, so applying it to a resource would not change its state.
+- GET, PUT, DELETE methods are idempotent, so applying them multiple times would result in the same state change as applying them once.
+- GET requests are considered cacheable by default.
+- Responses to POST requests can be made cacheable.
+- To send additional information to our system as part of a POST or PUT command we can use: JSON.
+
+### Defining REST API Step by Step [#defining-rest-api-step-by-step]
+
+We will also take the movie streaming service platform as an example.
+
+1. **Identifying Entities**
+	   Users, Movies, Actors and Reviews.
+2. **Mapping Entities to URIs**
+	   `/users`, `/users/{user-id}`
+	   
+	   `/movies`, `movies/{movie-id}`
+	   
+	   `/actors`, `actors/{actor-id}`
+	   
+	   `/movies/{movie-id}/reviews`
+	   `/movies/{movie-id}/reviews/{review-id}`
+3. **Defining Resources Representations**
+	   Best represented via JSON.
+	   Example: GET */movies/\{movie-id\}* -> `{ "movie-info":{"name":"Harry Potter and the Prisoner of Azkaban", "id":"hp-03"}, "links":{"streaming-on":"HammedFlix", "reviews":"/movies/hp-03/reviews", "actors":"movies/hp-03/actors"} }`
+4. **Assigning HTTP Methods to Operations on Resources**
+	   POST `/users` or GET,PUT, DELETE `/users/{user-id}`
+
+### Additional Links [#additional-links]
+- [HTTP Methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods)
+- [Roy Thomas Fielding REST DISSERTATION](https://roy.gbiv.com/pubs/dissertation/fielding_dissertation.pdf)
+
+&nbsp;

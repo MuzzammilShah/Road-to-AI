@@ -1,20 +1,24 @@
 import {
   Activity,
   AudioWaveform,
+  Blocks,
   BookOpen,
   Bot,
   Brain,
+  Building2,
   ClipboardCheck,
   Compass,
   Cpu,
   Feather,
   FileSearch,
+  Gauge,
   GitBranch,
   GraduationCap,
   Hammer,
   Layers,
   LibraryBig,
   List,
+  ListChecks,
   type LucideIcon,
   MessageSquare,
   Network,
@@ -26,6 +30,7 @@ import {
   Sparkles,
   Telescope,
   Type,
+  Webhook,
   Workflow,
   Wrench,
 } from 'lucide-react';
@@ -36,13 +41,15 @@ import {
  *   section's accent colour via `[data-section-icon]` in app/global.css, where the `--section-*`
  *   colours are defined. They are the only coloured icons;
  * - the "Contents" page of every section (`icon: List` in front matter);
- * - group separators (`---[Icon]Label---` in meta.json): Rocket, Feather, Bot;
+ * - group separators (`---[Icon]Label---` in meta.json): Rocket, Feather, Bot, Building2;
  * - units, neutral (`icon` in a unit folder's meta.json, or in a single-page unit's front matter):
  *   - Neural Networks: GitBranch, Type, Layers, Activity, Wrench, AudioWaveform, Sparkles, Scissors,
  *     Cpu, and MessageSquare / Telescope on the two talks;
  *   - Library (chapters are single pages): BookOpen, PenLine, FileSearch, Workflow;
  *   - Academy / Agentic AI modules: Compass (module 1, a single page), Repeat, Plug,
- *     ClipboardCheck, Network.
+ *     ClipboardCheck, Network;
+ *   - Workshop / Software Architecture (sections are single pages): Blocks, ListChecks, Gauge,
+ *     Webhook.
  */
 const sectionIcons: Record<string, LucideIcon> = {
   // sections
@@ -56,6 +63,7 @@ const sectionIcons: Record<string, LucideIcon> = {
   Rocket,
   Feather,
   Bot,
+  Building2,
   // units: Neural Networks
   GitBranch,
   Type,
@@ -79,6 +87,11 @@ const sectionIcons: Record<string, LucideIcon> = {
   Plug,
   ClipboardCheck,
   Network,
+  // units: Workshop
+  Blocks,
+  ListChecks,
+  Gauge,
+  Webhook,
 };
 
 export function resolveIcon(name: string | undefined) {
