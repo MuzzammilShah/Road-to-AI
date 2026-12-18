@@ -1,9 +1,5 @@
 {
   "title": "Language Model-5",
-  "pages": [
-    "index",
-    "---Notes and Codes---",
-    "Main-makemore-part-5",
-    "Main-notebook-part-5"
-  ]
+  "icon": "AudioWaveform",
+  "pages": ["index", "---Lecture Notes---", "Main-makemore-part-5", "---Notebooks---", "Main-notebook-part-5"]
 }

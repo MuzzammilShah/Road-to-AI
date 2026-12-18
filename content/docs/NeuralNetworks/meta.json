@@ -13,9 +13,11 @@
     "Makemore-part3",
     "Makemore-part4",
     "Makemore-part5",
+    "---",
     "GPT-1",
+    "...GPT-Tokenizer",
     "GPT-2",
-    "GPT-Tokenizer",
-    "General-MISC"
+    "---",
+    "...General-MISC"
   ]
 }

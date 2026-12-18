@@ -1,13 +1,13 @@
 ---
-title: "Lecture Notes"
+title: "Building a WaveNet"
 ---
 
 ----------
 
-### **Set A - Intro** [#set-a-intro]
+## **Set A - Intro** [#set-a-intro]
 ----------
 
-## Introduction [#introduction]
+### Introduction [#introduction]
 
 #### **Timestamp**: [00:00:00](https://www.youtube.com/watch?v=t3YJ5hKiMQ0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=6&t=0s) [#timestamp-000000]
 
@@ -23,7 +23,7 @@ So, as we see this architecture that we are going to complexify, we will notice 
 
 &nbsp;
 
-## Starter code walkthrough [#starter-code-walkthrough]
+### Starter code walkthrough [#starter-code-walkthrough]
 
 #### **Timestamp**: [00:01:40](https://www.youtube.com/watch?v=t3YJ5hKiMQ0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=6&t=100s) [#timestamp-000140]
 
@@ -33,7 +33,7 @@ What we are going to do is to improve this model now.
 
 &nbsp;
 
-## Let’s fix the learning rate plot [#lets-fix-the-learning-rate-plot]
+### Let’s fix the learning rate plot [#lets-fix-the-learning-rate-plot]
 
 #### **Timestamp**: [00:06:56](https://www.youtube.com/watch?v=t3YJ5hKiMQ0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=6&t=416s) [#timestamp-000656]
 
@@ -47,7 +47,7 @@ Okay so the first thing we are doing is to fix the graph that we had plotted (wh
 
 &nbsp;
 
-## Pytorchifying our code: layers, containers, torch.nn, fun bugs [#pytorchifying-our-code-layers-containers-torchnn-fun-bugs]
+### Pytorchifying our code: layers, containers, torch.nn, fun bugs [#pytorchifying-our-code-layers-containers-torchnn-fun-bugs]
 
 #### **Timestamp**: [00:09:16](https://www.youtube.com/watch?v=t3YJ5hKiMQ0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=6&t=556s) [#timestamp-000916]
 
@@ -68,17 +68,17 @@ As you might have noticed, we are basically implementing all of `torch.nn` here 
 
 &nbsp;
 
-### **Set B - Implementing wavenet** [#set-b-implementing-wavenet]
+## **Set B - Implementing wavenet** [#set-b-implementing-wavenet]
 ----------
 
-## Overview: WaveNet [#overview-wavenet]
+### Overview: WaveNet [#overview-wavenet]
 
 #### **Timestamp**: [00:17:11](https://www.youtube.com/watch?v=t3YJ5hKiMQ0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=6&t=1031s) [#timestamp-001711]
 Same explanation as provided in the start. The structure of the wavenet being like a tree and instead of stuffing all the inputs into a hidden layer and then passing them to next ones like a sandwich (how the part MLP was implemented) we will be slowly processing them.
 
 &nbsp;
 
-## Dataset bump the context size to 8 and Re-running baseline code on block_size 8 [#dataset-bump-the-context-size-to-8-and-re-running-baseline-code-on-block_size-8]
+### Dataset bump the context size to 8 and Re-running baseline code on block_size 8 [#dataset-bump-the-context-size-to-8-and-re-running-baseline-code-on-block_size-8]
 
 #### **Timestamp**: [00:19:33](https://www.youtube.com/watch?v=t3YJ5hKiMQ0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=6&t=1173s) to [00:19:55](https://www.youtube.com/watch?v=t3YJ5hKiMQ0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=6&t=1195s) [#timestamp-001933-to-001955]
 
@@ -86,7 +86,7 @@ In the above two timestamps, he changes the input character context from 3 to 8 
 
 &nbsp;
 
-## Implementing WaveNet [#implementing-wavenet]
+### Implementing WaveNet [#implementing-wavenet]
 
 #### **Timestamp**: [00:21:36](https://www.youtube.com/watch?v=t3YJ5hKiMQ0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=6&t=1296s) [#timestamp-002136]
 
@@ -104,7 +104,7 @@ FlattenConsecutive(2), Linear(n_hidden * 2, n_hidden, bias=False), BatchNorm1d(n
 
 &nbsp;
 
-## Training the WaveNet: first pass [#training-the-wavenet-first-pass]
+### Training the WaveNet: first pass [#training-the-wavenet-first-pass]
 
 #### **Timestamp**: [00:37:41](https://www.youtube.com/watch?v=t3YJ5hKiMQ0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=6&t=2261s) [#timestamp-003741]
 
@@ -112,7 +112,7 @@ He trains the above implementation, changes the values of the number of neurons 
 
 &nbsp;
 
-## Fixing batchnorm1d bug and Re-training WaveNet with bug fix [#fixing-batchnorm1d-bug-and-re-training-wavenet-with-bug-fix]
+### Fixing batchnorm1d bug and Re-training WaveNet with bug fix [#fixing-batchnorm1d-bug-and-re-training-wavenet-with-bug-fix]
 
 #### **Timestamp**: [00:38:50](https://www.youtube.com/watch?v=t3YJ5hKiMQ0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=6&t=2330s) to [00:45:21](https://www.youtube.com/watch?v=t3YJ5hKiMQ0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=6&t=2721s) [#timestamp-003850-to-004521]
 Turns out there is a bug in the batch norm implementation, as it runs but doesn't do the right thing.
@@ -124,7 +124,7 @@ Finally, we run that and we do see a *small* improvement in the final validation
 
 &nbsp;
 
-## Scaling up our WaveNet and Experimental harness [#scaling-up-our-wavenet-and-experimental-harness]
+### Scaling up our WaveNet and Experimental harness [#scaling-up-our-wavenet-and-experimental-harness]
 
 #### **Timestamp**: [00:46:07](https://www.youtube.com/watch?v=t3YJ5hKiMQ0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=6&t=2767s) to [00:46:58](https://www.youtube.com/watch?v=t3YJ5hKiMQ0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=6&t=2818s) [#timestamp-004607-to-004658]
 
@@ -134,10 +134,10 @@ But it also turns out that, we could obviously experiment more with these values
 
 &nbsp;
 
-### **Set C - Conclusions** [#set-c-conclusions]
+## **Set C - Conclusions** [#set-c-conclusions]
 ---------
 
-## Conclusion [#conclusion]
+### Conclusion [#conclusion]
 
 #### **Timestamp**: [00:51:34](https://www.youtube.com/watch?v=t3YJ5hKiMQ0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=6&t=3094s) to [00:54:17](https://www.youtube.com/watch?v=t3YJ5hKiMQ0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ&index=6&t=3257s) [#timestamp-005134-to-005417]
 By far my most favorite section of the series, perfectly summarizes everything we have done so far and what to actually expect in the upcoming lectures. We have officially 'unlocked a new skill' to actually implement NN training by completely using PyTorch. Going ahead with RNN, Transformers etc. 

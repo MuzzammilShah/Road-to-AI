@@ -4,9 +4,9 @@ title: "Expanding tanh and adding more operations"
 
 ----------
 
-### Addressing some conditions: [#addressing-some-conditions]
+## Addressing some conditions: [#addressing-some-conditions]
 
-#### Condition 1- [#condition-1-]
+### Condition 1- [#condition-1-]
 First, we cannot multiply a number/constant directly with a Value variable, as in our __ add __ () functions, it takes the data of the object, i.e. self.data or other.data
 
 Therefore, when we do:
@@ -26,7 +26,7 @@ other = other if isinstance(other, Value) else Value(other)
 
 So here, we first check if 'other' (Which is the second parameter passed in the arguments of for eg: def __ add __ (self, other): ), we check if it is a Value object or not, else we turn it into a Value by wrapping the object around it.
 
-#### Condition 2- [#condition-2-]
+### Condition 2- [#condition-2-]
 Now in the above condition, we multiplied a Value variable with a constant. 
 If we do it the other way round, i.e. 2 * a, it won't work, as python thinks it is the same thing. 
 
@@ -39,9 +39,9 @@ def __rmul__(self, other):   #other * self
 ```
 
 --------
-### Expanding Tanh: [#expanding-tanh]
+## Expanding Tanh: [#expanding-tanh]
 
-#### First we start with the exponential part- [#first-we-start-with-the-exponential-part-]
+### First we start with the exponential part- [#first-we-start-with-the-exponential-part-]
 
 So, we take what we wrote for tanh and first start with writing the function just for the exponential part
 
@@ -62,7 +62,7 @@ def exp(self):
 Now here, the derivative of e^x is ex. Which is what we are getting in out, therefore we add the 'out.data' value there itself.
 
 
-#### Division part: [#division-part]
+### Division part: [#division-part]
 
 Now, instead of doing just for division operation, we are taking this kind of a special case which could act as a common ground.
 
@@ -108,7 +108,7 @@ def __truediv__(self, other):  #self/other
 ```
 
 
-#### Finally, Subtraction part: [#finally-subtraction-part]
+### Finally, Subtraction part: [#finally-subtraction-part]
 
 First we add our kind of fallback functions to handle subtraction, i.e. the second value will have a negative number
 ```

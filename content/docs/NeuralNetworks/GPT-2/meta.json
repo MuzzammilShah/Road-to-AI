@@ -1,11 +1,5 @@
 {
-  "title": "GPT-2",
-  "pages": [
-    "index",
-    "---Implementation Notebooks---",
-    "section-0",
-    "section-1a",
-    "section-1b",
-    "section-2a"
-  ]
+  "title": "Transformer Model-2",
+  "icon": "Cpu",
+  "pages": ["index", "---Notebooks---", "section-0", "section-1a", "section-1b", "section-2a"]
 }
