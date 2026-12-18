@@ -1,7 +1,4 @@
 {
   "title": "AI Engineering",
-  "pages": [
-    "index",
-    "(chapter-notes)"
-  ]
+  "pages": ["index", "...(chapter-notes)"]
 }

@@ -1,10 +1,12 @@
 import {
   Activity,
   AudioWaveform,
+  BookOpen,
   Bot,
   Brain,
   Cpu,
   Feather,
+  FileSearch,
   GitBranch,
   GraduationCap,
   Hammer,
@@ -13,11 +15,13 @@ import {
   List,
   type LucideIcon,
   MessageSquare,
+  PenLine,
   Rocket,
   Scissors,
   Sparkles,
   Telescope,
   Type,
+  Workflow,
   Wrench,
 } from 'lucide-react';
 
@@ -30,7 +34,8 @@ import {
  * - group separators (`---[Icon]Label---` in meta.json): Rocket, Feather, Bot;
  * - units, neutral (`icon` in a unit folder's meta.json, or in a single-page unit's front matter):
  *   - Neural Networks: GitBranch, Type, Layers, Activity, Wrench, AudioWaveform, Sparkles, Scissors,
- *     Cpu, and MessageSquare / Telescope on the two talks.
+ *     Cpu, and MessageSquare / Telescope on the two talks;
+ *   - Library (chapters are single pages): BookOpen, PenLine, FileSearch, Workflow.
  */
 const sectionIcons: Record<string, LucideIcon> = {
   // sections
@@ -56,6 +61,11 @@ const sectionIcons: Record<string, LucideIcon> = {
   Cpu,
   MessageSquare,
   Telescope,
+  // units: Library
+  BookOpen,
+  PenLine,
+  FileSearch,
+  Workflow,
 };
 
 export function resolveIcon(name: string | undefined) {

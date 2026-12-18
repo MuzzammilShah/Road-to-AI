@@ -1,15 +1,17 @@
 ---
 title: "Retrieval Augmented Generation"
-hideToc: true
+sidebarTitle: "6a · Retrieval Augmented Generation"
+icon: FileSearch
 ---
 
-## **Chapter 6-A** [#chapter-6-a]
+{/* Was a heading; the span keeps old links to #chapter-6-a working. */}
+<span id="chapter-6-a" />**Chapter 6-A**
 
 *Topic: Retrieval Augmented Generation* | *Date: September, 2025*
 
 -----
 
-### ✦ **Retrieval Augmented Generation (RAG)** [#retrieval-augmented-generation-rag]
+## ✦ **Retrieval Augmented Generation (RAG)** [#retrieval-augmented-generation-rag]
 
 A RAG system has two components:
 
@@ -39,7 +41,7 @@ Retrieval involves one DB or system, Search involves retrieval across various sy
 
 &nbsp;
 
-### ✦ **Retrieval Algorithms:** [#retrieval-algorithms]
+## ✦ **Retrieval Algorithms:** [#retrieval-algorithms]
 
 At the core, retrieval works on ranking of docs based on their relevance to a given query. Retrieval algo differ based on how they calculate their relevance score.
 
@@ -47,7 +49,7 @@ Common retrieval based mechanisms are **Text based** and **Embedding based**.
 
 &nbsp;
 
-#### **Term based retrieval:** [#term-based-retrieval]
+### **Term based retrieval:** [#term-based-retrieval]
 
 Now, the most straightforward way of finding relevant documents to a query is by matching its keywords.
 
@@ -60,13 +62,13 @@ We also have an algorithm which is a combination of both of those metrics called
 
 But, the most common term-based retrieval solutions are: **Elastic search** and **BM25**.
 
-##### **Elastic Search:** [#elastic-search]
+#### **Elastic Search:** [#elastic-search]
 
 - Uses a data structure called *Inverted Index*.
 - A dictionary that maps the terms to the documents that contain them, therefore allows for fast retrieval of documents given a term.
 - They also store additional information such as TF and 'Document count' i.e. how many documents contain this term, which are useful for computing TF-IDF scores (We saw this above).
 
-##### **BM25:** [#bm25]
+#### **BM25:** [#bm25]
 
 - *Side note: Now that I think of it, this is the same algorithm/method which Aravind Srinivas mentioned in this podcast with Lex Fridman (the author of this book also mentioned that he had tweeted on this as well, how it is hard to make genuine improvement from this - that's how good this is).*
 - BM stands for Best Match.
@@ -78,7 +80,7 @@ Packages/Libraries that follow term-based retrievals? NLTK (Natural Language Too
 
 &nbsp;
 
-#### Embedding-based retrieval: [#embedding-based-retrieval]
+### Embedding-based retrieval: [#embedding-based-retrieval]
 
 The problem with term-based retrieval is that, just because the term has appeared in a document, it can't necessarily be relevant to what we are looking for.
 For example: If we search for the term "transformer architecture", it can either retrieve info on the famous paper or on the movie.
@@ -134,7 +136,7 @@ Final note on Vector databases: Although these have risen into their own categor
 
 &nbsp;
 
-### ✦ **Comparing retrieval algorithms:** [#comparing-retrieval-algorithms]
+## ✦ **Comparing retrieval algorithms:** [#comparing-retrieval-algorithms]
 
 Metrics for evaluating the quality- *Context precision* and *Context recall*
 
@@ -152,13 +154,13 @@ As a conclusion on comparing retrieval algorithms, the quality of a RAG system s
 
 &nbsp;
 
-### ✦ **Combining retrieval algorithms:** [#combining-retrieval-algorithms]
+## ✦ **Combining retrieval algorithms:** [#combining-retrieval-algorithms]
 
 Here there were a couple of terms I found interesting, still need to read more on though: Hybrid Search, Reranking and Reciprocal Rank Fusion (RRF).
 
 &nbsp;
 
-### ✦ **Retrieval Optimization** [#retrieval-optimization]
+## ✦ **Retrieval Optimization** [#retrieval-optimization]
 
 Probably one of the most important questions and we've faced this a lot of times especially while building RAG systems - How can we increase the chances of relevant docs being fetched?
 
@@ -184,7 +186,7 @@ There are different methods like Chunking strategy, Reranking, Query rewriting a
 
 &nbsp;
 
-### ✦ **RAG Beyond Text** [#rag-beyond-text]
+## ✦ **RAG Beyond Text** [#rag-beyond-text]
 
 1. Multimodal RAG: For images, videos and audio. Mainly involves having contextual retrieval - Like each of those will have metadata like captions or short descriptions which will help the model understand (So not necessarily processing an image itself but the metadata that comes with it. But now we have some pretty good multimodal models.)
 2. RAG with Tabular data:
