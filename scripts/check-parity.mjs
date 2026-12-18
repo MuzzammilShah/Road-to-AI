@@ -4,7 +4,8 @@
 //   npm run check:parity
 //
 // 1. every URL in scripts/old-urls.txt (the old MkDocs site, except `/`) exists in out/
-// 2. every MDX page and folder is listed in its folder's meta.json, and every meta.json entry exists
+// 2. the sidebar, walked from content/docs/meta.json: every MDX page listed exactly once (possibly
+//    from another folder's meta.json), every meta.json used, every entry exists
 // 3. every notebook has a generated page, a title and an up-to-date download copy
 // 4. no MkDocs leftovers in content/ (.md/.ipynb links, !!!, ???, grid cards, icon shortcodes)
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -38,54 +39,88 @@ console.log(
 console.log(`Extra exported pages (not in the old site): ${extra.join(', ') || 'none'}`);
 
 // 2. MDX pages and folders <-> meta.json
+// Walks the sidebar the way Fumadocs builds it, from content/docs/meta.json down: every MDX page
+// must be listed exactly once, every meta.json must be reached, and every entry must exist.
+// An entry may point into another folder of the same section ("../notes/2-reflection"): that is
+// how a folder holding only a meta.json (e.g. Academy's "(module-2)") groups pages in the sidebar
+// without changing their URLs. A folder whose pages are all listed elsewhere needs no meta.json.
 const mdxFiles = listFiles(CONTENT_DIR, (f) => f.endsWith('.mdx'));
 const pages = mdxFiles.map((f) => f.replace(/\.mdx$/, ''));
-const folders = new Set();
-for (const page of pages) {
-  for (let dir = posix.dirname(page); dir !== '.'; dir = posix.dirname(dir)) folders.add(dir);
-}
-const metas = new Map();
-for (const dir of folders) {
-  const file = join(CONTENT_DIR, dir, 'meta.json');
-  if (existsSync(file)) metas.set(dir, JSON.parse(readFileSync(file, 'utf8')));
-  else problems.push(`${dir}/ has no meta.json`);
-}
+const metas = new Map(
+  listFiles(CONTENT_DIR, (f) => posix.basename(f) === 'meta.json').map((f) => [
+    posix.dirname(f) === '.' ? '' : posix.dirname(f),
+    JSON.parse(readFileSync(join(CONTENT_DIR, f), 'utf8')),
+  ]),
+);
+const pageSet = new Set(pages);
+/** page -> meta.json dirs that list it; meta.json dir -> times it was reached */
+const placements = new Map(pages.map((p) => [p, []]));
+const reached = new Map([...metas.keys()].map((d) => [d, 0]));
+// Fumadocs syntax that is not a page: ---Separator---, ---, !excluded, [Link](url), external:...
+const NOT_A_PAGE = /^(---.*---|---|!.*|\[.*\]\(.*\)|external:.*)$/;
+const sectionOf = (path) => path.split('/')[0];
+const parentOf = (path) => (posix.dirname(path) === '.' ? '' : posix.dirname(path));
 
-/**
- * Is `name` listed in the meta.json of `dir`? `...name` (a folder whose items are shown inline in
- * the parent) counts too. Top-level folders must be roots instead.
- */
-const isListed = (dir, name) =>
-  metas.get(dir)?.pages?.some((entry) => entry === name || entry === `...${name}`) ?? false;
-let listed = 0;
-for (const page of pages) {
-  const dir = posix.dirname(page);
-  if (dir === '.') problems.push(`${page}.mdx is outside a section folder`);
-  else if (isListed(dir, posix.basename(page))) listed++;
-  else problems.push(`${page} is not listed in ${dir}/meta.json`);
-}
-for (const dir of folders) {
-  const parent = posix.dirname(dir);
-  if (parent === '.') {
-    if (metas.get(dir)?.root !== true)
-      problems.push(`${dir}/meta.json: top level needs "root": true`);
-  } else if (!isListed(parent, posix.basename(dir))) {
-    problems.push(`${dir}/ is not listed in ${parent}/meta.json`);
-  }
-}
-// Fumadocs syntax that is not a page: ---Separator---, ---, ..., !excluded, [Link](url), external:...
-const NOT_A_PAGE = /^(---.*---|---|z?\.\.\.a?|!.*|\[.*\]\(.*\)|external:.*)$/;
-for (const [dir, meta] of metas) {
+function walk(dir, trail = []) {
+  const meta = metas.get(dir);
+  reached.set(dir, reached.get(dir) + 1);
+  if (trail.includes(dir)) return problems.push(`${dir}/meta.json is listed inside itself`);
+  // A folder listed twice is reported below; walking it again would report each of its pages too.
+  if (reached.get(dir) > 1) return;
   for (const entry of meta.pages ?? []) {
     if (NOT_A_PAGE.test(entry)) continue;
-    const target = join(CONTENT_DIR, dir, entry.replace(/^\.\.\./, ''));
-    if (!existsSync(`${target}.mdx`) && !(existsSync(target) && statSync(target).isDirectory())) {
-      problems.push(`${dir}/meta.json lists "${entry}", which does not exist`);
+    if (entry === '...' || entry === 'z...a') {
+      // "rest": every page and folder of `dir` that no entry of this meta.json names.
+      const named = new Set(meta.pages.map((e) => posix.join(dir, e.replace(/^\.\.\./, ''))));
+      for (const p of pages)
+        if (parentOf(p) === dir && !named.has(p)) placements.get(p).push(dir || '.');
+      for (const d of metas.keys())
+        if (d !== '' && parentOf(d) === dir && !named.has(d)) walk(d, [...trail, dir]);
+      continue;
+    }
+    // posix.join resolves "..", as Fumadocs' joinPath does.
+    const target =
+      dir === '' ? entry.replace(/^\.\.\./, '') : posix.join(dir, entry.replace(/^\.\.\./, ''));
+    const where = `${dir || '.'}/meta.json lists "${entry}"`;
+    if (dir !== '' && (target.startsWith('..') || sectionOf(target) !== sectionOf(dir))) {
+      problems.push(`${where}, which is outside its section`);
+    } else if (metas.has(target)) {
+      walk(target, [...trail, dir]);
+    } else if (pageSet.has(target) && !entry.startsWith('...')) {
+      placements.get(target).push(dir || '.');
+    } else if (
+      existsSync(join(CONTENT_DIR, target)) &&
+      statSync(join(CONTENT_DIR, target)).isDirectory()
+    ) {
+      problems.push(`${where}, a folder without a meta.json`);
+    } else {
+      problems.push(`${where}, which does not exist`);
     }
   }
 }
+
+if (metas.has('')) walk('');
+else problems.push('content/docs/meta.json is missing');
+for (const [dir, meta] of metas) {
+  if (dir !== '' && !dir.includes('/') && meta.root !== true)
+    problems.push(`${dir}/meta.json: top level needs "root": true`);
+  const times = reached.get(dir);
+  if (times === 0) problems.push(`${dir}/meta.json is not used: no meta.json lists ${dir}/`);
+  if (times > 1) problems.push(`${dir}/ is listed ${times} times (Fumadocs shows it once)`);
+}
+let listed = 0;
+for (const [page, where] of placements) {
+  if (!page.includes('/')) problems.push(`${page}.mdx is outside a section folder`);
+  else if (where.length === 0)
+    problems.push(`${page} is not in the sidebar: list it in ${posix.dirname(page)}/meta.json`);
+  else if (where.length > 1)
+    problems.push(
+      `${page} is listed ${where.length} times (${where.join(', ')}): Fumadocs shows it once`,
+    );
+  else listed++;
+}
 console.log(
-  `Sidebar: ${pages.length} MDX pages, ${listed} listed in meta.json; ${metas.size} meta.json files.`,
+  `Sidebar: ${pages.length} MDX pages, ${listed} listed once in meta.json; ${metas.size} meta.json files.`,
 );
 
 // 3. notebooks -> generated pages, titles and download copies
