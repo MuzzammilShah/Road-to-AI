@@ -4,17 +4,15 @@ icon: Workflow
 ---
 
 {/* Was a heading; the span keeps old links to #chapter-6-b working. */}
-<span id="chapter-6-b" />**Chapter 6-B**
+<span id="chapter-6-b" />
 
-*Topic: Agents* | *Date: October, 2025*
-
------
+<Callout type="info" title="Chapter 6-B">
+**Topic:** Agents | **Date:** October, 2025
+</Callout>
 
 Intelligent agents are considered by many to be the ultimate goal of AI. The extraordinary capabilities of foundational models have opened the doors for many agentic applications which were previously unimaginable (And the potential economic values of agents is also enormous).
 
-&nbsp;
-
-## ✦ **Agents Overview** [#agents-overview]
+## Agents Overview [#agents-overview]
 
 An agent is anything that can perceive its environment and act upon that environment. This means that an agent is characterized by the *environment* it operates in and the *set of actions* it can perform.
 
@@ -22,6 +20,8 @@ An agent is anything that can perceive its environment and act upon that environ
 - The *set of actions* an AI agent can perform is augmented by the tools it has access to.
 
 Therefore there is a strong dependency on the environment and tools, as the environment decides what tools the agent can particularly use. This is also the case in vice-versa where the set of tools can also restrict what the agent can do within that environment (But I think it's better if there is a controlled environment).
+
+### Examples of environments and tools [#examples-of-environments-and-tools]
 
 Some examples of environments:
 
@@ -47,9 +47,7 @@ Examples of restrictions of tools and environment:
 
 Quite simply, an AI Agent is meant to finish the task that is provided to it by the user. So in an AI agent- AI is the brain which takes inputs as instructions or feedback. Processes it and generates a set of task lists i.e. the sequence of actions it needs to take and finally determines if a task has been completed.
 
-&nbsp;
-
-## ✦ **Tools** [#tools]
+## Tools [#tools]
 
 A system doesn't necessarily need to have access to tools to be an agent. But without them there is a limitation due to a LLM's capabilities (we've heard this many times like- knowledge cut-off and only being able to generate texts).
 
@@ -61,13 +59,13 @@ There are generally 3 categories of tools which can be considered:
 2. Capability Extension
 3. Tools that let your agent act upon its environment
 
-**1. Knowledge augmentation**
+### 1. Knowledge augmentation [#1-knowledge-augmentation]
 
 I think we've seen this multiple times already- How context to your model is absolutely essential and directly proportional to its performance. Again this is due to the classic knowledge cutoff scenario for LLMs.
 
 This is where Web Search capabilities come in. Another thing that needs to be added here is that, the Internet API is very vast and it includes many APIs within it like Search API, News API, Social Media API etc. Therefore choose your Internet API with care.
 
-**2. Capability Extension**
+### 2. Capability Extension [#2-capability-extension]
 
 Again, a repeated case. But there are different examples like giving a model:
 
@@ -80,7 +78,7 @@ More complex capabilities can be: Code Interpreter where we can let it run, exec
 
 Same use case comes in where ChatGPT can also generate images and execute codes along with its text generation capability.
 
-**3. Write actions**
+### 3. Write actions [#3-write-actions]
 
 So far we have only discussed on how LLM tools only have read-only access. But what if they can perform write actions as well?
 
@@ -96,9 +94,7 @@ While this also comes with potential risks (like the case we saw with [replit wh
 
 <Tweet url="https://twitter.com/MoShahx07/status/1948230399802659195" />
 
-&nbsp;
-
-## ✦ **Planning** [#planning]
+## Planning [#planning]
 
 Here comes the important question- How can these tools actually be used?
 
@@ -106,7 +102,7 @@ When we think of a task, it is defined by its goal and constraints. Example: *Bo
 
 So, effective planning required the model to- understand the task -> consider different options to achieve that task -> and choosing the most promising one.
 
-### **I. An overview on planning:** [#i-an-overview-on-planning]
+### I. An overview on planning [#i-an-overview-on-planning]
 
 When we are given a task, there are multiple ways it can be done, but not all will lead to a successful outcome. Therefore we need to be able to choose the one which is efficient and has a good success rate.
 
@@ -125,9 +121,10 @@ Another useful addition to your multi-agent system can be the addition of an int
 - The most important one would be to classify if the task is 'Irrelevant' and being able to politely say so if that's the case rather than suggesting some impossible solution.
 
 In all of this it is important to know that we can include human-in-the-loop in any of these steps to have a firm grip on the outcomes. Finally, here is how the overview of planning looks like:
-Plan generation -> Reflection and Error correction -> Execution -> Reflection and Error correction.
 
-### **II. Foundation models as planners:** [#ii-foundation-models-as-planners]
+> Plan generation -> Reflection and Error correction -> Execution -> Reflection and Error correction.
+
+### II. Foundation models as planners [#ii-foundation-models-as-planners]
 
 This section of the book felt more like an open discussion on how LLMs (especially Autoregressive Language Models) aren't good at planning. But the author kind of disagrees (and I think she is right) by saying, "Planning is essentially a *Search* problem. And *search* involves *Backtracking*".
 
@@ -135,7 +132,7 @@ When we are at a point of the task where there are two paths A & B. If A is take
 
 As a conclusion to that, even if AI can't plan, it can still be part of the planner. It might be possible to augment an LLM with *search tool and a state tracking system* to help it plan.
 
-### **III. Plan generation:** [#iii-plan-generation]
+### III. Plan generation [#iii-plan-generation]
 
 The simplest way to turn a model into a plan generator is through prompt engineering. We can tell it to generate a plan for the provided task, tell what all tools it has access to etc. But even here there maybe some issues like: How can we determine the parameters to the functions which do the tool calling? or worse, calling the wrong function with the wrong parameters.
 
@@ -147,7 +144,7 @@ Here are a few approaches which the author suggests to make an agent better at p
 - Use a stronger model as they are better at planning.
 - Fine tuning a model specifically for plan generation.
 
-### **IV. Function calling:** [#iv-function-calling]
+### IV. Function calling [#iv-function-calling]
 
 Many model providers offer tool use for their models, effectively turning their models into agents.
 
@@ -155,28 +152,27 @@ A tool is a function. Therefore invoking a tool is called *function calling*.
 
 Now, all models have different APIs for their tool calling. But in general this is how it's done:
 
-1. Create a tool inventory:
+1. **Create a tool inventory**
 	- Declare all the tools you might want the model to use.
 	- Each tool is defined by its:
 		- Execution entry point (Eg. Function name)
 		- Parameters
 		- Documentation (Eg. What function does, What parameter it needs)
 
-2. Specify what tools the agent can use:
+2. **Specify what tools the agent can use**
 	- As different queries need different tools.
 	- You can go on and put further rules if the model even needs to invoke tools at all with settings like: `required`, `auto`, `none`.
 
-Fun fact :) this is also the core implementation I used for my [AI persona project](https://chat.muhammedshah.com).
+> Fun fact :) this is also the core implementation I used for my [AI persona project](https://chat.muhammedshah.com).
 
 Finally, while working with these, always ask the system to return the parameter values for the respective function invoked, will be useful for evaluation.
 
-### **V. Planning granularity:** [#v-planning-granularity]
+### V. Planning granularity [#v-planning-granularity]
 
 We already learnt how plan is like a roadmap to execute tasks. There are different ways to do this:
 
-Detailed plan -> Hard to generate -> Easy to execute
-
-High level plan -> Easy to generate -> Hard to execute
+- Detailed plan -> Hard to generate -> Easy to execute
+- High level plan -> Easy to generate -> Hard to execute
 
 Anyway the idea here is to break it down to simple doable tasks (Hello there Mr. James Clear).
 
@@ -184,7 +180,7 @@ But the main takeaway from this section to me was the naming convention for your
 
 So the suggestion here would be to name your tools using a more Natural Language approach. As that will not only make it more robust to changes but is also easier for your model to understand therefore makes less hallucination (this is particularly useful for weaker models). Examples of Natural Language naming convention: `get current date`, `retrieve best selling product last week`, `retrieve product information`, `generate query`, `generate response`.
 
-### **VI. Complex plans:** [#vi-complex-plans]
+### VI. Complex plans [#vi-complex-plans]
 
 The order in which actions are executed are called *control flow*. There are different types: Sequential, Parallel, If Statement and For loop. The following diagram explains that really well.
 
@@ -194,9 +190,9 @@ The order in which actions are executed are called *control flow*. There are dif
 
 The point of this is that we use this to check the capability of the model: Can it check 10 websites simultaneously? If so (i.e. it can do parallel execution) it can significantly reduce the latency perceived by the users.
 
-### **VII. Reflection and Error Correction:** [#vii-reflection-and-error-correction]
+### VII. Reflection and Error Correction [#vii-reflection-and-error-correction]
 
-*"Even the best plans need to be constantly evaluated and adjusted to maximize their chance of success".*
+> *"Even the best plans need to be constantly evaluated and adjusted to maximize their chance of success".*
 
 Reflection and Error correction can go hand-in-hand in an agentic system. There is also ReAct (Reason + Act).
 
@@ -206,7 +202,7 @@ Finally, it is important to note that reflection is easier to implement than pla
 
 'Reflection' means 'Thinking' which means 'More tokens' needed (which also means more computation need and less room for model context).
 
-### **VIII. Tool Selection:** [#viii-tool-selection]
+### VIII. Tool Selection [#viii-tool-selection]
 
 We've seen how tools play a crucial role in a task's success so tool selection is also a crucial consideration. Here are few observation which the author has provided:
 
@@ -224,18 +220,15 @@ There was another interesting perspective mentioned where, as humans when we are
 
 Another idea was to keep a skill manager which the agent can enquire to. As it keeps track of which tools helped in successful completion of task. Therefore keeping track of it in its list for later reuse.
 
-&nbsp;
-
-## ✦ **Agent Failure modes and Evaluation** [#agent-failure-modes-and-evaluation]
+## Agent Failure modes and Evaluation [#agent-failure-modes-and-evaluation]
 
 I think we've already pretty much covered this. It's through evaluations we detect failures. Obviously there are many reasons for it (Planning failures, Tool failures, Efficiency - time of execution and how much it can do), but it's mainly caused in tool calling. So continuous testing and evaluation is what will fix it.
 
-&nbsp;
-
-## ✦ **Memory** [#memory]
+## Memory [#memory]
 
 This section is something I initially almost neglected when I first read the chapter content, only to later realise how crucial it is, especially when the author quoted:
-"Both RAG and Agents have patterns that often involve processing information beyond that model's context limit. So having a memory system that supplements the model context limit can help significantly to improve its performance".
+
+> "Both RAG and Agents have patterns that often involve processing information beyond that model's context limit. So having a memory system that supplements the model context limit can help significantly to improve its performance".
 
 This is also how I first encountered [Letta AI](https://letta.com) and what they were working on with MemGPT.
 
@@ -246,11 +239,15 @@ Memory refers to the mechanism that allows models to retain and utilize informat
 - For RAG: Needs more context the more and more it retrieves.
 - For Agents: Storing instructions, Examples, Tool inventory, Context, Plans, Tool outputs and Reflections.
 
+### Types of knowledge [#types-of-knowledge]
+
 There are 3 types of knowledge which models can use:
 
-1. Internal knowledge- The data it was trained on.
-2. Short-term knowledge- The instructions passed with the context.
-3. Long-term knowledge- External data source.
+1. **Internal knowledge:** The data it was trained on.
+2. **Short-term knowledge:** The instructions passed with the context.
+3. **Long-term knowledge:** External data source.
+
+### Memory retrieval and management [#memory-retrieval-and-management]
 
 Next we focus on the two functions which a memory system consists of: Memory Retrieval and Memory Management.
 
@@ -260,5 +257,3 @@ There were few approaches mentioned on handling memory which I wanted to mention
 
 - Making a summary of the conversation (I've tried this, worked well for [ChatAI](https://chat.muhammedshah.com))
 - Reflecting on what is generated- Compare what was made and what was actually talked on and see if there are any newer points to be added.
-
-&nbsp;

@@ -1,30 +1,27 @@
 ---
 title: "Prompt Engineering"
 icon: PenLine
-hideToc: true
 ---
 
 {/* Was a heading; the span keeps old links to #chapter-5 working. */}
-<span id="chapter-5" />**Chapter 5**
+<span id="chapter-5" />
 
-*Topic: Prompt Engineering* | *Date: July, 2025*
+<Callout type="info" title="Chapter 5">
+**Topic:** Prompt Engineering | **Date:** July, 2025
+</Callout>
 
------
-
-<Icon name="Sparkle" /> **Instructions to a model**
+## Instructions to a model [#instructions-to-a-model]
 
 - It is important to evaluate the model's instruction following capability. As sometimes no matter how good the prompt is, if the model is bad at it, it won't be able to do it.
 - GPT-4 works better when there is a task description on the top. On the contrast, Llama3 works better when there is a task description on the bottom.
 
-
 > Models are better at understanding instructions when either given at the beginning or at the end, rather than in the middle.
+>
 > If you feel the models performance becoming worse when provided with more context, then you should consider a way to shorten your prompts.
-> 
+>
 > **During outputs: Mention 'Don't want preambles' (Those initial bot responses).**
 
-&nbsp;
-
-<Icon name="Sparkle" /> **Context to models**
+## Context to models [#context-to-models]
 
 Providing context to models can mitigate hallucinations:
 
@@ -33,9 +30,7 @@ Providing context to models can mitigate hallucinations:
 
 	- The process of gathering necessary context for a given query is called **Context Construction**.
 
-&nbsp;
-
-<Icon name="Sparkle" /> **Quick important tips**
+## Quick important tips [#quick-important-tips]
 
 - Decompose a prompt into smaller prompts targeting different subtask.
 - Read the prompting guide provided by the developer (if any).
@@ -43,5 +38,3 @@ Providing context to models can mitigate hallucinations:
 - Version your prompts - Test your changes systematically.
 - Standardize your evaluation metrics and evaluation data, so that we can compare the performance of different tasks.
 - Evaluate your prompt for the system as a whole. As sometimes it may do well for a subtask but bad for the whole system.
-
-&nbsp;

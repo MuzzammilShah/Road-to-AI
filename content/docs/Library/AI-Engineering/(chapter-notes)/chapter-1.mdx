@@ -1,21 +1,20 @@
 ---
 title: "Introduction to AI Engineering"
 icon: BookOpen
-hideToc: true
 ---
 
 {/* Was a heading; the span keeps old links to #chapter-1 working. */}
-<span id="chapter-1" />**Chapter 1**
+<span id="chapter-1" />
 
-*Topic: Introduction - AI Engineering* | *Date: July, 2025*
+<Callout type="info" title="Chapter 1">
+**Topic:** Introduction to AI Engineering | **Date:** July, 2025
+</Callout>
 
------
+## AI Engineering [#ai-engineering]
 
-<Icon name="Sparkle" /> **AI Engineering:** The process of building applications on top of readily available ML models.
+The process of building applications on top of readily available ML models.
 
-&nbsp;
-
-<Icon name="Sparkle" /> **Tokens/Tokenization:**
+## Tokens and Tokenization [#tokens-and-tokenization]
 
 - The basic unit of a language model is called **Token**.
 
@@ -28,16 +27,14 @@ hideToc: true
 
 - A small number of tokens can be used to construct a large number of distinct words. *Similar to how we can use few letters of the alphabet to construct more words.*
 
-- Vocabulary of different models:
+### Vocabulary of different models [#vocabulary-of-different-models]
 
-	- Mistral 8x7B -> 32,000
-	- GPT-4 -> 100,256
+- Mistral 8x7B -> 32,000
+- GPT-4 -> 100,256
 
 > Tokenization method and Vocabulary size are decided by the model developers.
 
-&nbsp;
-
-<Icon name="Sparkle" /> **Why do language models prefer models prefer tokens as their unit instead of words?**
+## Why language models prefer tokens over words [#why-language-models-prefer-tokens-over-words]
 
 - Tokens allow words to be broken up into different meaningful components. *Example: Try + ing*.
 - There are much less unique tokens compared to unique words.
@@ -45,9 +42,9 @@ hideToc: true
 
 Therefore, a balance is maintained between: (1) Fewer units than words and (2) Retaining more meaning than individual characters.
 
-&nbsp;
+## Types of Language Models (LMs) [#types-of-language-models-lms]
 
-<Icon name="Sparkle" /> **Types of Language Models (LMs):** Masked LM and Autoregressive LM.
+Masked LM and Autoregressive LM.
 
 - Masked LM: Has context surrounding the token which needs to be predicted.
 
@@ -57,7 +54,7 @@ Therefore, a balance is maintained between: (1) Fewer units than words and (2) R
 
 	*Why does the chicken cross the* [predict]
 
-So, when can we use either?
+### When to use either [#when-to-use-either]
 
 - Masked:
 
@@ -70,16 +67,18 @@ So, when can we use either?
 	- Predicts next token based on the proceeding tokens.
 	- Text Generation (therefore this is more popular haha)
 
-&nbsp;
-
-<Icon name="Sparkle" /> **Language Models**
+## Language Models [#language-models]
 
 Language models are just one of the different ML algorithms like Object detection, Topic modeling, Recommender systems, Weather forecasting, Stock prediction etc. But what made them different is the process of training called *self-supervision*.
+
+### Supervised and Self-Supervised training [#supervised-and-self-supervised-training]
 
 - Supervised training: Training ML algorithm using labelled data.
 - Self-Supervised training: Instead of taking explicit labels, models infer labels from input data.
 
 Like we've seen `<BOS>` `<EOS>` where they are essential markers and each is treated as one special token.
+
+### Parameters [#parameters]
 
 The size of the language model is determined by a term called **Parameters**. This is the variable that is updated through the learning process.
 
@@ -94,29 +93,21 @@ Therefore we can say - more the parameters, greater is its capacity to learn des
 >
 > You can train a large model with small dataset, but that's a waste of compute. You can instead achieve similar results with smaller LM.
 
-&nbsp;
-
-<Icon name="Sparkle" /> **Large Multimodal Model (LMM)**
+## Large Multimodal Model (LMM) [#large-multimodal-model-lmm]
 
 A model that can work with more than one modality. Example: Can process both text and images to produce outputs.
 
-&nbsp;
+## Embedding [#embedding]
 
-<Icon name="Sparkle" /> **Embedding** (Simple definition): Vectors that aim to capture the meaning of the original text.
+Simple definition: Vectors that aim to capture the meaning of the original text.
 
-&nbsp;
-
-<Icon name="Sparkle" /> **Three layers of the AI Stack**
+## Three layers of the AI Stack [#three-layers-of-the-ai-stack]
 
 1. **Application Development**: AI Interface, Prompt engineering, Context construction, Evaluation.
 2. **Model Development**: Modeling and Training, Inference Optimization, Fine tuning, Dataset engineering, Evaluation.
 3. **Infrastructure**: Model serving, Managing data, Compute and monitoring.
 
-&nbsp;
-
-<Icon name="Sparkle" /> **Prompting vs Fine-tuning**
+## Prompting vs Fine-tuning [#prompting-vs-fine-tuning]
 
 - Prompting: Adapting a model without updating the model weights.
 - Fine-tuning: Requires updating model weights.
-
-&nbsp;
