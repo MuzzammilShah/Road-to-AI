@@ -1,5 +1,5 @@
 {
   "title": "Backpropagation",
   "icon": "GitBranch",
-  "pages": ["index", "notes", "notebooks"]
+  "pages": ["index", "---Lecture Notes---", "...notes", "---Notebooks---", "...notebooks"]
 }
