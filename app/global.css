@@ -45,6 +45,22 @@
 }
 
 /*
+ * Sidebar separators (wrappers added by the `sidebar-separators` plugin in lib/source.ts): a group
+ * or heading label (`---Label---` in meta.json) in small caps, and a bare `---` as a thin line.
+ */
+.sidebar-heading {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sidebar-divider {
+  flex: 1;
+  height: 1px;
+  margin-block: 0.5rem 0.25rem;
+  background-color: var(--color-fd-border);
+}
+
+/*
  * Graph-paper grid background (the landing and the section overview pages). Straight 1px lines with a
  * solid dot at every intersection, all tinted by `--grid-accent`: a neutral ink on the landing, the
  * section's accent on a section overview page (set inline there). One `color-mix` tint per shade, so
@@ -176,6 +192,43 @@ html > body[data-scroll-locked] {
   height: auto;
 }
 
+/*
+ * Page titles are in caps, with no line under them. Dividers belong to the main headings (`##`, the
+ * un-indented TOC entries), with generous space above each section, and to the end of the page (the
+ * `<hr>` in app/(docs)/[...slug]/page.tsx). Pages need no manual `&nbsp;`/`---` around headings.
+ * Remove `text-transform` + `letter-spacing` for page titles in normal case.
+ */
+.page-title {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.prose :where(h2):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  margin-block: 3.5rem 1.25rem;
+  border-bottom: 1px solid var(--color-fd-border);
+  padding-bottom: 0.5rem;
+}
+
+.prose :where(h3):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  margin-top: 2.25rem;
+}
+
+.prose :where(h2 + h3, h3 + h4) {
+  margin-top: 1rem;
+}
+
+.prose > :where(h2, h3):first-child {
+  margin-top: 0.5rem;
+}
+
+/* Quotes hold side notes here, so plain text instead of the theme's bold italics in quote marks. */
+.prose :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  color: var(--color-fd-muted-foreground);
+  font-style: normal;
+  font-weight: 400;
+  quotes: none;
+}
+
 /* Links in notes take the section colour on hover (Fumadocs fades them to 80% opacity instead). */
 .prose :where(a:not([data-card])):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
   transition: color 150ms ease;
@@ -184,6 +237,15 @@ html > body[data-scroll-locked] {
 .prose :where(a:not([data-card])):not(:where([class~="not-prose"], [class~="not-prose"] *)):hover {
   color: var(--color-fd-primary);
   opacity: 1;
+}
+
+/* Coloured note boxes of the course notebooks: text inside keeps the box's own colour. */
+.prose div[style*="background"] :is(h4, strong, b, code, li, a) {
+  color: inherit;
+}
+
+.prose div[style*="background"] code {
+  background-color: transparent;
 }
 
 /* Markdown output of a notebook cell (scripts/convert-notebooks.mjs), set apart from the prose. */

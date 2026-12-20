@@ -1,10 +1,12 @@
 ---
-title: "Exercise 2"
+title: "Exercise 2 · Cross-Entropy"
 ---
 
 {/* Generated from notebooks/NeuralNetworks/Makemore-part4/exercise-2.ipynb by scripts/convert-notebooks.mjs. Do not edit: edit the notebook and run `npm run notebooks`. */}
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Makemore-part4/exercise-2.ipynb" />
+
+## Starter code [#starter-code]
 
 ```python
 # This exercise wasn't exactly smooth sailing for me, but I did try to understand most of it. Will try to come back to this whenever I can
@@ -162,11 +164,9 @@ loss
 tensor(3.3596, grad_fn=<NegBackward0>)
 ```
 
-Similar boiler plate codes as done in the prev exercise and provided in the starter code^
+Similar boiler plate codes as done in the [prev exercise](/NeuralNetworks/Makemore-part4/exercise-1/) and provided in the starter code^
 
-------------
-
-**EXERCISE 2**
+## Exercise 2 [#exercise-2]
 
 ```python
 # Exercise 2: backprop through cross_entropy but all in one go
@@ -192,6 +192,8 @@ Similar boiler plate codes as done in the prev exercise and provided in the star
 
 In the above example we are seeing how the forward pass is broken down if we do the manual breakdown of calculation vs just directly using PyTorch
 
+### Hint and solution [#hint-and-solution]
+
 [1:28:34](https://youtu.be/q8SA3rM6ckI?si=O-RCp2YO7QbSbUIW&t=5314) to 1:32:48 - Andrej sensei gives us an hint followed with an explanation of solving the equation and convert that to code
 
 ```python
@@ -210,6 +212,8 @@ cmp('logits', dlogits, logits)
 ```text title="Output"
 logits          | exact: False | approximate: True  | maxdiff: 8.381903171539307e-09
 ```
+
+### Breakdown of `dlogits` [#breakdown-of-dlogits]
 
 [1:32:49](https://youtu.be/q8SA3rM6ckI?si=-204uFZWpJPaT9oU&t=5569) to 1:36:36 - Breakdown of what `dlogits` actually is by taking one row and representing it dynamically
 
@@ -260,4 +264,4 @@ plt.imshow(dlogits.detach(), cmap='gray')
 <matplotlib.image.AxesImage at 0x1b1aabfa7a0>
 ```
 
-![Cell 19 output](/notebook-outputs/NeuralNetworks/Makemore-part4/exercise-2/cell-19-1.png)
+![Cell 20 output](/notebook-outputs/NeuralNetworks/Makemore-part4/exercise-2/cell-20-1.png)

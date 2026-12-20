@@ -1,10 +1,12 @@
 ---
-title: "Jupyter Notebook"
+title: "Set C · Notebook"
 ---
 
 {/* Generated from notebooks/NeuralNetworks/Makemore-part2/C-main-notebook.ipynb by scripts/convert-notebooks.mjs. Do not edit: edit the notebook and run `npm run notebooks`. */}
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Makemore-part2/C-main-notebook.ipynb" />
+
+## Starting code [#starting-code]
 
 ```python
 import torch
@@ -24,6 +26,8 @@ stoi = {s:i+1 for i,s in enumerate(chars)}
 stoi['.'] = 0
 itos = {i:s for s,i in stoi.items()}
 ```
+
+## Splitting up the dataset [#splitting-up-the-dataset]
 
 ```python
 # build the dataset
@@ -71,6 +75,8 @@ Xtr.shape, Ytr.shape #dataset
 ```text title="Output"
 (torch.Size([182625, 3]), torch.Size([182625]))
 ```
+
+## Training [#training]
 
 ```python
 g = torch.Generator().manual_seed(2147483647) #For consistency ofcourse, to keep the same values as andrej
@@ -139,7 +145,7 @@ for i in range(40000):
 
 The above cell will take a couple of seconds to run. Training a neural net can take a while, but luckily this is a very small neural network.
 
-**Evaluation:**
+## Evaluation [#evaluation]
 
 ```python
 emb = C[Xdev]
@@ -169,6 +175,8 @@ Training and Dev loss are almost the same. So we know we are not overfitting. Bu
 \
 Therefore to improve the performance we'll need to increase the size of the neural net.
 
+## Visualizing the character embeddings [#visualizing-the-character-embeddings]
+
 ```python
 plt.figure(figsize=(8,8))
 plt.scatter(C[:,0].data, C[:,1].data, s=200)
@@ -177,11 +185,9 @@ for i in range(C.shape[0]):
 plt.grid('minor')
 ```
 
-![Cell 15 output](/notebook-outputs/NeuralNetworks/Makemore-part2/C-main-notebook/cell-15-0.png)
+![Cell 19 output](/notebook-outputs/NeuralNetworks/Makemore-part2/C-main-notebook/cell-19-0.png)
 
-------------
-
--------------
+## Improving the code [#improving-the-code]
 
 Not much changes to what we have done so far, but just some code improvement for the lr value to change based on the iterations.
 
@@ -265,7 +271,7 @@ plt.plot(stepi, lossi)
 [<matplotlib.lines.Line2D at 0x17d66872770>]
 ```
 
-![Cell 27 output](/notebook-outputs/NeuralNetworks/Makemore-part2/C-main-notebook/cell-27-1.png)
+![Cell 31 output](/notebook-outputs/NeuralNetworks/Makemore-part2/C-main-notebook/cell-31-1.png)
 
 ```python
 emb = C[Xtr] # (32, 3, 2)
@@ -291,9 +297,7 @@ loss
 tensor(2.1677, grad_fn=<NllLossBackward0>)
 ```
 
-----
-
-**Sampling from the model**
+## Sampling from the model [#sampling-from-the-model]
 
 ```python
 context = [0] * block_size
@@ -352,5 +356,3 @@ kaysh.
 ```
 
 To be fair, most of them could make sense lol. But atleast this time they definetely sound more name like, so we are defo making progress. So lessgoo xD
-
------------

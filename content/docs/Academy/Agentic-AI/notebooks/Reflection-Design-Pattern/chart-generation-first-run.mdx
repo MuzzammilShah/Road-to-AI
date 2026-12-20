@@ -1,5 +1,5 @@
 ---
-title: "Chart Generation: First Run"
+title: "Chart Generation · First Run"
 ---
 
 {/* Generated from notebooks/Academy/Agentic-AI/notebooks/Reflection-Design-Pattern/chart-generation-first-run.ipynb by scripts/convert-notebooks.mjs. Do not edit: edit the notebook and run `npm run notebooks`. */}
@@ -14,7 +14,6 @@ In a few places, you’ll be encouraged to try making modifications to the code 
 
 Most importantly, ungraded labs are an opportunity to learn at your own pace while getting hands-on experience with the core ideas behind **Agentic AI**. And remember—you’re not learning alone! If you have any questions, feel free to ask in the
 <a href="https://community.deeplearning.ai/c/course-q-a/agentic-ai/567" target="_blank">community</a>
-
 
 ## 1. Introduction [#1-introduction]
 ### 1.1. Lab overview [#11-lab-overview]
@@ -37,11 +36,11 @@ Produce a refined version of the plotting code based on reflection insights and 
 
 *[Image not included: course material, property of DeepLearning.AI.]*
 
-### 🎯 1.2. Learning outcome [#12-learning-outcome]
+### 1.2. Learning outcome [#12-learning-outcome]
 
 By the end of this lab, you will have implemented the reflection pattern in code and used it to improve a data visualization.
 
-## 2. Setup: Initialize environment and client [#2-setup-initialize-environment-and-client]
+## 2. Setup · Initialize environment and client [#2-setup-initialize-environment-and-client]
 
 In this step, you import the key libraries that will support the workflow:  
 
@@ -76,14 +75,14 @@ You’ll build an agentic workflow that generates data visualizations from this 
 
 ## 3. Building the pipeline [#3-building-the-pipeline]
 
-### 3.1 Step 1 — Generate Code to Create a Chart (V1) [#31-step-1-generate-code-to-create-a-chart-v1]
+### 3.1 Step 1 · Generate Code to Create a Chart (V1) [#31-step-1-generate-code-to-create-a-chart-v1]
 
 In this step, you’ll prompt an LLM to write Python code that generates a chart in response to a user query about the coffee dataset. The dataset includes fields such as `date`, `coffee_type`, `quantity`, and `revenue`, and you will pass this schema into the LLM so it knows what data is available.  
 
 The question you’ll ask the model is the same one used in the lecture:  
 **“Create a plot comparing Q1 coffee sales in 2024 and 2025 using the data in coffee_sales.csv.”**
 
-The LLM’s output will be Python code using the **matplotlib** library. Instead of displaying the chart directly, the code will be written between `<execute_python>` tags so it can be extracted and run in later steps. You’ll learn more about these tags in Module 3.
+The LLM’s output will be Python code using the **matplotlib** library. Instead of displaying the chart directly, the code will be written between `<execute_python>` tags so it can be extracted and run in later steps. You’ll learn more about these tags in [Module 3](/Academy/Agentic-AI/notes/3-tool-use/).
 
 ```python
 def generate_chart_code(instruction: str, model: str, out_path_v1: str) -> str:
@@ -148,9 +147,9 @@ Great! You've generated some python code to create a chart!
 
 Notice that the code is wrapped between `<execute_python>` tags. These tags make it easy to automatically extract and run the code in the next step of the workflow.  
 
-You don’t need to worry about the details yet — you’ll learn more about how these tags work in **Module 3**.
+You don’t need to worry about the details yet — you’ll learn more about how these tags work in **[Module 3](/Academy/Agentic-AI/notes/3-tool-use/)**.
 
-### 3.2. Step 2 — Execute Code and Create Chart [#32-step-2-execute-code-and-create-chart]
+### 3.2. Step 2 · Execute Code and Create Chart [#32-step-2-execute-code-and-create-chart]
 
 In this step, you’ll use a regular expression to extract the Python code that the LLM generated in the previous step (the part written between `<execute_python>` tags). Once extracted, you’ll run this code to produce the **first draft chart**.  
 
@@ -196,7 +195,7 @@ utils.print_html(
 
 <NotebookHtmlOutput src="/notebook-outputs/Academy/Agentic-AI/notebooks/Reflection-Design-Pattern/chart-generation-first-run/cell-14-1.html" />
 
-### 3.3. Step 3 — Reflect on the output [#33-step-3-reflect-on-the-output]
+### 3.3. Step 3 · Reflect on the output [#33-step-3-reflect-on-the-output]
 
 The goal here is to simulate how a human would review a first draft of a chart—looking for strengths, weaknesses, and areas for improvement.
 
@@ -316,7 +315,7 @@ Note that, the model is instructed to return its response in **JSON format**.
 
 We also include a **“constraints” section** in the prompt. These rules (e.g., use matplotlib only, save the file to a specific path, call `plt.close()` at the end) help the model generate consistent, runnable code that fits the workflow. Without these constraints, the output might vary too much or include unwanted formatting.
 
-### 3.4 Step 4 — Generate and Execute Improved Version (V2) [#34-step-4-generate-and-execute-improved-version-v2]
+### 3.4 Step 4 · Generate and Execute Improved Version (V2) [#34-step-4-generate-and-execute-improved-version-v2]
 
 In this final step, it’s time to generate and run the improved version of the chart (V2).  
 After running the cell, you’ll see **both the reflection written by the LLM** (explaining what needed improvement) **and the new code it generated**. The new code will then be executed to produce the updated chart.
@@ -361,13 +360,9 @@ utils.print_html(
 
 Output is attached in `first-execution-chat_v2.png`
 
------
+## ONLY EXECUTED TILL HERE^ BELOW CELLS EXECUTIONS CAN BE FOUND IN [`full-workflow-execution.ipynb`](/Academy/Agentic-AI/notebooks/Reflection-Design-Pattern/chart-generation-full-workflow/). [#only-executed-till-here-below-cells-executions-can-be-found-in-full-workflow-executionipynb]
 
-## **ONLY EXECUTED TILL HERE^ BELOW CELLS EXECUTIONS CAN BE FOUND IN `full-workflow-execution.ipynb`.** [#only-executed-till-here-below-cells-executions-can-be-found-in-full-workflow-executionipynb]
-
------
-
-### 4. Put it all together — creating the end-to-end workflow [#4-put-it-all-together-creating-the-end-to-end-workflow]
+### 4. Put it all together · creating the end-to-end workflow [#4-put-it-all-together-creating-the-end-to-end-workflow]
 
 Now it’s time to wrap everything into a single automated workflow the agent can run from start to finish.
 

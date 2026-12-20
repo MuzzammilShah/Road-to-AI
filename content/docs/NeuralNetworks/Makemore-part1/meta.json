@@ -1,15 +1,15 @@
 {
   "title": "Language Model-1",
+  "icon": "Type",
   "pages": [
     "index",
-    "---Set A---",
+    "---Lecture Notes---",
     "A-main-makemore-part1",
-    "A-Main-Notebook",
-    "---Set B---",
     "B-main-makemore-part1",
-    "B-Main-Notebook",
-    "---Set C---",
     "C-main-makemore-part1",
+    "---Notebooks---",
+    "A-Main-Notebook",
+    "B-Main-Notebook",
     "C-Main-Notebook"
   ]
 }

@@ -11,7 +11,7 @@ title: "SQL Query Generation"
 
 In this lab, you will explore how the reflection pattern can improve an agentic workflow that converts natural language questions to database queries written in SQL. You’ll see how an agent can spot issues in its own outputs, refine them, and improve it’s response before giving a final answer.
 
-### 🎯 1.2 Learning outcome [#12-learning-outcome]
+### 1.2 Learning outcome [#12-learning-outcome]
 
 You will practice applying the reflection pattern to improve an agentic workflow’s ability to write SQL queries. To do this, you will code a reflection step into the workflow, so the agent:
 
@@ -20,7 +20,7 @@ You will practice applying the reflection pattern to improve an agentic workflow
 * Checks its responses and tool use.
 * Refines the output before submitting the final answer.
 
-## 2. Setup: Initialize Environment and Client [#2-setup-initialize-environment-and-client]
+## 2. Setup · Initialize Environment and Client [#2-setup-initialize-environment-and-client]
 
 In this step, you will prepare your workspace so you can start coding right away. You will:
 
@@ -49,7 +49,7 @@ _ = load_dotenv()
 
 ### 2.1 Getting started with AISuite [#21-getting-started-with-aisuite]
 
-The labs in this course will make use of a package called aisuite [aisuite repository](https://github.com/andrewyng/aisuite)  that makes it easy to call LLMs hosted by different model providers. Andrew will discuss more details of aisuite in Module 3. Now, initialize the `aisuite client`. This client gives you a single, unified way to connect and interact with different LLMs — so you don’t have to worry about each model having its own setup.
+The labs in this course will make use of a package called aisuite [aisuite repository](https://github.com/andrewyng/aisuite)  that makes it easy to call LLMs hosted by different model providers. Andrew will discuss more details of aisuite in [Module 3](/Academy/Agentic-AI/notes/3-tool-use/). Now, initialize the `aisuite client`. This client gives you a single, unified way to connect and interact with different LLMs — so you don’t have to worry about each model having its own setup.
 
 ```python
 import aisuite as ai
@@ -205,7 +205,7 @@ Then, the LLM can also consider the **actual query execution results** to catch 
 
 Together, these approaches show how reflection makes your SQL workflow more **reliable and accurate**—by first checking the logic on paper and then validating it against real data.
 
-#### 3.2.1. First Attempt: Refine a SQL query [#321-first-attempt-refine-a-sql-query]
+#### 3.2.1. First Attempt · Refine a SQL query [#321-first-attempt-refine-a-sql-query]
 
 In this function, you ask an LLM to **review** a SQL query against the original question and the schema (e.g., as the one defined in section 3.1.). The model reflects on whether the query fully answers the question and, if not, proposes an improved version.
 
@@ -335,7 +335,7 @@ As mentioned before, this happened because the SQL multiplied `qty_delta * unit_
 
 </div>
 
-#### 3.2.2. Final Approach: Refine an SQL Query with External Feedback [#322-final-approach-refine-an-sql-query-with-external-feedback]
+#### 3.2.2. Final Approach · Refine an SQL Query with External Feedback [#322-final-approach-refine-an-sql-query-with-external-feedback]
 
 Unlike the previous step, where the model only **reviewed the SQL text**, you will now provide the **actual query execution results** as external feedback.  
 This feedback comes from running the SQL query against the database—just like in Andrew’s video example—so the LLM can use the real output to evaluate whether the query truly answers the question.
@@ -469,7 +469,7 @@ Now the output is **positive and meaningful**, showing the correct color with th
 
 </div>
 
-### 3.3. Putting it all together — Building the Database Query Workflow [#33-putting-it-all-together-building-the-database-query-workflow]
+### 3.3. Putting it all together · Building the Database Query Workflow [#33-putting-it-all-together-building-the-database-query-workflow]
 
 In this step, **you** will use a function that automates the entire workflow of creating, running, and improving SQL queries with an LLM.
 

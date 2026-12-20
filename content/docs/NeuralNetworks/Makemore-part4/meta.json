@@ -1,11 +1,13 @@
 {
   "title": "Language Model-4",
+  "icon": "Wrench",
   "pages": [
     "index",
-    "---Notes and Codes---",
+    "---Exercises---",
     "exercise-1",
     "exercise-2",
     "exercise-3",
+    "---Notebooks---",
     "final-code"
   ]
 }

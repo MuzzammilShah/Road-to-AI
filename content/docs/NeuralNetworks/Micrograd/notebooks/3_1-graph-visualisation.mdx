@@ -6,7 +6,9 @@ title: "Graph Visualisation"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Micrograd/notebooks/3_1-graph-visualisation.ipynb" />
 
-**Note: Start from 3-value-object.ipynb and then come back to this notebook**
+**Note: Start from the [Value Object notebook](/NeuralNetworks/Micrograd/notebooks/3-value-object/) and then come back to this notebook**
+
+## Starting from the Value object [#starting-from-the-value-object]
 
 ```python
 class Value:
@@ -41,7 +43,7 @@ d
 Value(data=4.0)
 ```
 
-------------------------------
+## Drawing the graph [#drawing-the-graph]
 
 ```python
 from graphviz import Digraph
@@ -83,9 +85,9 @@ def draw_dot(root):
 draw_dot(d)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/3_1-graph-visualisation/cell-5-0.svg" alt="Cell 5 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/3_1-graph-visualisation/cell-6-0.svg" alt="Cell 6 output" loading="lazy" />
 
-----------------------------
+## Adding labels [#adding-labels]
 
 Same graph, but we are just adding labels
 
@@ -163,9 +165,9 @@ def draw_dot(root):
 draw_dot(d)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/3_1-graph-visualisation/cell-11-0.svg" alt="Cell 11 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/3_1-graph-visualisation/cell-12-0.svg" alt="Cell 12 output" loading="lazy" />
 
-------------------------
+## Adding another layer [#adding-another-layer]
 
 Adding another layer to this NN
 
@@ -224,6 +226,4 @@ def draw_dot(root):
 draw_dot(L)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/3_1-graph-visualisation/cell-16-0.svg" alt="Cell 16 output" loading="lazy" />
-
-----------------------
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/3_1-graph-visualisation/cell-17-0.svg" alt="Cell 17 output" loading="lazy" />

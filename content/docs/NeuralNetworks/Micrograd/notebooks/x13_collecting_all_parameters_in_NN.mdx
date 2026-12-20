@@ -6,6 +6,8 @@ title: "Collecting all parameters in Neural Net"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Micrograd/notebooks/x13_collecting_all_parameters_in_NN.ipynb" />
 
+## Initial template [#initial-template]
+
 ```python
 from graphviz import Digraph
 
@@ -146,7 +148,7 @@ class Value:
         node._backward()
 ```
 
----------------
+## The MLP [#the-mlp]
 
 ```python
 import random
@@ -193,7 +195,7 @@ n(x)
 Value(data=-0.33393070997191954)
 ```
 
------------
+## Collecting the parameters [#collecting-the-parameters]
 
 Now, we'll be returning the **parameters** from the MLP. So that will be from Neuron -> Layer -> MLP
 

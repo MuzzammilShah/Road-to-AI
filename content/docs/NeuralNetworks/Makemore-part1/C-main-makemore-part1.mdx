@@ -1,20 +1,16 @@
 ---
-title: "Lecture Notes"
+title: "Set C · Gradient Descent"
 ---
-
-----------
 
 Now we are gonna fine-tune the W to optimize/minimize the loss, so we find a good value of W using gradient based optimization | **Timestamp:** [01:33:13](https://youtu.be/PaCmpygFfXo?si=V2C7LeM4z3eZS8Vi&t=5593) 
 
 Recap of micrograd, revised the forward pass, backward pass and the calculation of the loss value. 
 
-**Note: In Micrograd, we had built everything from scratch. The Value object, Calculation functions (for forward and backward) passes. Here we'll be using PyTorch itself, so it's a direct syntactical application.**
-
-&nbsp;
+**Note: In [Micrograd](/NeuralNetworks/Micrograd/), we had built everything from scratch. The Value object, Calculation functions (for forward and backward) passes. Here we'll be using PyTorch itself, so it's a direct syntactical application.**
 
 ## Vectorized loss [#vectorized-loss]
 
-#### **Timestamp**: [01:35:49](https://www.youtube.com/watch?v=PaCmpygFfXo&t=5749s) [#timestamp-013549]
+#### Timestamp [01:35:49](https://www.youtube.com/watch?v=PaCmpygFfXo&t=5749s) [#timestamp-013549]
 
 First in the forward pass, we have to calculate the loss value. Now, unlike in Micrograd where we used Mean Squared Error, here we'll use the Negative Log Likelihood.
 Because there is was a Regression problem, now it is a classification one.
@@ -22,11 +18,9 @@ Because there is was a Regression problem, now it is a classification one.
 Here we are basically seeing what is the probability value that the model assigns to the next occurring character in the sequence.
 So `xs` is the first character and `ys` is the next occurring character, so we check the probability value according to that.
 
-&nbsp;
-
 ## Backward and update, in PyTorch [#backward-and-update-in-pytorch]
 
-#### **Timestamp**: [01:38:36](https://www.youtube.com/watch?v=PaCmpygFfXo&t=5916s) [#timestamp-013836]
+#### Timestamp [01:38:36](https://www.youtube.com/watch?v=PaCmpygFfXo&t=5916s) [#timestamp-013836]
 
 **Backward:**
 We calculated the backward pass. First we get the grad values to zero and then backpropagate through (Using PyTorch, so it is a lot more easier).
@@ -38,11 +32,9 @@ Finally, here we just update the W.data values, basically nudging them slightly 
 Then finally we can perform the gradient descent cycle. After we update the value, when we do forward pass again, it should slightly decrease the loss value.
  **So when we achieve low loss, it means that the NN is assigning high probabilities to the next correct character.**
 
-&nbsp;
-
 ## Putting everything together [#putting-everything-together]
 
-#### **Timestamp**: [01:42:55](https://www.youtube.com/watch?v=PaCmpygFfXo&t=6175s) [#timestamp-014255]
+#### Timestamp [01:42:55](https://www.youtube.com/watch?v=PaCmpygFfXo&t=6175s) [#timestamp-014255]
 
 We put all of the codes and process we have done right now all together. We can see how it is more efficient to perform these steps using a neural network. 
 
@@ -100,13 +92,11 @@ for k in range(20):
   W.data += -50 * W.grad
 ```
 
-&nbsp;
-
 ## Notes [#notes]
 
-#### Note 1: one-hot encoding really just selects a row of the next Linear layer's weight matrix | **Timestamp**: [01:47:49](https://www.youtube.com/watch?v=PaCmpygFfXo&t=6469s) [#note-1-one-hot-encoding-really-just-selects-a-row-of-the-next-linear-layers-weight-matrix-timestamp-014749]
+#### Note 1 · one-hot encoding really just selects a row of the next Linear layer's weight matrix · Timestamp [01:47:49](https://www.youtube.com/watch?v=PaCmpygFfXo&t=6469s) [#note-1-one-hot-encoding-really-just-selects-a-row-of-the-next-linear-layers-weight-matrix-timestamp-014749]
 
-#### Note 2: model smoothing as regularization loss | **Timestamp**: [01:50:18](https://www.youtube.com/watch?v=PaCmpygFfXo&t=6618s) [#note-2-model-smoothing-as-regularization-loss-timestamp-015018]
+#### Note 2 · model smoothing as regularization loss · Timestamp [01:50:18](https://www.youtube.com/watch?v=PaCmpygFfXo&t=6618s) [#note-2-model-smoothing-as-regularization-loss-timestamp-015018]
 
 So the above 2 chapters were like these additional notes where he compares how the steps we followed during the manual steps is almost exactly similar to the NN approach. Pretty cool, but I guess I'll understand it a lot better if I watch it a couple of more times.
 
@@ -115,19 +105,15 @@ So the above 2 chapters were like these additional notes where he compares how t
 
 **This part: `+ 0.01*(W**2).mean()` This basically helped with the smoothening (Like how we did in the manual process of adding value to N, either 1,2 or 1000. So they all become uniform/smoothened)**
 
-&nbsp;
-
 ## Sampling from the neural net [#sampling-from-the-neural-net]
 
-#### **Timestamp**: [01:54:31](https://www.youtube.com/watch?v=PaCmpygFfXo&t=6871s) [#timestamp-015431]
+#### Timestamp [01:54:31](https://www.youtube.com/watch?v=PaCmpygFfXo&t=6871s) [#timestamp-015431]
 
 Finally here we just saw how sampling from this model produces the outputs (Spoiler alert: it will be the same as how we made the model manually, coz... it is the same model just that we made it using Neural nets) :)
 
-&nbsp;
-
 ## Conclusion [#conclusion]
 
-#### **Timestamp**: [01:56:16](https://www.youtube.com/watch?v=PaCmpygFfXo&t=6976s) [#timestamp-015616]
+#### Timestamp [01:56:16](https://www.youtube.com/watch?v=PaCmpygFfXo&t=6976s) [#timestamp-015616]
 
 We introduced the bigram character level language model.
 We saw how we could: Train the model, Sample from the model and Evaluate the quality of the model using the Negative Log Likelihood (NLL) loss.

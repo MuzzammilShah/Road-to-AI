@@ -1,6 +1,4 @@
 {
-  "title": "GPT-Tokenizer",
-  "pages": [
-    "index"
-  ]
+  "title": "Tokenizer",
+  "pages": ["index"]
 }

@@ -1,12 +1,14 @@
 ---
-title: "Jupyter Notebook"
+title: "Set A · Notebook"
 ---
 
 {/* Generated from notebooks/NeuralNetworks/Makemore-part1/A-Main-Notebook.ipynb by scripts/convert-notebooks.mjs. Do not edit: edit the notebook and run `npm run notebooks`. */}
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Makemore-part1/A-Main-Notebook.ipynb" />
 
-**Reading and exploring the dataset** [00:03:03](https://www.youtube.com/watch?v=PaCmpygFfXo&t=183s)
+## Reading and exploring the dataset [#reading-and-exploring-the-dataset]
+
+#### Timestamp [00:03:03](https://www.youtube.com/watch?v=PaCmpygFfXo&t=183s) [#timestamp-000303]
 
 ```python
 words = open('names.txt', 'r').read().splitlines()
@@ -53,7 +55,9 @@ max(len(word) for word in words)
 15
 ```
 
-**Exploring the bigrams in the dataset** [00:06:24](https://www.youtube.com/watch?v=PaCmpygFfXo&t=384s)
+## Exploring the bigrams in the dataset [#exploring-the-bigrams-in-the-dataset]
+
+#### Timestamp [00:06:24](https://www.youtube.com/watch?v=PaCmpygFfXo&t=384s) [#timestamp-000624]
 
 ```python
 for word in words[:1]:  #Only taking the first word as an example
@@ -108,7 +112,9 @@ v a
 a <E>
 ```
 
-**Counting bigrams in a python dictionary** [00:09:24](https://www.youtube.com/watch?v=PaCmpygFfXo&t=564s)
+## Counting bigrams in a python dictionary [#counting-bigrams-in-a-python-dictionary]
+
+#### Timestamp [00:09:24](https://www.youtube.com/watch?v=PaCmpygFfXo&t=564s) [#timestamp-000924]
 
 ```python
 b = {}  #We have created a dictionary 'b' - First data structure
@@ -2109,7 +2115,9 @@ sorted(b.items(), key= lambda kv: -kv[1])  #Now, here we are specifying we want 
  (('z', 'x'), 1)]
 ```
 
-**Counting bigrams in a 2D torch tensor ("training the model")** [00:12:45](https://www.youtube.com/watch?v=PaCmpygFfXo&t=765s)
+## Counting bigrams in a 2D torch tensor ("training the model") [#counting-bigrams-in-a-2d-torch-tensor-training-the-model]
+
+#### Timestamp [00:12:45](https://www.youtube.com/watch?v=PaCmpygFfXo&t=765s) [#timestamp-001245]
 
 ```python
 import torch
@@ -2262,7 +2270,9 @@ tensor([[ 556,  541,  470, 1042,  692,  134,  168, 2332, 1650,  175,  568, 2528,
             0,    0,    0,    0]], dtype=torch.int32)
 ```
 
-**Visualizing the bigram tensor** [00:18:19](https://www.youtube.com/watch?v=PaCmpygFfXo&t=1099s)
+## Visualizing the bigram tensor [#visualizing-the-bigram-tensor]
+
+#### Timestamp [00:18:19](https://www.youtube.com/watch?v=PaCmpygFfXo&t=1099s) [#timestamp-001819]
 
 ```python
 #Okay lmao yeah, dont run this cell. Although the logic provides the same output, it's causing some issue with the plotting
@@ -2294,7 +2304,9 @@ plt.axis('off');
 
 ![Cell 31 output](/notebook-outputs/NeuralNetworks/Makemore-part1/A-Main-Notebook/cell-31-0.png)
 
-**Deleting spurious (S) and (E) tokens in favor of a single . token** [00:20:54](https://www.youtube.com/watch?v=PaCmpygFfXo&t=1254s)
+## Deleting spurious (S) and (E) tokens in favor of a single . token [#deleting-spurious-s-and-e-tokens-in-favor-of-a-single-token]
+
+#### Timestamp [00:20:54](https://www.youtube.com/watch?v=PaCmpygFfXo&t=1254s) [#timestamp-002054]
 
 ```python
 N = torch.zeros((27, 27), dtype = torch.int32)
@@ -2334,7 +2346,9 @@ plt.axis('off');
 
 ![Cell 36 output](/notebook-outputs/NeuralNetworks/Makemore-part1/A-Main-Notebook/cell-36-0.png)
 
-**Sampling from the model** [00:24:02](https://www.youtube.com/watch?v=PaCmpygFfXo&t=1442s)
+## Sampling from the model [#sampling-from-the-model]
+
+#### Timestamp [00:24:02](https://www.youtube.com/watch?v=PaCmpygFfXo&t=1442s) [#timestamp-002402]
 
 ```python
 N[0]    #Viewing just the first row
@@ -2477,6 +2491,10 @@ This is happening because we removed the probability distribution and added a di
 
 So yeah, if we train it with a Bigram, then its a lot better output. So ultimately it is actually working, just that Bigram is not so great for this xD
 
+## Efficiency! Vectorized normalization of the rows, tensor broadcasting [#efficiency-vectorized-normalization-of-the-rows-tensor-broadcasting]
+
+#### Timestamp [00:36:17](https://www.youtube.com/watch?v=PaCmpygFfXo&t=2177s) [#timestamp-003617]
+
 ```python
 #Solving the inefficiency problem
 P = N.float()
@@ -2547,9 +2565,7 @@ for i in range(10):
     print(''.join(out))
 ```
 
---------------
-
-**Evaluating our model**
+## Evaluating our model [#evaluating-our-model]
 
 ```python
 import torch
@@ -2615,6 +2631,8 @@ log_likelihood=tensor(-38.7856)
 nll=tensor(38.7856)
 2.424102306365967
 ```
+
+## Model smoothing with fake counts [#model-smoothing-with-fake-counts]
 
 ```python
 #Model smoothening

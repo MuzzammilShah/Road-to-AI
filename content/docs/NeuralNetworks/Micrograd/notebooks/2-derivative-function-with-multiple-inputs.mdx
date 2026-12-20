@@ -6,6 +6,8 @@ title: "Derivative Function with Multiple Inputs"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Micrograd/notebooks/2-derivative-function-with-multiple-inputs.ipynb" />
 
+## Expression with three inputs [#expression-with-three-inputs]
+
 ```python
 # Now we get slighly more complex from the previous one
 
@@ -26,6 +28,8 @@ print(d)
 4.0
 ```
 
+## Derivative of d wrt a, b and c [#derivative-of-d-wrt-a-b-and-c]
+
 Now we are gonna look at the derivative of d wrt to a,b & c
 
 ```python
@@ -42,7 +46,7 @@ c = 10.0
 d1 = a*b + c
 ```
 
-(i) wrt a
+### (i) wrt a [#i-wrt-a]
 
 ```python
 a += h
@@ -77,7 +81,7 @@ Even Mathematically, if we take the derivative of the expression d2 wrt a \
 then only b is left \
 which is a negative value, hence the negative sign
 
-(ii) wrt b
+### (ii) wrt b [#ii-wrt-b]
 
 ```python
 b += h
@@ -108,7 +112,7 @@ Here, since its the derivative of d2 wrt b
 \
 only a remains, therefore a positive slope value
 
-(iii) wrt c
+### (iii) wrt c [#iii-wrt-c]
 
 ```python
 c += h

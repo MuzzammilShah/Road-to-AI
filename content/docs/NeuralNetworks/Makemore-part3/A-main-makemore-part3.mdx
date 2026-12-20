@@ -1,14 +1,12 @@
 ---
-title: "Lecture Notes"
+title: "Activations, Gradients and BatchNorm"
 ---
-
-----------
 
 ## Introduction [#introduction]
 
-#### **Timestamp**: [00:00:00](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=0s) [#timestamp-000000]
+#### Timestamp [00:00:00](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=0s) [#timestamp-000000]
 
-We'll be continuing with our implementation of Makemore. Now, we'll obviously like to move forward from the previous implementation to slightly more advanced implementations like RNN, GRU, Transformer etc. 
+We'll be continuing with our implementation of Makemore. Now, we'll obviously like to move forward from the [previous implementation](/NeuralNetworks/Makemore-part2/) to slightly more advanced implementations like RNN, GRU, Transformer etc. 
 
 But we will be sticking around with MLP itself right now. The purpose of this is to have an intuitive understanding of the activations in the NN during training and especially the gradients that are falling backwards - how they behave and what they look like.
 
@@ -18,19 +16,15 @@ And the key to understanding why they are not optimizable so easily, is to under
 
 So that is what we will be focusing on.
 
-&nbsp;
-
 ## Starter code [#starter-code]
 
-#### **Timestamp:** [00:01:22](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=82s) [#timestamp-000122]
+#### Timestamp [00:01:22](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=82s) [#timestamp-000122]
 
-Cleaned up code from Makemore Part 2 with some fixes. Will be starting from there, provided a starter code along with revision explanations, so go through that. You can find the code [here](/NeuralNetworks/Makemore-part3/executed-starter-code/)
-
-&nbsp;
+Cleaned up code from [Makemore Part 2](/NeuralNetworks/Makemore-part2/) with some fixes. Will be starting from there, provided a starter code along with revision explanations, so go through that. You can find the code [here](/NeuralNetworks/Makemore-part3/executed-starter-code/)
 
 ## Fixing the initial loss [#fixing-the-initial-loss]
 
-#### **Timestamp:** [00:04:19](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=259s) [#timestamp-000419]
+#### Timestamp [00:04:19](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=259s) [#timestamp-000419]
 
 Now the first thing we would like to point out is the initialization. We can tell that there is multiple things that is wrong with our neural network especially at initialization, but lets start with the first one.
 
@@ -54,16 +48,14 @@ This happened because we actually spent time optimizing the NN rather than just 
 
 So that was the Number 1 issue fix.
 
-&nbsp;
-
 ## Fixing the saturated tanh [#fixing-the-saturated-tanh]
 
-#### **Timestamp:** [00:12:59](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=779s) [#timestamp-001259]
+#### Timestamp [00:12:59](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=779s) [#timestamp-001259]
 
 <Accordions>
 <Accordion title={"Note"}>
 
-This section will contain different code snippets which won't be present in the final implementation notebook, That is because these were used for just explanation purposes. For better understanding, copy the snippets, add it to the code to see how the outputs will turn out.
+This section will contain different code snippets which won't be present in the [final implementation notebook](/NeuralNetworks/Makemore-part3/A-main-notebook/), That is because these were used for just explanation purposes. For better understanding, copy the snippets, add it to the code to see how the outputs will turn out.
 
 </Accordion>
 </Accordions>
@@ -111,11 +103,9 @@ So now we have improved the loss value a lot further. This is basically illustra
 
 Lastly, the purpose of those 2 explanations is that, right now we are only working with a single MLP. Now as we get a bigger NN and there are more depths into the neurons, these initializations errors can cause us a lot of problems and we may even come to a case where the NN doesn't train at all. So we must be very aware of this.
 
-&nbsp;
+## Calculating the init scale with “Kaiming init” [#calculating-the-init-scale-kaiming-init]
 
-## Calculating the init scale: “Kaiming init” [#calculating-the-init-scale-kaiming-init]
-
-#### **Timestamp:** [00:27:53](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=1673s) [#timestamp-002753]
+#### Timestamp [00:27:53](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=1673s) [#timestamp-002753]
 
 In our code till now, during the initialization of the Neural Network, we have been hardcoding the value/adding magic numbers to optimize the initial value. But we need to ensure that we follow a more dynamic approach.
 ```
@@ -155,11 +145,9 @@ instead of directly multiplying with a magic number which we predicted from look
 
 This approach is a lot better and will help us as we scale our NN and becomes much larger.
 
-&nbsp;
-
 ## Batch normalization [#batch-normalization]
 
-#### **Timestamp:** [00:40:40](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=2440s) [#timestamp-004040]
+#### Timestamp [00:40:40](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=2440s) [#timestamp-004040]
 
 Showed the paper which actually introduced the concept of batch normalization, researched by a team at google - [Research paper](https://arxiv.org/pdf/1502.03167) and the idea of the concept which it explained.
 
@@ -285,11 +273,9 @@ From [1:00:55](https://youtu.be/P6sfmUTpUmc?si=8Qm1HWAj77cIMKAR&t=3655)-> 2 more
 1. In the paper, in the box explanation with the formulas, under `//normalise` we see an epsilon (ϵ), that in added there so that it essentially avoids a divide by zero. We haven't done that in our code because it won't really be necessary as our example is too small.
 2. The `b1` that we add in the `hpreact` is pretty useless right now. Because in the batch norm we are already adding the bias `bnbias` and also before that subtracting the value of `hpreact` with `bnmean`. So essentially, in batch norm we are adding our own bias. *So during the first addition of weights in the NN and if you are performing Batch norm, you don't have to add the bias, so you can just comment it out* (Its not really having a catastrophic effect if you keep it, but we know its not really doing anything in our code so we just drop it).
 
-&nbsp;
+## Batch normalization summary [#batch-normalization-summary]
 
-## Batch normalization: summary [#batch-normalization-summary]
-
-#### **Timestamp:** [01:03:07](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=3787s) [#timestamp-010307]
+#### Timestamp [01:03:07](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=3787s) [#timestamp-010307]
 
 (Useful for a quick yet detailed recap)
 
@@ -302,7 +288,7 @@ From [1:00:55](https://youtu.be/P6sfmUTpUmc?si=8Qm1HWAj77cIMKAR&t=3655)-> 2 more
 	bngain = torch.ones((1, n_hidden))
 	bnbias = torch.zeros((1, n_hidden))
 	```
-	
+
 	- It also has two buffers: running mean and running std.
 	```
 	bnmean_running = torch.zeros((1, n_hidden))
@@ -314,7 +300,7 @@ From [1:00:55](https://youtu.be/P6sfmUTpUmc?si=8Qm1HWAj77cIMKAR&t=3655)-> 2 more
 	    bnmean_running = 0.999 * bnmean_running + 0.001 * bnmeani
 	    bnstd_running = 0.999 * bnstd_running + 0.001 * bnstdi
 	```
-	
+
 	- (i) These (above 2 points) are the parameters which calculate the mean and std of the activations, that are fed into the batch norm layer, over that batch -> (ii) Then it is centering that batch to be unit gaussian and then it is offsetting and scaling it by the learned bias and gain -> (iii) On top of that it is keeping track of the mean and std inputs and is maintaining the running mean and standard deviation (this will later be used as an inference so that we don't have to re-estimate the mean and std i.e. `bnmeani` and `bnstdi` all the time) and this allows us to basically forwards individual examples at test time.
 	```
 	  #----------------
@@ -331,11 +317,9 @@ From [1:00:55](https://youtu.be/P6sfmUTpUmc?si=8Qm1HWAj77cIMKAR&t=3655)-> 2 more
 
 ( yes this is fairly a complicated layer, but this is what it is doing internally :) )
 
-&nbsp;
+## Real example with a resnet50 walkthrough [#real-example-resnet50-walkthrough]
 
-## Real example: resnet50 walkthrough [#real-example-resnet50-walkthrough]
-
-#### **Timestamp:** [01:04:50](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=3890s) [#timestamp-010450]
+#### Timestamp [01:04:50](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=3890s) [#timestamp-010450]
 
 RESNET: Residual Neural Network commonly used for image classification.
 Comparison of how the methodology implemented by us is almost similar to that in resnet implementation.
@@ -343,18 +327,15 @@ Comparison of how the methodology implemented by us is almost similar to that in
 From [1:11:20](https://youtu.be/P6sfmUTpUmc?si=guGsXV9IrWMdRkvX&t=4280) -> The comparison of batch norm: our implementation and in PyTorch.
 See [PyTorch Documentation](https://pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html#batchnorm1d)
 
-&nbsp;
-
 ## Summary of the lecture [#summary-of-the-lecture]
 
-#### **Timestamp:** [01:14:10](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=4450s) [#timestamp-011410]
+#### Timestamp [01:14:10](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=4450s) [#timestamp-011410]
 
 Overall revision and finally with a note of advise to not use batch norm as there are many better normalization techniques available now.
 
-
 ## Additional Summary [#additional-summary]
 
-#### **Timestamp** [01:18:35](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=4715s) to [01:51:34](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=6694s) : [#timestamp-011835-to-015134]
+#### Timestamp [01:18:35](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=4715s) to [01:51:34](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=6694s) [#timestamp-011835-to-015134]
 
 <Callout type="info" title={"Info"}>
 
@@ -382,5 +363,3 @@ Also, it was supposed to be a quick summary of what all we have done, as for tho
 	So we are looking at the statistics, histogram and activation of- *(graph 1)* the Forward pass activations, *(graph 2)* the Backward pass gradients and *(graph 3)* the ways it is going to get updated as part of the stochastic gradient descent (so we look at the mean, std and the ratio of the gradients to data) and *(graph 4)* finally the updates to the data (the final graph where we just compare it based on how it changes over time).
 
 Now, there are a lot things that haven't been explained as well. Right now we are actually getting to the cutting edge of where the field actually is. We certainly still haven't solved Initialization, Backpropagation - it's still under research but we are making progress and we have tools which are telling us if things are on the right track or not.
-
-----------

@@ -6,6 +6,8 @@ title: "Derivative Simple Function"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Micrograd/notebooks/1-derivative-simple-function.ipynb" />
 
+## Defining the function [#defining-the-function]
+
 ```python
 import math
 import numpy as np
@@ -75,7 +77,9 @@ plt.plot(xs, ys)
 [<matplotlib.lines.Line2D at 0x2274508baf0>]
 ```
 
-![Cell 5 output](/notebook-outputs/NeuralNetworks/Micrograd/notebooks/1-derivative-simple-function/cell-5-1.png)
+![Cell 6 output](/notebook-outputs/NeuralNetworks/Micrograd/notebooks/1-derivative-simple-function/cell-6-1.png)
+
+## Derivative at a single point [#derivative-at-a-single-point]
 
 Now we need to see what is the derivative of this function f(x) at any single input point x
 \
@@ -83,6 +87,8 @@ Now we need to see what is the derivative of this function f(x) at any single in
 So what is the derivative at different point in the x-axis to the function f(x)
 
 <img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/aae79a56cdcbc44af1612a50f06169b07f02cbf3" alt="image.png" loading="lazy" />
+
+## Checking with a small value of h [#checking-with-a-small-value-of-h]
 
 Now, we can check the derivative of the value by considering a very small value of h (almost close to zero)
 
@@ -136,6 +142,8 @@ You can see the same value if you calculate it manually using the derivative for
 => 6(3) - 4 \
 => 18 -4 \
 => **14**
+
+## Trying other values of x [#trying-other-values-of-x]
 
 ```python
 # Now what if we add a negative value for x?

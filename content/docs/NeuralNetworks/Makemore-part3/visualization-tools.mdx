@@ -6,6 +6,8 @@ title: "Visualization Code"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Makemore-part3/visualization-tools.ipynb" />
 
+## Starter code [#starter-code]
+
 ```python
 import torch
 import torch.nn.functional as F
@@ -83,6 +85,8 @@ torch.Size([182625, 3]) torch.Size([182625])
 torch.Size([22655, 3]) torch.Size([22655])
 torch.Size([22866, 3]) torch.Size([22866])
 ```
+
+## Summary and Pytorchifying [#summary-and-pytorchifying]
 
 ```python
 # SUMMARY + PYTORCHIFYING -----------
@@ -189,6 +193,8 @@ for p in parameters:
 47024
 ```
 
+## Training [#training]
+
 ```python
 # same optimization as last time
 max_steps = 200000
@@ -236,6 +242,8 @@ for i in range(max_steps):
       0/ 200000: 3.2870
 ```
 
+## Activation distribution [#activation-distribution]
+
 ```python
 # visualize histograms
 plt.figure(figsize=(20, 4)) # width and height of the plot
@@ -263,7 +271,9 @@ layer 14 (      Tanh): mean +0.00, std 0.65, saturated: 1.88%
 Text(0.5, 1.0, 'activation distribution')
 ```
 
-![Cell 8 output](/notebook-outputs/NeuralNetworks/Makemore-part3/visualization-tools/cell-8-2.png)
+![Cell 12 output](/notebook-outputs/NeuralNetworks/Makemore-part3/visualization-tools/cell-12-2.png)
+
+## Gradient distribution [#gradient-distribution]
 
 ```python
 # visualize histograms
@@ -292,7 +302,9 @@ layer 14 (      Tanh): mean -0.000000, std 1.952382e-03
 Text(0.5, 1.0, 'gradient distribution')
 ```
 
-![Cell 9 output](/notebook-outputs/NeuralNetworks/Makemore-part3/visualization-tools/cell-9-2.png)
+![Cell 14 output](/notebook-outputs/NeuralNetworks/Makemore-part3/visualization-tools/cell-14-2.png)
+
+## Weights gradient distribution [#weights-gradient-distribution]
 
 ```python
 # visualize histograms
@@ -319,7 +331,9 @@ weight (100, 100) | mean +0.000032 | std 5.672205e-03 | grad:data ratio 5.570125
 weight  (100, 27) | mean -0.000082 | std 1.209415e-02 | grad:data ratio 1.160105e-01
 ```
 
-![Cell 10 output](/notebook-outputs/NeuralNetworks/Makemore-part3/visualization-tools/cell-10-1.png)
+![Cell 16 output](/notebook-outputs/NeuralNetworks/Makemore-part3/visualization-tools/cell-16-1.png)
+
+## Update to data ratio [#update-to-data-ratio]
 
 ```python
 plt.figure(figsize=(20, 4))
@@ -332,7 +346,9 @@ plt.plot([0, len(ud)], [-3, -3], 'k') # these ratios should be ~1e-3, indicate o
 plt.legend(legends);
 ```
 
-![Cell 11 output](/notebook-outputs/NeuralNetworks/Makemore-part3/visualization-tools/cell-11-0.png)
+![Cell 18 output](/notebook-outputs/NeuralNetworks/Makemore-part3/visualization-tools/cell-18-0.png)
+
+## Train and validation loss [#train-and-validation-loss]
 
 ```python
 @torch.no_grad() # this decorator disables gradient tracking
@@ -360,6 +376,8 @@ split_loss('val')
 train 2.4002976417541504
 val 2.3982467651367188
 ```
+
+## Sampling from the model [#sampling-from-the-model]
 
 ```python
 # sample from the model
@@ -411,5 +429,3 @@ mistoyan.
 hal.
 salyansuiezajelveu.
 ```
-
-------------

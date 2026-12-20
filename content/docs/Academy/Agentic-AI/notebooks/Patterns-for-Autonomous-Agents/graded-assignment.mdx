@@ -1,5 +1,5 @@
 ---
-title: "Graded Assignment"
+title: "Graded Lab · Multi-Agent Report"
 ---
 
 {/* Generated from notebooks/Academy/Agentic-AI/notebooks/Patterns-for-Autonomous-Agents/graded-assignment.ipynb by scripts/convert-notebooks.mjs. Do not edit: edit the notebook and run `npm run notebooks`. */}
@@ -8,7 +8,7 @@ title: "Graded Assignment"
 
 In this lab, you will build an agentic system that generates a short research report through planning, external tool usage, and feedback integration. Your workflow will involve:
 
-### Agents [#agents]
+## Agents [#agents]
 
 * **Planning Agent / Writer**: Creates an outline and coordinates tasks.
 * **Research Agent**: Gathers external information using tools like Arxiv, Tavily, and Wikipedia.
@@ -17,7 +17,7 @@ In this lab, you will build an agentic system that generates a short research re
 ---
 <a name="submission"></a>
 
-\<h4 style="color:green; font-weight:bold;">TIPS FOR SUCCESSFUL GRADING OF YOUR ASSIGNMENT:\</h4>
+<h4 style={{"fontWeight":"bold"}}>TIPS FOR SUCCESSFUL GRADING OF YOUR ASSIGNMENT:</h4>
 
 * All cells are frozen except for the ones where you need to write your solution code or when explicitly mentioned you can interact with it.
 
@@ -30,7 +30,7 @@ In this lab, you will build an agentic system that generates a short research re
 * To submit your notebook for grading, first save it by clicking the 💾 icon on the top left of the page and then click on the <span style={{"backgroundColor":"red","color":"white","padding":"3px 5px","fontSize":"16px","borderRadius":"5px"}}>Submit assignment</span> button on the top right of the page.
 ---
 
-### Research Tools [#research-tools]
+## Research Tools [#research-tools]
 
 By importing `research_tools`, you gain access to several search utilities:
 
@@ -72,7 +72,7 @@ import research_tools
 import unittests
 ```
 
-### Initialize client [#initialize-client]
+## Initialize client [#initialize-client]
 
 Create a shared client instance for upcoming calls.
 
@@ -80,7 +80,7 @@ Create a shared client instance for upcoming calls.
 CLIENT = Client()
 ```
 
-## Exercise 1: planner_agent [#exercise-1-planner_agent]
+## Exercise 1 · planner_agent [#exercise-1-planner_agent]
 
 ### Objective [#objective]
 Correctly set up a call to a language model (LLM) to generate a research plan.
@@ -173,7 +173,7 @@ unittests.test_planner_agent(planner_agent)
  All tests passed!
 ```
 
-## Exercise 2: research_agent [#exercise-2-research_agent]
+## Exercise 2 · research_agent [#exercise-2-research_agent]
 
 ### Objective [#objective_1]
 Set up a call to a language model (LLM) to perform a research task using various tools.
@@ -300,7 +300,7 @@ unittests.test_research_agent(research_agent)
  All tests passed!
 ```
 
-## Exercise 3: writer_agent [#exercise-3-writer_agent]
+## Exercise 3 · writer_agent [#exercise-3-writer_agent]
 
 ### Objective [#objective_2]
 Set up a call to a language model (LLM) for executing writing tasks like drafting, expanding, or summarizing text.
@@ -371,7 +371,7 @@ unittests.test_writer_agent(writer_agent)
  All tests passed!
 ```
 
-## Exercise 4: editor_agent [#exercise-4-editor_agent]
+## Exercise 4 · editor_agent [#exercise-4-editor_agent]
 
 ### Objective [#objective_3]
 Configure a call to a language model (LLM) to perform editorial tasks such as reflecting, critiquing, or revising drafts.
@@ -442,7 +442,7 @@ unittests.test_editor_agent(editor_agent)
  All tests passed!
 ```
 
-### 🎯 The Executor Agent [#the-executor-agent]
+### The Executor Agent [#the-executor-agent]
 
 The `executor_agent` manages the workflow by executing each step of a given plan. It:
 

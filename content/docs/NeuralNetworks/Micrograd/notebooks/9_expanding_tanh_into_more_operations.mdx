@@ -6,6 +6,8 @@ title: "Expanding tanh into more operations"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Micrograd/notebooks/9_expanding_tanh_into_more_operations.ipynb" />
 
+## Initial template [#initial-template]
+
 ```python
 from graphviz import Digraph
 
@@ -142,11 +144,9 @@ o.backward()
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/9_expanding_tanh_into_more_operations/cell-4-0.svg" alt="Cell 4 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/9_expanding_tanh_into_more_operations/cell-5-0.svg" alt="Cell 5 output" loading="lazy" />
 
---------------------
-
-**Updating the Value object**
+## Updating the Value object [#updating-the-value-object]
 
 ```python
 class Value:
@@ -276,9 +276,9 @@ o.backward()
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/9_expanding_tanh_into_more_operations/cell-9-0.svg" alt="Cell 9 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/9_expanding_tanh_into_more_operations/cell-10-0.svg" alt="Cell 10 output" loading="lazy" />
 
----------------
+## Conclusion [#conclusion]
 
 **Hence, we have now split the tanh function and the additional operations have also been added!** \
 \

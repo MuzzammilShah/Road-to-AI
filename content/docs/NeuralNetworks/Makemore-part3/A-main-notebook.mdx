@@ -1,10 +1,12 @@
 ---
-title: "Jupyter Notebook"
+title: "Main Notebook"
 ---
 
 {/* Generated from notebooks/NeuralNetworks/Makemore-part3/A-main-notebook.ipynb by scripts/convert-notebooks.mjs. Do not edit: edit the notebook and run `npm run notebooks`. */}
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Makemore-part3/A-main-notebook.ipynb" />
+
+## Starter code [#starter-code]
 
 ```python
 import torch
@@ -83,6 +85,8 @@ torch.Size([182625, 3]) torch.Size([182625])
 torch.Size([22655, 3]) torch.Size([22655])
 torch.Size([22866, 3]) torch.Size([22866])
 ```
+
+## MLP revisited [#mlp-revisited]
 
 ```python
 # MLP revisited
@@ -188,7 +192,7 @@ for i in range(max_steps):
  190000/ 200000: 2.0909
 ```
 
------------------
+## Fixing the saturated tanh [#fixing-the-saturated-tanh]
 
 Used for lecture : [00:12:59](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=779s) fixing the saturated tanh
 
@@ -207,7 +211,7 @@ Used for lecture : [00:12:59](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=779s
 
 End of Used for lecture : [00:12:59](https://www.youtube.com/watch?v=P6sfmUTpUmc&t=779s) fixing the saturated tanh 
 
-----------------
+## Plotting the loss [#plotting-the-loss]
 
 ```python
 plt.plot(lossi)
@@ -217,7 +221,9 @@ plt.plot(lossi)
 [<matplotlib.lines.Line2D at 0x21a782d9720>]
 ```
 
-![Cell 12 output](/notebook-outputs/NeuralNetworks/Makemore-part3/A-main-notebook/cell-12-1.png)
+![Cell 15 output](/notebook-outputs/NeuralNetworks/Makemore-part3/A-main-notebook/cell-15-1.png)
+
+## Calibrating the batch norm [#calibrating-the-batch-norm]
 
 ```python
 # # calibrate the batch norm at the end of training
@@ -231,6 +237,8 @@ plt.plot(lossi)
 #   bnmean = hpreact.mean(0, keepdim=True)
 #   bnstd = hpreact.std(0, keepdim=True)
 ```
+
+## Train and validation loss [#train-and-validation-loss]
 
 ```python
 @torch.no_grad() # this decorator disables gradient tracking
@@ -267,6 +275,8 @@ val 2.107128620147705
 ```text title="Output"
 tensor(3.2958)
 ```
+
+## Sampling from the model [#sampling-from-the-model]
 
 ```python
 # sample from the model

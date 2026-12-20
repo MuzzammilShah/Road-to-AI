@@ -2,14 +2,11 @@
 title: "Neurons Explanation"
 ---
 
-----------
-
 Take a look at these images:
 [Simple Neural Net](https://imgs.search.brave.com/vbceVtaIZJofYe6CBBGZ8fIuDGyI6ICi9EkhTeZfZCc/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly9jczIz/MW4uZ2l0aHViLmlv/L2Fzc2V0cy9ubjEv/bmV1cmFsX25ldDIu/anBlZw)
 [Neuron Mathematical Model](https://imgs.search.brave.com/eGlTokdhbINxZOKkAUnAz_Cu-grWMt7LkMKJoi66gdQ/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly9jczIz/MW4uZ2l0aHViLmlv/L2Fzc2V0cy9ubjEv/bmV1cm9uX21vZGVs/LmpwZWc)
 
-#### Neuron Mathematical Model: [#neuron-mathematical-model]
-
+## Neuron Mathematical Model [#neuron-mathematical-model]
 
 **INPUTS:**
 You have these neurons as inputs which are the 'x'
@@ -22,8 +19,6 @@ So, what flows into the 'cell body' is w times x
 
 But there are multiple of it, so many w times x 
 Eg in the image: w0x0, w1x1, w2x2
-
-
 
 **CELL BODY:**
 It takes in the product of those inputs.
@@ -48,16 +43,12 @@ Therefore at 0, it becomes 0
 When it's more positive in the input, it is pushed upto 1 only and then smoothens out there.
 When it is negative, its is flattened out at -1 itself
 
-
-
 **OUTPUTS:**
 
 So what comes out as an output is the activation function 'f' applied as a dot product the sum of the weight of the inputs.
 
 ---------
 Now, we'll be implementing this in code.
-
-&nbsp;
 
 ---------
 Back to [Master Notes](/NeuralNetworks/Micrograd/notes/A-main-video-lecture-notes/)

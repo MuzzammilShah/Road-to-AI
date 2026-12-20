@@ -1,0 +1,10 @@
+{
+  "title": "Practical Tips",
+  "icon": "ClipboardCheck",
+  "pages": [
+    "../notes/4-practical-tips",
+    "---Notebooks---",
+    "../notebooks/Evaluations-and-Error-Analysis/index",
+    "../notebooks/Evaluations-and-Error-Analysis/component-level-evals"
+  ]
+}

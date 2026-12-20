@@ -1,5 +1,5 @@
 ---
-title: "Exercise 1"
+title: "Exercise 1 · Full Backprop"
 ---
 
 {/* Generated from notebooks/NeuralNetworks/Makemore-part4/exercise-1.ipynb by scripts/convert-notebooks.mjs. Do not edit: edit the notebook and run `npm run notebooks`. */}
@@ -7,6 +7,8 @@ title: "Exercise 1"
 <NotebookDownload href="/notebooks/NeuralNetworks/Makemore-part4/exercise-1.ipynb" />
 
 Becoming a backprop ninja - Exercise 1
+
+## Starter code [#starter-code]
 
 ```python
 import torch
@@ -178,9 +180,9 @@ loss
 tensor(3.3221, grad_fn=<NegBackward0>)
 ```
 
----------
+## Exercise 1 [#exercise-1]
 
-**EXERCISE 1**
+### `logprobs` [#logprobs]
 
 [13:01](https://www.youtube.com/watch?v=q8SA3rM6ckI&t=781s) to [19:05](https://youtu.be/q8SA3rM6ckI?si=mm8M8feWFToF4STA&t=1145) `cmp('logprobs', dlogprobs, logprobs)`
 
@@ -239,6 +241,8 @@ cmp('logprobs', dlogprobs, logprobs)
 logprobs        | exact: True  | approximate: True  | maxdiff: 0.0
 ```
 
+### `probs` [#probs]
+
 [19:06](https://youtu.be/q8SA3rM6ckI?si=mO61nJLwtQpxsjju&t=1146) to [20:55](https://youtu.be/q8SA3rM6ckI?si=fgJsPGOCdJIIRYC9&t=1255) `cmp('probs', dprobs, probs)`
 
 ```python
@@ -251,6 +255,8 @@ cmp('probs', dprobs, probs)
 ```text title="Output"
 probs           | exact: True  | approximate: True  | maxdiff: 0.0
 ```
+
+### `counts_sum_inv` [#counts_sum_inv]
 
 [20:56](https://youtu.be/q8SA3rM6ckI?si=sNM67lNSfsmUke2Y&t=1256) to [26:21](https://youtu.be/q8SA3rM6ckI?si=5MWGHdf1v-72g5ib&t=1581) `cmp('counts_sum_inv', dcounts_sum_inv, counts_sum_inv)`
 
@@ -282,6 +288,8 @@ cmp('counts_sum_inv', dcounts_sum_inv, counts_sum_inv)
 counts_sum_inv  | exact: True  | approximate: True  | maxdiff: 0.0
 ```
 
+### First contribution of `counts` [#first-contribution-of-counts]
+
 [26:26](https://youtu.be/q8SA3rM6ckI?si=TBwv2QkGmkp-d8JR&t=1586) to [27:56](https://youtu.be/q8SA3rM6ckI?si=awbZx9fZ_-WB_q5M&t=1676) first contribution of `counts`
 
 ```python
@@ -291,6 +299,8 @@ dcounts = counts_sum_inv * dprobs
 
 #but we cant compare it yet as `counts` is later depended on top again as well, which we will check
 ```
+
+### `counts_sum` [#counts_sum]
 
 [27:57](https://youtu.be/q8SA3rM6ckI?si=APAFn28Pf8HVpbM3&t=1677) to [28:59](https://youtu.be/q8SA3rM6ckI?si=O5ja7cEm2xS_yuzN&t=1740) `cmp('counts_sum', dcounts_sum, counts_sum)`
 
@@ -307,6 +317,8 @@ cmp('counts_sum', dcounts_sum, counts_sum)
 ```text title="Output"
 counts_sum      | exact: True  | approximate: True  | maxdiff: 0.0
 ```
+
+### `counts` [#counts]
 
 [29:00](https://youtu.be/q8SA3rM6ckI?si=UsxgAcBfiU5GAHaz&t=1740) to [32:26](https://youtu.be/q8SA3rM6ckI?si=nsXvTD-8RWvUAubq&t=1947) `cmp('counts', dcounts, counts)`
 
@@ -325,6 +337,8 @@ cmp('counts', dcounts, counts)
 counts          | exact: True  | approximate: True  | maxdiff: 0.0
 ```
 
+### `norm_logits` [#norm_logits]
+
 [32:27](https://youtu.be/q8SA3rM6ckI?si=nsXvTD-8RWvUAubq&t=1947) to [33:13](https://youtu.be/q8SA3rM6ckI?si=Ydk-b_pmKybrrnxe&t=1994) `cmp('norm_logits', dnorm_logits, norm_logits)`
 
 ```python
@@ -341,6 +355,8 @@ cmp('norm_logits', dnorm_logits, norm_logits)
 ```text title="Output"
 norm_logits     | exact: True  | approximate: True  | maxdiff: 0.0
 ```
+
+### `logit_maxes` [#logit_maxes]
 
 [33:14](https://youtu.be/q8SA3rM6ckI?si=GIbBvHKGbW0RvlWf&t=1994) to [36:20](https://youtu.be/q8SA3rM6ckI?si=LGenDRNCeOVsWIkY&t=2180) `cmp('logit_maxes', dlogit_maxes, logit_maxes)`
 
@@ -359,6 +375,8 @@ cmp('logit_maxes', dlogit_maxes, logit_maxes)
 logit_maxes     | exact: True  | approximate: True  | maxdiff: 0.0
 ```
 
+### `logits` [#logits]
+
 [38:27](https://youtu.be/q8SA3rM6ckI?si=sVCg29V84Ua56x3H&t=2307) to [41:44](https://youtu.be/q8SA3rM6ckI?si=yHhzlWlaR9J4VBo_&t=2504) `cmp('logits', dlogits, logits)`
 
 ```python
@@ -375,6 +393,8 @@ cmp('logits', dlogits, logits)
 ```text title="Output"
 logits          | exact: True  | approximate: True  | maxdiff: 0.0
 ```
+
+### `h`, `W2` and `b2` [#h-w2-and-b2]
 
 [41:45](https://youtu.be/q8SA3rM6ckI?si=wJvhK8v1Hj2sEhc6&t=2505) to [53:25](https://youtu.be/q8SA3rM6ckI?si=xg15htmnJE03afh5&t=3216) `cmp('h', dh, h)`, `cmp('W2', dW2, W2)` and `cmp('b2', db2, b2)` - Bckpropagation through a linear layer
 
@@ -416,6 +436,8 @@ W2              | exact: True  | approximate: True  | maxdiff: 0.0
 b2              | exact: True  | approximate: True  | maxdiff: 0.0
 ```
 
+### `hpreact` [#hpreact]
+
 [53:37](https://youtu.be/q8SA3rM6ckI?si=xASEEmeuBmpZwd6B&t=3217) to 55:12 `cmp('hpreact', dhpreact, hpreact)`
 
 ```python
@@ -429,6 +451,8 @@ cmp('hpreact', dhpreact, hpreact)
 ```text title="Output"
 hpreact         | exact: True  | approximate: True  | maxdiff: 0.0
 ```
+
+### `bngain` [#bngain]
 
 [55:13](https://youtu.be/q8SA3rM6ckI?si=7v0ZQ9alRi52gD9s&t=3313) to 59:38 `cmp('bngain', dbngain, bngain)`
 
@@ -461,6 +485,8 @@ bnbias          | exact: True  | approximate: True  | maxdiff: 0.0
 bnraw           | exact: True  | approximate: True  | maxdiff: 0.0
 ```
 
+### `bnvar_inv` [#bnvar_inv]
+
 [59:40](https://youtu.be/q8SA3rM6ckI?si=RNb8T5WGla37958Q&t=3580) to 1:04:1 `cmp('bnvar_inv', dbnvar_inv, bnvar_inv)`
 
 ```python
@@ -489,6 +515,8 @@ cmp('bnvar_inv', dbnvar_inv, bnvar_inv)
 bnvar_inv       | exact: True  | approximate: True  | maxdiff: 0.0
 ```
 
+### `bnvar` [#bnvar]
+
 [1:04:15](https://youtu.be/q8SA3rM6ckI?si=Mj6mc99YFmqYxo_l&t=3855) to 1:05:16 `cmp('bnvar', dbnvar, bnvar)`
 
 ```python
@@ -504,7 +532,11 @@ cmp('bnvar', dbnvar, bnvar)
 bnvar           | exact: True  | approximate: True  | maxdiff: 0.0
 ```
 
+### Bessel's correction [#bessels-correction]
+
 [1:05:17](https://youtu.be/q8SA3rM6ckI?si=vjAXVF6w3BoZMC04&t=3917) to 1:09:01 - Why he implemented the bessel's correction (as there seem to be some problem/issue in the paper. Using Bias during training time and Unbiased during testing). But we prefer to use Unbiased during both training and testing and that is what we went ahead with.
+
+### `bndiff2` [#bndiff2]
 
 [1:09:02](https://youtu.be/q8SA3rM6ckI?si=WxOg7f0S-mqLiZfD&t=4142) to 1:12:42 `cmp('bndiff2', dbndiff2, bndiff2)`
 
@@ -520,6 +552,8 @@ cmp('bndiff2', dbndiff2, bndiff2)
 bndiff2         | exact: True  | approximate: True  | maxdiff: 0.0
 ```
 
+### `bndiff` [#bndiff]
+
 [1:12:43](https://youtu.be/q8SA3rM6ckI?si=HkT46KjpcZoit33H&t=4363) to 1:13:58 `cmp('bndiff', dbndiff, bndiff)`
 
 ```python
@@ -533,6 +567,8 @@ cmp('bndiff', dbndiff, bndiff)
 ```text title="Output"
 bndiff          | exact: True  | approximate: True  | maxdiff: 0.0
 ```
+
+### `bnmeani` and `hprebn` [#bnmeani-and-hprebn]
 
 [1:13:59](https://youtu.be/q8SA3rM6ckI?si=t03BQ_sro2n6X0a2&t=4439) to 1:18:35 `cmp('bnmeani', dbnmeani, bnmeani)` and `cmp('hprebn', dhprebn, hprebn)`
 
@@ -555,6 +591,8 @@ cmp('hprebn', dhprebn, hprebn)
 bnmeani         | exact: True  | approximate: True  | maxdiff: 0.0
 hprebn          | exact: True  | approximate: True  | maxdiff: 0.0
 ```
+
+### `embcat`, `W1` and `b1` [#embcat-w1-and-b1]
 
 [1:18:36](https://youtu.be/q8SA3rM6ckI?si=j_uFOOB3AsbrkbwM&t=4716) to 1:20:34  `cmp('embcat', dembcat, embcat)`, `cmp('W1', dW1, W1)` and `cmp('b1', db1, b1)`
 
@@ -587,6 +625,8 @@ W1              | exact: True  | approximate: True  | maxdiff: 0.0
 b1              | exact: True  | approximate: True  | maxdiff: 0.0
 ```
 
+### `emb` [#emb]
+
 [1:20:35](https://youtu.be/q8SA3rM6ckI?si=F8arFi8ee8a9eAvv&t=4835) to 1:21:58 `cmp('emb', demb, emb)`
 
 ```python
@@ -602,6 +642,8 @@ cmp('emb', demb, emb)
 ```text title="Output"
 emb             | exact: True  | approximate: True  | maxdiff: 0.0
 ```
+
+### `C` [#c]
 
 [1:21:59](https://youtu.be/q8SA3rM6ckI?si=cPimgFWzBgjrkpAr&t=4919) to  `cmp('C', dC, C)`
 

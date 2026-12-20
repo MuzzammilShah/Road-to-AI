@@ -36,16 +36,20 @@ const HTML_TAGS = new Set([
   'code',
   'div',
   'em',
+  'h4',
   'hr',
   'i',
   'img',
   'kbd',
+  'li',
+  'ol',
   'p',
   'span',
   'strong',
   'sub',
   'sup',
   'u',
+  'ul',
 ]);
 const VOID_TAGS = new Set(['br', 'hr', 'img']);
 
@@ -295,9 +299,68 @@ function convertInline(line, ctx) {
     // Pin the anchor MkDocs generated (github-slugger differs on punctuation, emoji and icons),
     // so existing links to `page/#section` keep working.
     const id = uniqueSlug(ctx, line.replace(/^#+\s+/, '').replace(/\s+#+\s*$/, ''));
-    if (id) return `${out.replace(/\s+$/, '')} [#${id}]`;
+    if (id) return `${tidyHeading(out)} [#${id}]`;
   }
   return out;
+}
+
+/**
+ * Headings also appear in the table of contents, so they carry no bold, no emoji, no trailing `:` or
+ * `-`, and `·` (the separator of the sidebar titles) instead of `: ` and ` - `. Code spans stay as they are.
+ */
+export function tidyHeading(text) {
+  return text
+    .split(/(`+[^`]*?`+)/)
+    .map((part, idx) =>
+      idx % 2 === 1
+        ? part
+        : part
+            .replace(/\*\*/g, '')
+            .replace(/(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)\s*/gu, '')
+            .replace(/\s*:\s+|\s+[-–—]\s+/g, ' · '),
+    )
+    .join('')
+    .replace(/[\s:·–—-]+$/, '');
+}
+
+const SPACER_RE = /^&nbsp;\s*$/;
+const DIVIDER_RE = /^-{3,}\s*$/;
+
+/**
+ * Drop the manual spacers (`&nbsp;`, `---`) that the page design already provides: the title and every
+ * `##` have a divider line and space above (app/global.css), the page ends with a divider.
+ */
+export function dropRedundantSpacers(mdx) {
+  // Blocks are runs of non-blank lines; a code fence stays in one block, blank lines included.
+  const blocks = [];
+  let fence = null;
+  let open = false;
+  for (const line of mdx.split('\n')) {
+    if (!fence && line.trim() === '') {
+      open = false;
+      continue;
+    }
+    if (open) blocks.at(-1).push(line);
+    else blocks.push([line]);
+    open = true;
+    const f = FENCE_RE.exec(line);
+    if (f && !fence) fence = f[2];
+    else if (f && f[2][0] === fence[0] && f[2].length >= fence.length) fence = null;
+  }
+
+  const redundant = (block, i) => {
+    const spacer = block.length === 1 && SPACER_RE.test(block[0]);
+    if (!spacer && !(block.length === 1 && DIVIDER_RE.test(block[0]))) return false;
+    const before = blocks[i - 1]?.at(-1);
+    const after = blocks[i + 1]?.[0];
+    if (before === undefined || after === undefined || /^#{2,6} /.test(after)) return true;
+    if (!spacer) return /^## /.test(before) || DIVIDER_RE.test(after);
+    return /^(#{2,6} |-{3,}\s*$)/.test(before) || DIVIDER_RE.test(after) || SPACER_RE.test(after);
+  };
+  for (let i = blocks.findIndex(redundant); i !== -1; i = blocks.findIndex(redundant)) {
+    blocks.splice(i, 1);
+  }
+  return blocks.map((b) => b.join('\n')).join('\n\n');
 }
 
 /** MkDocs de-duplicates heading ids as `id`, `id_1`, `id_2`, ... */
@@ -364,6 +427,12 @@ function convertText(text, ctx, heading = false) {
     },
   );
 
+  // The end of a link whose label is a code span ([`gpt.py`](url)): convertInline split it at the code.
+  out = out.replace(
+    /^\]\(([^)\s]+)\)/,
+    (_, href) => `](${hold(resolveHref(href, ctx, ctx.markdownBase))})`,
+  );
+
   // Icon shortcodes.
   out = out.replace(ICON_RE, (_, name) => {
     const icon = ICONS[name];
@@ -409,6 +478,8 @@ function htmlTagToJsx(tag, ctx) {
     else if (key === 'href') attrs.push(`href="${resolveHref(value, ctx, 'url')}"`);
     else attrs.push(value === undefined ? key : `${key}=${JSON.stringify(value)}`);
   }
+  // A raw heading takes the colour of the page or of the box it is in (readable in dark mode too).
+  if (name === 'h4') delete style.color;
   if (Object.keys(style).length) attrs.push(`style={${JSON.stringify(style)}}`);
   const open = `<${name}${attrs.length ? ` ${attrs.join(' ')}` : ''}`;
   return VOID_TAGS.has(name) ? `${open} />` : `${open}>`;

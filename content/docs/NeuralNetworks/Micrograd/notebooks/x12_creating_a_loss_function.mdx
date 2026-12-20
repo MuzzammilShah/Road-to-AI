@@ -10,6 +10,8 @@ One small change as been done in our Value object. Please note that \
 \
 The __radd__() functionality has been added.
 
+## Initial template [#initial-template]
+
 ```python
 from graphviz import Digraph
 
@@ -150,7 +152,7 @@ class Value:
         node._backward()
 ```
 
----------------
+## The MLP [#the-mlp]
 
 ```python
 import random
@@ -197,7 +199,7 @@ n(x)
 Value(data=-0.33393070997191954)
 ```
 
------------
+## Creating a simple dataset [#creating-a-simple-dataset]
 
 Now, we are creating a very simple dataset. Where we feed a list of values which we would like the NN to take as input.\
 \
@@ -243,7 +245,7 @@ first and fourth one needs to be increased slighly to reach our desired value. \
 \
 And the second, third one needs to be decreased.
 
--------
+## Why we need a loss function [#why-we-need-a-loss-function]
 
 So now how do train/tune the NN or how do tune the weights in order to get our desired output.
 
@@ -257,7 +259,7 @@ So this loss, will give us an intuition on how well the NN is performing. \
 \
 Right now in our example, it is not performing very well, as the values are way off. **Therefore the loss will be high and we need to look to minimize the loss.**
 
--------
+## Mean Squared Error Loss [#mean-squared-error-loss]
 
 So in this particular situation/example, we are going to do/**calculate the Mean Squared Error Loss.**
 
@@ -301,6 +303,8 @@ Value(data=5.176873511248545)
 
 *Note: There was an error here where int could not be added to a Value. So I have made the modification in the Value object to handle that :)*
 
+## Backpropagating the loss [#backpropagating-the-loss]
+
 ```python
 loss.backward()
 ```
@@ -325,7 +329,7 @@ n.layers[0].neurons[0].w[0].grad
 
 So now we have extracted the value and its grad value for one particular neuron!
 
--------
+## Graph of the loss [#graph-of-the-loss]
 
 Lets look at the graph of the loss. That will give us a bigger graph, as if you would notice in the mean squared error expression that we wrote, we are passing each of the neuron to it.
 
@@ -333,7 +337,7 @@ Lets look at the graph of the loss. That will give us a bigger graph, as if you 
 draw_dot(loss)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/x12_creating_a_loss_function/cell-37-0.svg" alt="Cell 37 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/x12_creating_a_loss_function/cell-39-0.svg" alt="Cell 39 output" loading="lazy" />
 
 PHEEWWWW THAT WAS AWESOME LMAO
 

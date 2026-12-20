@@ -1,10 +1,12 @@
 ---
-title: "Backward Function - Entire Graph"
+title: "Backward Function · Entire Graph"
 ---
 
 {/* Generated from notebooks/NeuralNetworks/Micrograd/notebooks/7_1_backward_func_entire_graph.ipynb by scripts/convert-notebooks.mjs. Do not edit: edit the notebook and run `npm run notebooks`. */}
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Micrograd/notebooks/7_1_backward_func_entire_graph.ipynb" />
+
+## Initial template [#initial-template]
 
 ```python
 from graphviz import Digraph
@@ -126,11 +128,13 @@ o.grad = 1.0 #This is the base case, we set this
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_1_backward_func_entire_graph/cell-5-0.svg" alt="Cell 5 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_1_backward_func_entire_graph/cell-6-0.svg" alt="Cell 6 output" loading="lazy" />
 
------------
+## Backward function for the entire graph [#backward-function-for-the-entire-graph]
 
 **Instead of calling the '_ backward' function each time, we are creating it as a function in the Value object itself.**
+
+### Topological sort [#topological-sort]
 
 Now, we also need to make sure that all the nodes have been accessed and forward pass through. So, we have used a concept called 'topological sort' where all the nodes are accessed/traversed in the same/one direction (either left-to-right or vice-versa)
 <img src="https://miro.medium.com/v2/resize:fit:828/format:webp/1*uMg_ojFXts2WZSjcZe4oRQ.png" alt="See the image here" loading="lazy" />
@@ -175,15 +179,17 @@ for node in reversed(topo):
   node._backward()
 ```
 
+### Adding the gradients to the graph [#adding-the-gradients-to-the-graph]
+
 And now, we will add all the calculated gradients to the graph!
 
 ```python
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_1_backward_func_entire_graph/cell-13-0.svg" alt="Cell 13 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_1_backward_func_entire_graph/cell-14-0.svg" alt="Cell 14 output" loading="lazy" />
 
----------------------------------
+## Updating the Value object [#updating-the-value-object]
 
 **Now, we add this functionality to our value object**
 
@@ -257,16 +263,14 @@ class Value:
 
 **This is the updated value object^**
 
----------
-
-Cross-verifying it once
+## Cross-verifying it once [#cross-verifying-it-once]
 
 ```python
 #I re-run the cells containing the node values as well
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_1_backward_func_entire_graph/cell-21-0.svg" alt="Cell 21 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_1_backward_func_entire_graph/cell-22-0.svg" alt="Cell 22 output" loading="lazy" />
 
 ```python
 o.backward()
@@ -276,4 +280,4 @@ o.backward()
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_1_backward_func_entire_graph/cell-23-0.svg" alt="Cell 23 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_1_backward_func_entire_graph/cell-24-0.svg" alt="Cell 24 output" loading="lazy" />

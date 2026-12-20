@@ -1,9 +1,5 @@
 {
-  "title": "GPT-1",
-  "pages": [
-    "index",
-    "---Codes Implemented---",
-    "gpt-dev",
-    "bigram"
-  ]
+  "title": "Transformer Model-1",
+  "icon": "Sparkles",
+  "pages": ["index", "---Lecture Notes---", "bigram", "---Notebooks---", "gpt-dev"]
 }

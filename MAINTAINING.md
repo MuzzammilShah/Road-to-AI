@@ -12,15 +12,16 @@ Every recipe below was tested end to end (build + all checks) before it was writ
 1. [Setup (once per machine)](#1-setup-once-per-machine)
 2. [The everyday workflow](#2-the-everyday-workflow)
 3. [Where things live](#3-where-things-live)
-4. [Add a page](#4-add-a-page)
-5. [Add a sub-folder (a group in the sidebar)](#5-add-a-sub-folder-a-group-in-the-sidebar)
-6. [Add a notebook](#6-add-a-notebook)
-7. [Add a section (a new category)](#7-add-a-section-a-new-category)
-8. [Writing MDX: cheat sheet](#8-writing-mdx-cheat-sheet)
-9. [Things not to do](#9-things-not-to-do)
-10. [Deployment and rollback](#10-deployment-and-rollback)
-11. [When a check fails](#11-when-a-check-fails)
-12. [Change the landing page](#12-change-the-landing-page)
+4. [Content structure standard](#4-content-structure-standard)
+5. [Add a page](#5-add-a-page)
+6. [Add a group: a book, course or series](#6-add-a-group-a-book-course-or-series)
+7. [Add a notebook](#7-add-a-notebook)
+8. [Add a section (a new category)](#8-add-a-section-a-new-category)
+9. [Writing MDX: cheat sheet](#9-writing-mdx-cheat-sheet)
+10. [Things not to do](#10-things-not-to-do)
+11. [Deployment and rollback](#11-deployment-and-rollback)
+12. [When a check fails](#12-when-a-check-fails)
+13. [Change the landing page](#13-change-the-landing-page)
 
 ## 1. Setup (once per machine)
 
@@ -64,29 +65,169 @@ Then:
 | Images for pages | `public/assets/images/…` → referenced as `/assets/images/…` |
 | Section icons and colours | `lib/sections.tsx` + `app/global.css` |
 | Navbar links | `lib/layout.shared.tsx` |
-| Landing page | `app/(home)/page.tsx` (+ `.graph-grid` in `app/global.css`, see section 12) |
+| Landing page | `app/(home)/page.tsx` (+ `.graph-grid` in `app/global.css`, see section 13) |
 | Deploy workflow | `.github/workflows/deploy.yml` |
 
 The four current sections, in dropdown order, are `NeuralNetworks/` ("Neural Networks"), `Library/` ("Library"), `Academy/` ("Academy", course notes) and `Workshop/` ("Workshop", software engineering).
 
-## 4. Add a page
+## 4. Content structure standard
 
-Example: a new chapter in the AI Engineering book.
+**This is the settled design of the site (December 2026).** New content follows it as it is; change the standard itself only on purpose, and then everywhere at once.
+
+Every section uses the same pattern, so a reader moving between sections always finds things in the same place. Follow it for anything new.
+
+```
+Section          the dropdown: Neural Networks / Library / Academy / Workshop
+ └ Group         a series, book or course: a separator WITH an icon, shown in caps.
+   │             Its first item is the group's "Overview" page.
+   └ Unit        a lecture, chapter or module: ONE collapsible folder WITH an icon.
+      └ Pages    flat under caps headings: LECTURE NOTES / NOTEBOOKS / EXERCISES
+```
+
+What it looks like (Neural Networks):
+
+```
+☰ Contents
+🚀 ZERO TO HERO SERIES          ← group separator "---[Rocket]Zero to Hero Series---"
+   Overview                     ← Zero-To-Hero-Series.mdx, sidebarTitle "Overview"
+   ⑂ Backpropagation  ▸         ← unit folder (Micrograd/), icon in its meta.json
+   T Language Model-1 ▾
+       Makemore Part 1          ← the unit's first page (its index.mdx)
+       LECTURE NOTES            ← "---Lecture Notes---"
+       Set A · Counting Bigrams
+       …
+       NOTEBOOKS
+       Set A · Notebook
+       …
+   ─────────────                ← a bare "---": a thin divider between parts of a group
+   ✂ Tokenizer                  ← a single-page unit: a page with an icon, not a folder
+```
+
+**Rules:**
+1. **One expand is enough.** An opened unit shows its first page, then caps headings with the pages directly under them. No deeper nesting.
+2. **Same headings in every unit, however long the list.** Micrograd's 8 notes and 19 notebooks (in their current order, which is deliberate: Graph Visualisation comes before Value Object) live in `notes/` and `notebooks/` folders, but its `meta.json` spreads them (`"---Lecture Notes---", "...notes", "---Notebooks---", "...notebooks"`), so the sidebar shows them flat.
+3. **A unit with one page is a page, not a folder.** Give it an `icon` in its front matter (Library chapters, Workshop sections, Tokenizer, Academy module 1).
+4. **Titles say what the page is.** Not three "Lecture Notes" in a row: "Set A · Counting Bigrams", "Set A · Notebook", "Exercise 2 · Cross-Entropy", "Graded Lab · Reflective Writing". Separate parts with ` · `, not `:` or `-`. Keep sidebar labels to about 27 characters where you can, or they wrap onto two lines. **No index or chapter numbers in sidebar labels** of Library, Academy and Workshop pages: the order shows the sequence, and the chapter number is in the note at the top of the page.
+5. **Group overview pages** are titled `"<Group> – Overview"` with `sidebarTitle: "Overview"`. **A unit's first page is never titled "Overview".**
+6. **No repeated navigation in page bodies.** Don't add cards or tables that only list what the sidebar already lists. Keep ones that add information (the Neural Networks status table, the Academy lab cards with their one-line descriptions).
+7. **Icons** are Lucide names registered in `sectionIcons` in `lib/sections.tsx` (the build fails with "Unknown icon" otherwise). Unit icons stay neutral; only the section icons in the dropdown carry the section's accent colour.
+
+**Naming rule: concept vs. source (deliberate).** In Neural Networks the *folder label is the concept* ("Backpropagation", "Language Model-1", "Transformer Model-1", "Tokenizer") and the *unit's first page is titled with the source/video name* ("Micrograd", "Makemore Part 1", "Let's Build GPT"). That avoids the same title twice in a row and stays valid when other sources on the same concept arrive. For the same reason the section is "Neural Networks", not "Zero to Hero": Zero to Hero is one *series* (a group), and other series get their own separator groups next to it. A single-page unit gets both: `title` = source name, `sidebarTitle` = concept (Tokenizer).
+
+**Headings inside a page** (they build the right-hand table of contents, which indents `##`, `###` and `####`):
+- `##` is a topic, `###` a sub-topic, `####` a point or a timestamp (Micrograd's Master Notes: `##` topic, `####` timestamp; skipping `###` like that is fine).
+- Never `#` (the title is the page's `#`), never `#####` or deeper (use `####` or bold text), never a deeper heading before its parent (no page starting at `###`).
+- **Plain words only**, because headings are also the table of contents: no `**bold**`, no icons or emoji, no trailing `:` or `-`. Write "Batch normalization summary" instead of "Batch normalization: summary"; when two parts are needed, use ` · ` ("Set A · Intro") or parentheses. Hyphenated words (GPT-2) are fine. The notebook converter does this to notebook headings by itself.
+- Give every content page headings, so its table of contents isn't empty (notebooks too: section 7).
+- Keep every explicit `[#id]`, also when you reword the heading: old links point at them. If a heading must stop being a heading, keep its id on an element, e.g. `<span id="chapter-1" />` (as the Library chapters do).
+- Notebook pages take their headings from the notebook's markdown cells: fix them in the `.ipynb` (only the `source` strings) and re-run `npm run notebooks`.
+
+**Dividers and spacing come from the design; don't add them by hand:**
+- the **page title** is shown in caps, with **no line** under it (`.page-title` in `app/global.css`);
+- every **`##`** has a line under it and space above it (`.prose h2`); `###` and `####` have no line;
+- every **page ends** with a line above the previous/next links (the `<hr>` in `app/(docs)/[...slug]/page.tsx`).
+
+So no `&nbsp;` or `---` around headings, and none at the start or end of a page. The notebook converter drops them.
+
+**Notes at the top of a page are callouts**, not loose text:
+- `<Callout type="info" title="Timeline">` for when a lecture or course was studied (the first page of a Neural Networks unit, a course's overview): `8th - 9th February, 2025`, or `November, 2026 - Present (Ongoing)` while it is running;
+- `<Callout type="info" title="Chapter 7">` with `**Topic:** … | **Date:** …` for a Library chapter;
+- `<Callout type="info" title="Note from the author">` for a personal remark about the page;
+- `<Callout type="warn" title="Work in progress">` (or "Coming soon", "On a hiatus") for anything unfinished, and `title="Credits"` for course material (this one goes at the end of the overview page).
+
+**A course or book overview page** says what it is, with a link to it, who it is by and on which platform, when it was studied, and who owns the material ("Credits"). While it is still running it also has a "Work in progress" callout; when it is finished, remove that callout and complete the dates. Example: `content/docs/Workshop/Software-Architecture/index.mdx`.
+
+**Link every mention of another page.** When a note or notebook refers to another page, notebook, lecture or script ("the previous lecture", "check the Value Object notebook", "`gpt.py`"), make those words a link:
+- in a page: `[Value Object](/NeuralNetworks/Micrograd/notebooks/3-value-object/)`;
+- in a notebook's markdown cell: the full address, `[Value Object notebook](https://docs.muhammedshah.com/NeuralNetworks/Micrograd/notebooks/3-value-object/)`. It also works in the downloaded `.ipynb`, and the converter shortens it, so `check:links` verifies it;
+- a script that isn't on the site: its file on GitHub.
+
+Use the page's sidebar title rather than its file name, and don't link a page to itself.
+
+**Sidebar headings and dividers** are `meta.json` separators: `"---Label---"` renders as a caps heading, `"---[Icon]Label---"` as a caps heading with an icon (groups), `"---"` as a thin line. The caps and the line come from `.sidebar-heading` / `.sidebar-divider` in `app/global.css` (added by the `sidebar-separators` plugin in `lib/source.ts`). Separators never change a URL.
+
+**Grouping pages from different folders.** A `meta.json` entry can point into another folder of the same section, e.g. `"../notes/2-reflection"`. A folder that holds **only a `meta.json`** can therefore be a unit in the sidebar without moving any page, so no URL changes. Academy uses this: `Agentic-AI/(module-2)/meta.json` lists the module's notes page from `notes/` and its labs from `notebooks/Reflection-Design-Pattern/`. Name such folders in parentheses so they read as "not a URL". A page may be listed only once in the whole sidebar; `check:parity` enforces that.
+
+### Skeletons to copy
+
+**A unit folder** (a lecture with notes and notebooks), e.g. `content/docs/NeuralNetworks/<Unit>/`:
+
+```
+<Unit>/
+  meta.json          { "title": "<Concept>", "icon": "<LucideIcon>",
+                       "pages": ["index", "---Lecture Notes---", "notes-a", "notes-b",
+                                 "---Notebooks---", "notebook-a"] }
+  index.mdx          title: "<Source / video name>"   (the unit's first page, never "Overview")
+  notes-a.mdx        title: "Set A · <what it covers>"
+  notes-b.mdx        title: "Set B · <what it covers>"
+  notebook-a.mdx     generated from notebooks/<Section>/<Unit>/notebook-a.ipynb,
+                     title "Set A · Notebook" in notebooks/titles.json
+```
+Then list `"<Unit>"` in the section's `meta.json`, under its group's separator.
+
+**A single-page unit** (a chapter, a course section), e.g. `content/docs/Library/AI-Engineering/(chapter-notes)/chapter-7.mdx`:
+
+```mdx
+---
+title: "Finetuning"
+icon: SlidersHorizontal
+---
+
+<Callout type="info" title="Chapter 7">
+**Topic:** Finetuning | **Date:** January, 2027
+</Callout>
+
+## First topic [#first-topic]
+```
+List it in its folder's `meta.json` (here `(chapter-notes)/meta.json`, which the group spreads with `"...(chapter-notes)"`), and register the icon in `lib/sections.tsx`.
+
+**A new group** (a book, course or series), e.g. `content/docs/Library/<Book>/`:
+
+```
+<Book>/
+  meta.json            { "title": "<Book>", "pages": ["index", "...(chapter-notes)"] }
+  index.mdx            title: "<Book> – Overview", sidebarTitle: "Overview", description
+  (chapter-notes)/
+    meta.json          { "title": "Chapter Notes", "pages": ["chapter-1", "chapter-2"] }
+    chapter-1.mdx      single-page units, as above
+```
+and in the section's `meta.json`: `"---[<GroupIcon>]<Book title>---", "...<Book>"`. The steps are in section 6.
+
+**A unit that regroups existing pages** (no URL change), e.g. `content/docs/Academy/<Course>/(module-3)/meta.json`, with no other file in the folder:
+
+```json
+{
+  "title": "Tool Use",
+  "icon": "Plug",
+  "pages": ["../notes/3-tool-use", "---Notebooks---", "../notebooks/Tool-Use/index", "../notebooks/Tool-Use/graded-assignment"]
+}
+```
+
+## 5. Add a page
+
+Example: a new chapter in the AI Engineering book. A chapter is a single-page unit (section 4).
 
 **1. Create `content/docs/Library/AI-Engineering/(chapter-notes)/chapter-7.mdx`:**
 
 ```mdx
 ---
-title: "Chapter 7: Finetuning"
+title: "Finetuning"
+icon: SlidersHorizontal
 description: "Optional one-line summary, shown under the title"
 ---
 
-## When to finetune
+<Callout type="info" title="Chapter 7">
+**Topic:** Finetuning | **Date:** January, 2027
+</Callout>
+
+## When to finetune [#when-to-finetune]
 
 Your notes…
 ```
 
-The file name becomes the URL: `/Library/AI-Engineering/chapter-7/` (a folder in parentheses is not part of the URL, see section 5). Use lowercase-with-dashes for new files. Case matters in URLs.
+The file name becomes the URL: `/Library/AI-Engineering/chapter-7/` (a folder in parentheses is not part of the URL, see section 6). Use lowercase-with-dashes for new files. Case matters in URLs.
+
+A new icon must be registered in `sectionIcons` in `lib/sections.tsx` (import it from `lucide-react` and add it to the map); the build fails with "Unknown icon" otherwise.
 
 **2. Add the file name (without `.mdx`) to the folder's `meta.json`** (`(chapter-notes)/meta.json`), where it should appear in the sidebar:
 
@@ -97,52 +238,38 @@ The file name becomes the URL: `/Library/AI-Engineering/chapter-7/` (a folder in
 }
 ```
 
-**3. Check it:** `npm run dev`, open the page, then run the checks. `check:parity` fails if a page exists but isn't listed in `meta.json`, or the other way round.
+**3. Check it:** `npm run dev`, open the page, then run the checks. `check:parity` fails if a page is in no `meta.json` or in more than one, or if a `meta.json` lists something that doesn't exist.
 
 **Front matter options:**
 
 | Field | Required | Effect |
 |---|---|---|
-| `title` | yes | sidebar label, page heading, browser tab |
+| `title` | yes | page heading, browser tab, and the sidebar label unless `sidebarTitle` is set |
 | `description` | no | subtitle under the title, and the page's meta description |
-| `icon` | no | sidebar icon (a Lucide name registered in `sectionIcons` in `lib/sections.tsx`). Used only for the `List` icon on each section's "Contents" page (group icons go on their separators, see section 5) |
+| `icon` | no | sidebar icon (a Lucide name registered in `sectionIcons` in `lib/sections.tsx`): the `List` icon of each section's "Contents" page, and the icon of a single-page unit. Folder units set `icon` in their `meta.json`; groups put theirs on the separator |
 | `sidebarTitle` | no | shorter label for the sidebar and breadcrumbs, e.g. `"Overview"` while the title is `"AI Engineering – Overview"` |
-| `hideToc: true` | no | hides the "On this page" table of contents |
+| `hideToc: true` | no | hides the "On this page" table of contents (for pages without headings) |
 
-## 5. Add a group: a book, course or series
+## 6. Add a group: a book, course or series
 
-Every section's sidebar follows the same pattern:
+Example: a second book, `content/docs/Library/Designing-ML-Systems/` (skeleton in section 4).
 
-```
-Contents                      ← section contents (index.mdx, icon List), titled "Library – Contents"
-🪶 AI ENGINEERING             ← separator: a non-clickable heading, with the group's icon
-  Overview                    ← the group's overview page
-  ▸ Chapter Notes             ← the group's notes, in collapsible folders
-DESIGNING ML SYSTEMS
-  …
-```
-
-Separators are only labels: adding, renaming or moving them never changes a URL. Variants in `pages`: `"---Label---"`, `"---[Icon]Label---"` (icon registered in `lib/sections.tsx`) and `"---"` (a plain line).
-
-Example: a second book, `content/docs/Library/Designing-ML-Systems/`.
-
-1. **Group overview:** create `Designing-ML-Systems/index.mdx` with `title: "Designing ML Systems – Overview"`, `sidebarTitle: "Overview"` and a `description`. Give it an intro and a card per chapter, like `Library/AI-Engineering/index.mdx`.
-2. **Notes folder:** put the chapters in `Designing-ML-Systems/(chapter-notes)/` with a `meta.json`:
+1. **Group overview:** create `Designing-ML-Systems/index.mdx` with `title: "Designing ML Systems – Overview"`, `sidebarTitle: "Overview"` and a `description`. Write an intro, with a "Work in progress" callout until it is complete; don't list the chapters again (the sidebar does).
+2. **Chapters:** put them in `Designing-ML-Systems/(chapter-notes)/` as single-page units (section 5), with a `meta.json`:
    ```json
    { "title": "Chapter Notes", "pages": ["chapter-1", "chapter-2"] }
    ```
-   The parentheses make it a sidebar group without a URL segment: the pages stay at `/Library/Designing-ML-Systems/chapter-1/`. Use a normal folder name (e.g. `notes/`, `notebooks/`) when the folder should be part of the URL, as in Academy.
-3. **Group `meta.json`** (`Designing-ML-Systems/meta.json`): `{ "title": "Designing ML Systems", "pages": ["index", "(chapter-notes)"] }`.
-4. **Section `meta.json`** (`Library/meta.json`): add a separator with the group's icon, and the folder with `...` in front, which shows its overview and sub-folders right under the separator instead of nesting them:
+   The parentheses keep the folder out of the URL: the pages stay at `/Library/Designing-ML-Systems/chapter-1/`. Use a normal folder name (e.g. `notes/`, `notebooks/`) when the folder should be part of the URL, as in Academy.
+3. **Group `meta.json`** (`Designing-ML-Systems/meta.json`): `{ "title": "Designing ML Systems", "pages": ["index", "...(chapter-notes)"] }`. The `...` shows the chapters directly under the Overview instead of inside a "Chapter Notes" folder.
+4. **Section `meta.json`** (`Library/meta.json`): add a separator with the group's icon, and the folder with `...` in front, which shows its overview and chapters right under the separator instead of nesting them:
    ```json
    "pages": ["index", "---[Feather]AI Engineering---", "...AI-Engineering", "---[Bird]Designing ML Systems---", "...Designing-ML-Systems"]
    ```
    The icon is a Lucide name and must be added to `sectionIcons` in `lib/sections.tsx` (the build fails with "Unknown icon" otherwise).
-5. **Section contents:** the Library contents page (`Library/index.mdx`) has a card per book. Add an `href` to the "Designing ML Systems" card (pointing to `/Library/Designing-ML-Systems/`) once its notes exist.
 
-Neural Networks is the exception: the Zero to Hero lessons are listed one by one under `---[Rocket]Zero to Hero Series---` (after its `Zero-To-Hero-Series` "Overview" page). A second series there gets its own separator and overview page.
+**A new series in Neural Networks:** its own separator (`"---[Icon]<Series>---"`) and an overview page (`"<Series> – Overview"`, `sidebarTitle: "Overview"`), then one unit folder per lecture (skeleton in section 4). Zero to Hero lists its units one by one in `NeuralNetworks/meta.json`; bare `"---"` entries divide it into its three parts (language modelling, transformers, talks).
 
-**A new course in Academy** works the same way: a folder such as `content/docs/Academy/<Course>/` with `index` ("Overview"), `notes/` and `notebooks/` (see `Agentic-AI/`), listed in `content/docs/Academy/meta.json` as `"---[Icon]<Course name>---", "...<Course>"`. Then add a course card to `content/docs/Academy/index.mdx`:
+**A new course in Academy:** a folder such as `content/docs/Academy/<Course>/` with `index` ("Overview"), `notes/` and `notebooks/<Lab group>/`, listed in `content/docs/Academy/meta.json` as `"---[Icon]<Course name>---", "...<Course>"`. Group the sidebar **by module**: a module with only notes is a single page (`"notes/1-introduction"` in the course's `meta.json`, with `sidebarTitle: "Introduction"` and an `icon`); a module with labs is a `(module-N)/meta.json` folder that lists `"../notes/N-…"` (its first page, `sidebarTitle: "Lecture Notes"`), then `"---Notebooks---"` and the labs from `notebooks/` (see `Agentic-AI/`). `notes/` and `notebooks/` then need no `meta.json` of their own. Then add a course card to `content/docs/Academy/index.mdx`:
 
 ```mdx
 <CourseCards>
@@ -164,12 +291,15 @@ Neural Networks is the exception: the Zero to Hero lessons are listed one by one
 - **No notes yet:** leave out `href` and the card is shown without a link.
 - **Large slide screenshots:** shrink them before committing: `sips -Z 1920 *.png --out <folder>/`.
 
-**More `meta.json` tricks:**
-- **Separators:** add an entry like `"---Set 2: Transformers---"` to the `pages` array.
-- **Order:** the order of `pages` is the sidebar order.
-- **Label:** a folder's label is its `title`; a page's label is its front-matter `title`.
+**A new course in Workshop** works like Library: `content/docs/Workshop/<Course>/` with an `index` ("Overview") and one single-page unit per course section (see `Software-Architecture/`), listed as `"---[Icon]<Course>---", "...<Course>"`. Images go to `public/assets/images/workshop/<course>/<unit>/`. Notes written in plain Markdown elsewhere can be converted with `convertMarkdown` from `scripts/lib/mdx.mjs`, which escapes `{`, `}` and `<` and pins an `[#id]` on every heading.
 
-## 6. Add a notebook
+**More `meta.json` tricks:**
+- **Order:** the order of `pages` is the sidebar order.
+- **Label:** a folder's label is its `title`; a page's label is its `sidebarTitle`, or else its `title`.
+- **Inline a folder:** `"...<Folder>"` shows the folder's index and items in place, without the folder.
+- **Another folder's page:** `"../<folder>/<page>"` (same section only; see "Grouping pages from different folders" in section 4).
+
+## 7. Add a notebook
 
 Notebooks are never run by the site. It converts their **saved outputs**, so run and save the notebook in Jupyter first.
 
@@ -178,7 +308,9 @@ Notebooks are never run by the site. It converts their **saved outputs**, so run
    ```json
    "NeuralNetworks/GPT-2/section-3.ipynb": "Section 3"
    ```
-3. Add `section-3` to `content/docs/NeuralNetworks/GPT-2/meta.json`.
+   Give it a title that says what the notebook is ("Section 3 · Distributed Training", "Set A · Notebook"), not just "Jupyter Notebook" (section 4).
+   Also give the notebook `##` headings in its markdown cells (they become the page's table of contents), and link other pages it mentions by their full address (section 4).
+3. Add `section-3` to `content/docs/NeuralNetworks/GPT-2/meta.json`, under its `"---Notebooks---"` heading. (In Academy, list it in the module's `(module-N)/meta.json` as `"../notebooks/<Lab group>/<name>"`.)
 4. Run `npm run notebooks`. This creates:
    - `content/docs/…/section-3.mdx` (the page);
    - output images in `public/notebook-outputs/…`;
@@ -196,7 +328,7 @@ Notebooks are never run by the site. It converts their **saved outputs**, so run
 - `text/markdown` outputs are converted like markdown cells, inside a bordered box. Their headings become bold lines, so they don't fill the page's table of contents. Local images they reference were never saved with the notebook, so they become a note.
 - Any other output type stops the converter with "unsupported output type".
 
-## 7. Add a section (a new category)
+## 8. Add a section (a new category)
 
 Example: a "Papers" section next to Neural Networks and Library. It shows up in the sidebar's section dropdown with its own icon and accent colour.
 
@@ -208,11 +340,11 @@ Example: a "Papers" section next to Neural Networks and Library. It shows up in 
   "description": "Notes on research papers",
   "icon": "ScrollText",
   "root": true,
-  "pages": ["index", "---Transformers---", "attention"]
+  "pages": ["index", "---[Zap]Transformers---", "...Transformers"]
 }
 ```
 
-Then add `content/docs/Papers/index.mdx` (the overview page) and the pages listed, e.g. `attention.mdx`.
+Then add `content/docs/Papers/index.mdx` (the section's "Contents" page: front matter only, as in the other sections, since the overview hero replaces its body) and a first group, `Papers/Transformers/`, as in section 6.
 
 - `"root": true` makes it a section.
 - `title` and `description` appear in the dropdown.
@@ -261,7 +393,7 @@ In `oklch(lightness chroma hue)`, the last number is the hue: 268 is indigo (Neu
 - **Navbar link:** add `{ text: 'Papers', url: '/Papers/', icon: <ScrollText />, active: 'nested-url' }` to `links` in `lib/layout.shared.tsx`.
 - **Landing page:** nothing to do. The section's overview page (`/Papers/`) gets its tinted-grid hero automatically — the icon and name come from the root `meta.json`, the tint from the `accent` in step 2.
 
-## 8. Writing MDX: cheat sheet
+## 9. Writing MDX: cheat sheet
 
 MDX is Markdown plus components. Everything normal works: headings, lists, tables, code fences, links, images. (No LaTeX math plugin is set up.)
 
@@ -279,10 +411,10 @@ Some paragraph.
 
 ---
 
-## Next heading
+Another paragraph.
 ```
 
-Without the empty line above, Markdown turns `---` into an underline for the text before it, making that text a heading. Use dividers sparingly; headings already separate sections.
+Without the empty line above, Markdown turns `---` into an underline for the text before it, making that text a heading. Only use dividers inside a section: `##` headings and the end of the page bring their own (section 4).
 
 **Links and images:**
 ```mdx
@@ -322,14 +454,14 @@ Without the empty line above, Markdown turns `---` into an underline for the tex
 
 `<Icon>` only knows the icons listed above. To use another Lucide icon, import it and add it to the `icons` map in `components/mdx/icon.tsx`.
 
-## 9. Things not to do
+## 10. Things not to do
 
 - **Don't rename or move published pages or folders.** The URL comes from the path, so old links (and Google) would get a 404. The site is a static export, so redirects are pages written by `scripts/write-redirects.mjs` during `npm run build` (that's how `/ZeroToHero/…` now forwards to `/NeuralNetworks/…`). If you must rename, add the old → new prefix there. `scripts/old-urls.txt` lists the URLs that must always work, and `check:parity` enforces them.
 - **Don't edit generated notebook pages.** Edit the notebook and re-run `npm run notebooks`.
 - **Don't delete or push to the `gh-pages` branch.** It holds the old MkDocs site and is the emergency rollback.
 - **Don't install packages globally** (`npm i -g`, `sudo`, `brew`). Everything is local to the project. New npm packages are pinned to exact versions (`.npmrc` does this) and `package-lock.json` is committed.
 
-## 10. Deployment and rollback
+## 11. Deployment and rollback
 
 **How it works:**
 - **Workflow:** `.github/workflows/deploy.yml` (GitHub Actions).
@@ -347,7 +479,7 @@ Without the empty line above, Markdown turns `---` into an underline for the tex
 2. Actions → "Deploy to GitHub Pages" → **⋯ → Disable workflow**, so the next push doesn't fail trying to deploy.
 3. **To come back:** Source → **GitHub Actions**, enable the workflow, then **Run workflow** on `main`.
 
-## 11. When a check fails
+## 12. When a check fails
 
 | Check | Typical cause | Fix |
 |---|---|---|
@@ -355,13 +487,13 @@ Without the empty line above, Markdown turns `---` into an underline for the tex
 | `typecheck` mentions `.next/dev/types` | stale route types after moving a route | `rm -rf .next` and re-run |
 | `lint` | formatting or lint issues in code | `npm run format`, then re-run |
 | `build` | MDX syntax: an unescaped `{` `}` `<`, HTML attributes not in JSX form, an unknown `<Icon name>` | the error names the file and line |
-| `build` "Unknown icon" | a section `icon` not registered | add it to `lib/sections.tsx` (step 7.2) |
+| `build` "Unknown icon" | an `icon` (section, unit, page or separator) not registered | add it to `lib/sections.tsx` (step 8.2) |
 | `check:links` | a link to a page or `#anchor` that doesn't exist, or a missing image | fix the link, or add the file under `public/` |
-| `check:parity` | a page not listed in `meta.json` (or listed but missing), a notebook without a title or not re-converted, or an old URL gone | add the `meta.json` entry / `titles.json` entry, run `npm run notebooks`, restore the old page |
+| `check:parity` | a page in no `meta.json` or in two, a `meta.json` entry that doesn't exist or leaves its section, a `meta.json` nothing reaches, a notebook without a title or not re-converted, or an old URL gone | add or remove the `meta.json` entry / add the `titles.json` entry, run `npm run notebooks`, restore the old page |
 
 On GitHub, open the failed check on the PR → the red step shows the same message as locally.
 
-## 12. Change the landing page
+## 13. Change the landing page
 
 The landing is `app/(home)/page.tsx` (server-rendered) plus the interactive grid, `components/landing/torch-grid.tsx`. [LANDING.md](LANDING.md) is the full write-up. Change it, then run the checks and look at `/` in `npx serve out -l 4173`, in light and dark mode.
 

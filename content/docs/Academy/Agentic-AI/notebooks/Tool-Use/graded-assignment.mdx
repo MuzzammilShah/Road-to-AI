@@ -1,5 +1,5 @@
 ---
-title: "Graded Assignment"
+title: "Graded Lab · Research with Tools"
 ---
 
 {/* Generated from notebooks/Academy/Agentic-AI/notebooks/Tool-Use/graded-assignment.ipynb by scripts/convert-notebooks.mjs. Do not edit: edit the notebook and run `npm run notebooks`. */}
@@ -8,7 +8,7 @@ title: "Graded Assignment"
 
 In this lab, you will explore how AI agents can enhance research workflows by leveraging external tools and engaging in critical self-reflection. You'll learn how to build and integrate callable tools—such as web and academic search functions, and connect them to a language model using OpenAI's tool-calling API. Then, you’ll guide the agent to not only generate content but also **reflect** on its own output, improving the quality and depth of the final report. By the end of this lab, you will have implemented a mini agent capable of searching, reasoning, and publishing structured reports in HTML—laying the foundation for more advanced multi-step and autonomous AI systems.
 
-### 🎯 Learning Objectives [#learning-objectives]
+## Learning Objectives [#learning-objectives]
 
 By the end of this lab, you can:
 - Chain steps into a research pipeline (**search → reflection → formatting**).
@@ -17,7 +17,7 @@ By the end of this lab, you can:
 ---
 <a name="submission"></a>
 
-\<h4 style="color:green; font-weight:bold;">TIPS FOR SUCCESSFUL GRADING OF YOUR ASSIGNMENT:\</h4>
+<h4 style={{"fontWeight":"bold"}}>TIPS FOR SUCCESSFUL GRADING OF YOUR ASSIGNMENT:</h4>
 
 * All cells are frozen except for the ones where you need to write your solution code or when explicitly mentioned you can interact with it.
 
@@ -187,7 +187,7 @@ TOOL_MAPPING = {
 }
 ```
 
-## Exercise 1: Generate Research Report with Tools [#exercise-1-generate-research-report-with-tools]
+## Exercise 1 · Generate Research Report with Tools [#exercise-1-generate-research-report-with-tools]
 **Goal:** Implement `generate_research_report_with_tools(prompt)`.
 In this exercise, you'll work on a function that generates a detailed research report with the assistance of online tools. Focus on setting up interaction with the language model and handling the responses effectively.
 
@@ -368,7 +368,7 @@ These studies not only enrich our understanding of novae themselves but also con
  All tests passed!
 ```
 
-## Exercise 2: Reflection + Rewrite [#exercise-2-reflection-rewrite]
+## Exercise 2 · Reflection + Rewrite [#exercise-2-reflection-rewrite]
 
 **Goal:** Implement `reflection_and_rewrite(report)`.
 
@@ -386,7 +386,6 @@ In this task, your goal is to develop a function that takes a report, analyzes i
 
 - **Parameters**: Use the specified model (e.g., `"gpt-4o-mini"`) and set the temperature equal to the `temperature` parameter of the graded function.
 - **Structure**: Make sure the response setup directs the model properly, ensuring the JSON format is adhered to without additional commentary.
-
 
 By implementing these steps, your function will effectively transform and improve the given reports. Handle JSON parsing carefully to ensure the output is valid and reliable. Happy coding!
 
@@ -461,7 +460,7 @@ unittests.test_reflection_and_rewrite(reflection_and_rewrite)
  All tests passed!
 ```
 
-## Exercise 3: Convert Report to HTML [#exercise-3-convert-report-to-html]
+## Exercise 3 · Convert Report to HTML [#exercise-3-convert-report-to-html]
 **Goal:** Implement `convert_report_to_html(report)`.
 This exercise focuses on transforming a plain text research report into a well-structured HTML document. You will build a function to facilitate this conversion using a language model.
 
@@ -529,7 +528,7 @@ unittests.test_convert_report_to_html(convert_report_to_html)
  All tests passed!
 ```
 
-### 🚀 End-to-End Pipeline [#end-to-end-pipeline]
+### End-to-End Pipeline [#end-to-end-pipeline]
 
 Run this cell to execute the full workflow:
 
@@ -693,7 +692,7 @@ References: [Insert updated references in appropriate format]
 
 <NotebookHtmlOutput src="/notebook-outputs/Academy/Agentic-AI/notebooks/Tool-Use/graded-assignment/cell-23-2.html" />
 
-### 📌 “Expected Output” note (for the notebook text cell) [#expected-output-note-for-the-notebook-text-cell]
+### “Expected Output” note (for the notebook text cell) [#expected-output-note-for-the-notebook-text-cell]
 
 - `generate_research_report_with_tools` should return a **non-trivial string** (> 50 chars).
 
@@ -701,9 +700,7 @@ References: [Insert updated references in appropriate format]
 
 - `convert_report_to_html` should return a **string that looks like HTML** (e.g., includes `<html>`, `<h1>`, `<p>`, or closing tags).
 
----
-
-## ✅ Wrap-Up [#wrap-up]
+## Wrap-Up [#wrap-up]
 
 You built a mini research agent that can:
 - 🔎 call tools (arXiv + Tavily),

@@ -1,0 +1,12 @@
+{
+  "title": "Autonomous Agents",
+  "icon": "Network",
+  "pages": [
+    "../notes/5-autonomous-agents",
+    "---Notebooks---",
+    "../notebooks/Patterns-for-Autonomous-Agents/index",
+    "../notebooks/Patterns-for-Autonomous-Agents/customer-service-agent",
+    "../notebooks/Patterns-for-Autonomous-Agents/market-research-team",
+    "../notebooks/Patterns-for-Autonomous-Agents/graded-assignment"
+  ]
+}

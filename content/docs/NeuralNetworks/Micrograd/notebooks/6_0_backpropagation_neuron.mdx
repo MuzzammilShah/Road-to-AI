@@ -6,6 +6,8 @@ title: "Backpropagation Neuron"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Micrograd/notebooks/6_0_backpropagation_neuron.ipynb" />
 
+## Initial template [#initial-template]
+
 ```python
 class Value:
 
@@ -84,11 +86,9 @@ def draw_dot(root):
 draw_dot(L)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_0_backpropagation_neuron/cell-3-0.svg" alt="Cell 3 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_0_backpropagation_neuron/cell-4-0.svg" alt="Cell 4 output" loading="lazy" />
 
-------------------
-
-**Implementing the Neuron Mathematical Mode**
+## Implementing the Neuron Mathematical Model [#implementing-the-neuron-mathematical-model]
 
 <img src="https://imgs.search.brave.com/eGlTokdhbINxZOKkAUnAz_Cu-grWMt7LkMKJoi66gdQ/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly9jczIz/MW4uZ2l0aHViLmlv/L2Fzc2V0cy9ubjEv/bmV1cm9uX21vZGVs/LmpwZWc" alt="Neuron Model" loading="lazy" />
 
@@ -122,7 +122,9 @@ n = x1w1x2w2 + b; n.label = 'n'
 draw_dot(n)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_0_backpropagation_neuron/cell-10-0.svg" alt="Cell 10 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_0_backpropagation_neuron/cell-11-0.svg" alt="Cell 11 output" loading="lazy" />
+
+## Adding the activation function (tanh) [#adding-the-activation-function-tanh]
 
 Now, we have to get the output i.e. by having the dot product with the activation function.
 
@@ -133,6 +135,8 @@ Now, tanh is a hyperbolic expression. So it doesnt just contain +, -, it also ha
 &nbsp;
 
 <img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/b8dc4c309a551cafc2ce5c883c924ecd87664b0f" alt="tanh equation" loading="lazy" />
+
+### Updating the Value object [#updating-the-value-object]
 
 So now, lets update our Value object
 
@@ -201,6 +205,6 @@ o = n.tanh(); o.label = 'o'
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_0_backpropagation_neuron/cell-18-0.svg" alt="Cell 18 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_0_backpropagation_neuron/cell-19-0.svg" alt="Cell 19 output" loading="lazy" />
 
 We have received that output. So now, tanh is our little 'micrograd supported' node here, as an operation :)

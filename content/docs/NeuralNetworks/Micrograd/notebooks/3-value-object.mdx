@@ -6,6 +6,8 @@ title: "Value Object"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Micrograd/notebooks/3-value-object.ipynb" />
 
+## Building the Value object [#building-the-value-object]
+
 **Expression: d = a * b + c**
 
 ```python
@@ -50,9 +52,7 @@ SAME THING!! (Up and Down cells)
 Value(data=4.0)
 ```
 
---------
-
-**Visualization of the expression**
+## Visualization of the expression [#visualization-of-the-expression]
 
 ```python
 class Value:
@@ -94,7 +94,7 @@ d._op
 '+'
 ```
 
---------------------
+## Drawing the graph [#drawing-the-graph]
 
 ```python
 a = Value(2.0)
@@ -170,6 +170,4 @@ NOTE: The graph will only get generated if you have graphviz installed locally o
 
 If you want to avoid downloading it locally, you can directly run this on Google Colab to view the output, as graphviz is already preinstalled for you
 
-**Check 3_1-graph-visualisation.ipynb for viewing the outputs**
-
--------------------
+**Check the [Graph Visualisation notebook](/NeuralNetworks/Micrograd/notebooks/3_1-graph-visualisation/) for viewing the outputs**

@@ -2,8 +2,6 @@
 title: "Crux Node Backpropagation"
 ---
 
-----------
-
 Keeping that simple expression graph in mind, we will now perform backpropagation to the c & e nodes and then to the a & b. 
 
 d & f have already been calculated as they are the direct child nodes of L.
@@ -19,11 +17,9 @@ Explanation example: "If a car travels twice as fast as a bicycle and the bicycl
 
 So, keeping that in mind, lets go and calculate the derivative of L wrt nodes c, e, a, b.
 
---------
+## Starting with c & e [#starting-with-c-e]
 
-##### **Starting with c & e** [#starting-with-c-e]
-
-dL/dd had already been calculated (Check end of 4_1-manual-backpropagation notebook)
+dL/dd had already been calculated (Check end of the [Manual Backpropagation-1 notebook](/NeuralNetworks/Micrograd/notebooks/4_1_manual_backpropagation_simpleExpression/))
 
 d = c + e
 
@@ -51,9 +47,7 @@ For node c:
 For node e:
 	dL/de = dL/dd . dd/de
 
-------------
-
-##### **Continuing with a & b** [#continuing-with-a-b]
+## Continuing with a & b [#continuing-with-a-b]
 
 Same principle as above, but a different kind of equation here.
 
@@ -91,8 +85,6 @@ For node b:
 And that was it! So we basically iterated through each node one by one, and locally applied the chain rule on each of the operations. Therefore we see backwards from L, as to how that output was produced.
 
 **And THAT IS WHAT BACKPROPAGATION IS - It is just a recursive application of chain rule, backwards through the computational graph.** :)
-
-&nbsp;
 
 ---------
 Back to [Master Notes](/NeuralNetworks/Micrograd/notes/A-main-video-lecture-notes/)

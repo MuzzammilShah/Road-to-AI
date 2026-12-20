@@ -36,8 +36,9 @@ npm run typecheck         # next typegen && tsc --noEmit
 npm run lint              # biome check (npm run format to fix formatting)
 npm run notebooks         # re-convert notebooks/**/*.ipynb -> content/docs/**/*.mdx
 npm run check:links       # after build: every internal href/src/#anchor in out/ must resolve
-npm run check:parity      # after build: old MkDocs URLs exist, pages/folders = meta.json entries,
-                          # notebooks converted and up to date, no MkDocs leftovers
+npm run check:parity      # after build: old MkDocs URLs exist, every page in the sidebar exactly once
+                          # (walking meta.json from the root), notebooks converted and up to date,
+                          # no MkDocs leftovers
 ```
 
 ## Hard constraints
@@ -59,36 +60,43 @@ npm run check:parity      # after build: old MkDocs URLs exist, pages/folders = 
 ## Content structure
 
 - **`content/docs/`** holds the docs content, with one root folder per sidebar section. Root folders show up in the section dropdown at the top of the sidebar.
-  - `NeuralNetworks/` is "Neural Networks" (formerly `ZeroToHero/`, see URL parity). `index.mdx` is the section's "Contents"; the series "Overview" is `Zero-To-Hero-Series.mdx`. It contains `Micrograd/`, `Makemore-part1..5/`, `GPT-1/`, `GPT-2/`, `GPT-Tokenizer/` and `General-MISC/`, listed flat under the `---Zero to Hero Series---` separator.
-  - `Library/` is "Library" (formerly `Books/`, see URL parity). It contains `AI-Engineering/`: `index.mdx` (the book's "Overview") and `(chapter-notes)/` (the chapters; the parentheses keep the folder out of the URL, so they stay at `/Library/AI-Engineering/chapter-1/`).
-  - `Academy/` is "Academy" (course notes). It contains `Agentic-AI/`, which has `notes/` (one page per module, from the old blog post) and `notebooks/<Category>/` (generated, plus a hand-written `index.mdx` per category).
-  - `Workshop/` is "Workshop" (software engineering). Its overview is a `Cards` list like Library's; no content yet.
-- **Sidebar pattern** (every section):
+  - `NeuralNetworks/` is "Neural Networks" (formerly `ZeroToHero/`, see URL parity). `index.mdx` is the section's "Contents"; the series "Overview" is `Zero-To-Hero-Series.mdx`. Under the `---[Rocket]Zero to Hero Series---` separator come the unit folders `Micrograd/` ("Backpropagation"), `Makemore-part1..5/` ("Language Model-1..5"), then a bare `---`, `GPT-1/` ("Transformer Model-1"), `GPT-Tokenizer/` (spread: a single "Tokenizer" page), `GPT-2/` ("Transformer Model-2"), a bare `---`, and the two talks from `General-MISC/` (spread).
+  - `Library/` is "Library" (formerly `Books/`, see URL parity). It contains `AI-Engineering/`: `index.mdx` (the book's "Overview") and `(chapter-notes)/` (the chapters; the parentheses keep the folder out of the URL, so they stay at `/Library/AI-Engineering/chapter-1/`). `AI-Engineering/meta.json` spreads it (`"...(chapter-notes)"`), so the chapters show as single pages with no folder (and no chapter number in the label; the number is in the callout at the top of the page).
+  - `Academy/` is "Academy" (course notes). It contains `Agentic-AI/`, which has `notes/` (one page per module, from the old blog post) and `notebooks/<Category>/` (generated, plus a hand-written lab page `index.mdx` per category). The sidebar groups them by module: `notes/1-introduction` is a single page, and `(module-2)/` … `(module-5)/` are folders holding only a `meta.json` that lists the module's notes page and labs across `notes/` and `notebooks/` (`"../notes/2-reflection"`), so no URL changed. `notes/` and `notebooks/` have no `meta.json`.
+  - `Workshop/` is "Workshop" (software engineering). It contains `Software-Architecture/` (the Udemy Business course "Software Architecture & Design of Modern Large Scale Systems" by Michael Pogrebinsky, Top Developer Academy; imported from the owner's notes repo, ongoing since November 2026): an `index.mdx` "Overview" and four single pages `0-introduction` … `3-api-design`.
+- **Sidebar pattern** (every section; the full standard, with the naming and heading rules and copy-paste skeletons, is section 4 of `MAINTAINING.md`). The owner has settled this design (December 2026): follow it for new content, don't restyle it:
   1. `index.mdx` (`title: "<Section> – Contents"`, `sidebarTitle: "Contents"`, `icon: List`, `hideToc: true`) is the section overview. Its body is empty: `app/(docs)/[...slug]/page.tsx` renders `SectionOverviewHero` (the section icon + name over the accent-tinted grid) for a root index page instead of the title and body. The sidebar lists the section's contents;
-  2. then one separator with an icon per group (a book, a course, a series), e.g. `"---[Feather]AI Engineering---"`;
+  2. then one separator with an icon per **group** (a series, book or course), e.g. `"---[Feather]AI Engineering---"`, shown in caps;
   3. under it, the group's overview page (no icon): `title: "<Group> – Overview"` with `sidebarTitle: "Overview"`;
-  4. then the group's notes in collapsible folders.
-  - In Library/Academy (and later Workshop), each group is one folder listed as `"...<Folder>"`: its `index.mdx` and sub-folders show directly under the separator.
+  4. then one **unit** per lecture, chapter or module: a collapsible folder with an `icon` in its `meta.json`, whose first page is never titled "Overview", followed by caps headings (`"---Lecture Notes---"`, `"---Notebooks---"`, `"---Exercises---"`) with the pages flat under them. Long lists stay flat too: Micrograd spreads its folders (`"...notes"`, `"...notebooks"`). A unit with one page is a page with an `icon` in its front matter, not a folder.
+  - Titles say what the page is ("Set A · Counting Bigrams", "Set A · Notebook"), not "Lecture Notes" three times. Parts are separated by ` · `, and Library/Academy/Workshop labels carry no index numbers.
+  - **Naming rule (deliberate):** in Neural Networks the folder label is the concept ("Language Model-1") and the unit's first page carries the source/video name ("Makemore Part 1", "Let's Build GPT"). The section is "Neural Networks", not "Zero to Hero", because Zero to Hero is one series (group) and others will join it. Don't "fix" this.
+  - In Library/Academy/Workshop each group is one folder listed as `"...<Folder>"`: its `index.mdx` and units show directly under the separator.
   - Neural Networks lists its series pages and folders individually instead.
+- **Page headings** (the right-hand TOC): `##` topic, `###` sub-topic, `####` point or timestamp; never `#`, never `#####`+, never a deeper heading before its parent. Plain words: no bold, no icons or emoji, no `:` or ` - ` (use ` · ` or parentheses). Keep every explicit `[#id]`, also when rewording; a former heading keeps its id on an element (`<span id="chapter-1" />`, Library chapters).
+- **Dividers and spacing are CSS:** the page title is in caps **without** a line (`.page-title`), every `##` has a line below and space above (`.prose h2`, both in `app/global.css`), and every page ends with a line above the previous/next links (the `<hr>` in the docs route). Never add `&nbsp;` or `---` around headings or at the start/end of a page; the converter drops them (`dropRedundantSpacers` in `scripts/lib/mdx.mjs`).
+- **Notes at the top of a page are `Callout`s:** "Timeline", "Chapter N" (topic and date), "Note from the author" (info); "Work in progress", "Coming soon", "On a hiatus" (warn); "Credits" (warn) closes an overview page. A course overview names and links the course, its instructor and platform, with the dates in "Timeline" (`November, 2026 - Present (Ongoing)` plus "Work in progress" while it runs).
+- **Link every mention of another page, notebook or script** in notes and notebook markdown cells. Pages use root-relative URLs with a trailing slash; notebook cells use the full `https://docs.muhammedshah.com/…/` URL (it works in the downloaded `.ipynb` too, and the converter makes it root-relative). Micrograd's notebook order (Graph Visualisation before Value Object) is deliberate.
 - **`content/docs/meta.json`** (root) only sets the section order in the dropdown: `NeuralNetworks`, `Library`, `Academy`, `Workshop`.
 - **`meta.json`** in each folder controls the sidebar. They are all hand-maintained (no generator any more):
   - `title` and `pages` set order and labels;
-  - `"---Label---"` adds a separator (non-clickable heading); `"---[Icon]Label---"` adds one with an icon, and `"---"` a plain line;
+  - `"---Label---"` adds a separator (non-clickable heading, shown in caps); `"---[Icon]Label---"` adds one with an icon, and `"---"` a thin divider line (styling: the `sidebar-separators` plugin in `lib/source.ts` + `.sidebar-heading`/`.sidebar-divider` in `app/global.css`);
   - `"...<Folder>"` shows a sub-folder's index and items inline instead of as a nested folder;
+  - an entry may point into another folder of the same section (`"../notes/2-reflection"`), so a folder holding only a `meta.json` can group pages without moving them (Academy's `(module-N)/`). Each page may be listed only once in the whole tree;
   - a folder named `(name)` is a sidebar group without a URL segment;
   - listing `"index"` makes the folder's index a child item;
   - `"root": true` marks a section;
   - root folders also have `icon` and `description` for the dropdown.
-- **Page front matter:** `title`, optional `description`, optional `icon` (sidebar icon; must be in `sectionIcons` in `lib/sections.tsx`), optional `sidebarTitle` (shorter sidebar/breadcrumb label, applied by the `sidebar-title` loader plugin in `lib/source.ts`), and `hideToc: true` to hide the table of contents.
+- **Page front matter:** `title`, optional `description`, optional `icon` (sidebar icon of a single-page unit or a "Contents" page; must be in `sectionIcons` in `lib/sections.tsx`), optional `sidebarTitle` (shorter sidebar/breadcrumb label, e.g. "Overview", applied by the `sidebar-title` loader plugin in `lib/source.ts`), and `hideToc: true` to hide the table of contents (pages without headings).
 - **`notebooks/`** holds the executed `.ipynb` files at the same relative paths as their pages (`notebooks/NeuralNetworks/GPT-1/gpt-dev.ipynb` → `content/docs/NeuralNetworks/GPT-1/gpt-dev.mdx`). `notebooks/titles.json` maps each notebook path to its page title. The generated MDX carries a "Generated from notebooks/…" banner: never edit those pages by hand, edit the notebook and re-run the converter.
 - **`public/`:**
-  - `assets/images/` holds images referenced by pages (`academy/<course>/` for course slides and thumbnails, `academy/providers/` for provider logos);
+  - `assets/images/` holds images referenced by pages (`academy/<course>/` for course slides and thumbnails, `academy/providers/` for provider logos, `workshop/<course>/<unit>/` for Workshop diagrams);
   - `assets/academy/` holds standalone files linked from course pages (e.g. the Agentic AI sample research report);
   - `notebook-outputs/` holds the generated notebook output images;
   - `notebooks/` holds the `.ipynb` download copies;
   - `manifest.webmanifest` and the icons are for the PWA / iOS home-screen;
   - `CNAME` is the custom domain for GitHub Pages (exported as `out/CNAME`), and `.nojekyll` is the empty Jekyll opt-out (see "Deployment").
-- **`scripts/`:** `convert-notebooks.mjs` (+ `lib/mdx.mjs`, `lib/site.mjs`), `check-links.mjs`, `check-parity.mjs`, `old-urls.txt`, `write-redirects.mjs`.
+- **`scripts/`:** `convert-notebooks.mjs` (+ `lib/mdx.mjs`, whose `convertMarkdown` also converted the Workshop notes, and `lib/site.mjs`), `check-links.mjs`, `check-parity.mjs` (walks the sidebar from `content/docs/meta.json` like Fumadocs: every page listed exactly once, every `meta.json` used, entries exist and stay in their section), `old-urls.txt`, `write-redirects.mjs`.
 - **`archive/`:** reference only.
   - `mkdocs/` is the old MkDocs config, theme and workflow, copied from commit `f58d881`.
   - `MIGRATION_NOTES.md` is the migration log.
@@ -104,11 +112,11 @@ npm run check:parity      # after build: old MkDocs URLs exist, pages/folders = 
   - `app/api/search.json/route.ts` builds the static search index.
 - **`app/global.css`:**
   - the theme, plus `@import "fumadocs-ui/css/generated/spacious.css"`;
-  - section colours (`--section-*`), the `.graph-grid` background utility (used by the landing and the section overview hero, tinted via `--grid-accent`), the theme crossfade (`::view-transition-*`), wide table/image handling and the tweet card styles.
+  - section colours (`--section-*`), the sidebar separator styles (`.sidebar-heading` caps, `.sidebar-divider` line), the `.graph-grid` background utility (used by the landing and the section overview hero, tinted via `--grid-accent`), the theme crossfade (`::view-transition-*`), the caps page title (`.page-title`) and the `##` dividers (`.prose h2`), wide table/image handling and the tweet card styles.
   - Fumadocs' `preset.css` does not include the spacious layout's classes. Any layout from `fumadocs-ui/css/generated/` that preset.css doesn't list needs the same import, otherwise its pages render unstyled.
 - **`lib/`:**
-  - `source.ts`: loader, MDX options, `getDocumentTitle`.
-  - `sections.tsx`: dropdown icons (`resolveIcon`), the `sections` map (accent colour per root folder, used by `SectionAccent` and the overview hero), `SectionAccent`.
+  - `source.ts`: loader, MDX options, the `sidebar-title` and `sidebar-separators` page-tree plugins, `getDocumentTitle` (adds the sidebar context to the browser-tab title of a page whose title another page shares, e.g. "Set A · Notebook (Notebooks) · Language Model-1").
+  - `sections.tsx`: every page-tree icon (`sectionIcons`: sections, "Contents", group separators, units; `resolveIcon`), the `sections` map (accent colour per root folder, used by `SectionAccent` and the overview hero), `SectionAccent`.
   - `layout.shared.tsx`: navbar title and links (add links here).
   - `shared.ts`: site name, URL, GitHub repo.
 - **`components/`:**
@@ -167,16 +175,16 @@ npm run check:parity      # after build: old MkDocs URLs exist, pages/folders = 
 
 `MAINTAINING.md` has the full versions of these recipes, with examples. All of them were tested end to end, so keep both files in sync.
 
-1. Create `content/docs/<Section>/<path>/<name>.mdx` with front matter `title:`. The URL becomes `/<Section>/<path>/<name>/`.
-2. Add `<name>` to the `pages` array of the folder's `meta.json`, at the position it should appear in the sidebar.
+1. Create `content/docs/<Section>/<path>/<name>.mdx` with front matter `title:` (descriptive; plus `sidebarTitle` and `icon` for a single-page unit). The URL becomes `/<Section>/<path>/<name>/`.
+2. Add `<name>` to the `pages` array of the folder's `meta.json`, at the position it should appear in the sidebar (under the right `---Lecture Notes---`/`---Notebooks---` heading in a unit). A new icon goes into `sectionIcons` in `lib/sections.tsx`.
 3. Put images in `public/assets/images/...` and reference them as `/assets/images/...`.
 4. Run the verification below.
 
-A new sub-folder needs its own `meta.json` (`title`, `pages`) and must be listed in its parent's `pages`.
+A new unit folder needs its own `meta.json` (`title`, `icon`, `pages`) and must be listed in its parent's `pages`. A new group: a separator with an icon plus `"...<Folder>"` in the section's `meta.json`, and an `index.mdx` "<Group> – Overview" (`MAINTAINING.md` sections 4 and 6 have skeletons).
 
 ## How to add a section
 
-1. Create `content/docs/<Section>/meta.json` with `"root": true`, `title`, `description`, `icon` and `pages`, and add the folder to the root `content/docs/meta.json` (dropdown order).
+1. Create `content/docs/<Section>/meta.json` with `"root": true`, `title`, `description`, `icon` and `pages` (`["index", "---[Icon]<Group>---", "...<Group>"]`), an `index.mdx` "Contents" page with front matter only, and add the folder to the root `content/docs/meta.json` (dropdown order).
 2. In `lib/sections.tsx`, add the Lucide icon to `sectionIcons` and add the folder name to `sections` with its `accent` colour (used by `SectionAccent` and the section overview hero). In `app/global.css`, define the `--section-*` colour (light and dark) and its `[data-section-icon]` rule.
 3. Optionally add a navbar link in `lib/layout.shared.tsx`. The section's overview page gets its tinted-grid hero automatically (icon + name, from the root `meta.json` and the `accent`).
 
@@ -186,12 +194,12 @@ The build fails with "Unknown icon" if the `meta.json` icon is missing from `sec
 
 1. Save the executed notebook (outputs included) as `notebooks/<Section>/<path>/<name>.ipynb`. The path becomes the URL `/<Section>/<path>/<name>/`.
 2. Add `"<Section>/<path>/<name>.ipynb": "<Sidebar title>"` to `notebooks/titles.json`.
-3. Add `<name>` to the `pages` array of `content/docs/<Section>/<path>/meta.json`.
+3. Add `<name>` to the `pages` array of `content/docs/<Section>/<path>/meta.json` (under the unit's `---Notebooks---` heading; in Academy, to the module's `(module-N)/meta.json` as `"../notebooks/<Category>/<name>"`). Titles say what the notebook is ("Set A · Notebook", not "Jupyter Notebook"). The notebook needs `##` headings in its markdown cells, for the TOC; the converter strips bold, emoji and `:`/` - ` from them but derives the `[#id]` from the original text.
 4. Run `npm run notebooks`. This writes `content/docs/<path>.mdx`, output images to `public/notebook-outputs/<path>/` and a download copy to `public/notebooks/`. Images referenced from markdown cells resolve against the page URL and must already exist in `public/` (the converter fails otherwise).
 5. Output types the converter handles: images (PNG/SVG files), `text/html` (standalone page in `public/notebook-outputs/`, shown via `NotebookHtmlOutput`), `text/markdown` (converted inline; headings become bold lines and missing local images become a note), and text. Anything else stops it.
 6. Commit the generated files too. The build does not run the converter, and `check:parity` fails if a notebook changed without re-converting.
 
-To edit a notebook's prose, change only the affected markdown-cell `source` strings in the `.ipynb` JSON, then re-run `npm run notebooks`.
+To edit a notebook's prose, change only the affected markdown-cell `source` strings in the `.ipynb` JSON (or insert markdown cells, keeping the file's indentation; output files are named by cell index, so they get renumbered), then re-run `npm run notebooks`.
 
 ## Verification before calling something done
 

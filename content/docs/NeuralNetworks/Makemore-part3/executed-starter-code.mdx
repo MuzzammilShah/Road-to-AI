@@ -6,6 +6,8 @@ title: "Starter Code"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Makemore-part3/executed-starter-code.ipynb" />
 
+## Setup [#setup]
+
 Importing the PyTorch and Matplotlib utilities as before
 
 ```python
@@ -35,6 +37,8 @@ len(words)
 32033
 ```
 
+## Building the vocabulary [#building-the-vocabulary]
+
 Printing the vocabulary of all the lower case letters and the special dot token
 
 ```python
@@ -52,6 +56,8 @@ print(vocab_size)
 {1: 'a', 2: 'b', 3: 'c', 4: 'd', 5: 'e', 6: 'f', 7: 'g', 8: 'h', 9: 'i', 10: 'j', 11: 'k', 12: 'l', 13: 'm', 14: 'n', 15: 'o', 16: 'p', 17: 'q', 18: 'r', 19: 's', 20: 't', 21: 'u', 22: 'v', 23: 'w', 24: 'x', 25: 'y', 26: 'z', 0: '.'}
 27
 ```
+
+## Building the dataset [#building-the-dataset]
 
 Here we are reading the dataset and processing it. In the end of this cell, we are also splitting the dataset into three- Train, Dev and Loss split
 
@@ -92,6 +98,8 @@ torch.Size([22655, 3]) torch.Size([22655])
 torch.Size([22866, 3]) torch.Size([22866])
 ```
 
+## MLP revisited [#mlp-revisited]
+
 Almost the same MLP, but we have cleaned it up to add those hard coded values into variables so we just have to modify them there
 
 ```python
@@ -115,6 +123,8 @@ for p in parameters:
 ```text title="Output"
 11897
 ```
+
+## Optimizing the neural net [#optimizing-the-neural-net]
 
 Here we are optimizing the NN. Same as before, just those hard coded numbers (or magic numbers as Andrej sensei calls it) have been replaced with variable names for more readability
 
@@ -177,6 +187,8 @@ for i in range(max_steps):
  190000/ 200000: 1.8222
 ```
 
+## Plotting the loss [#plotting-the-loss]
+
 Here we plot the loss
 
 ```python
@@ -188,6 +200,8 @@ plt.plot(lossi)
 ```
 
 ![Cell 14 output](/notebook-outputs/NeuralNetworks/Makemore-part3/executed-starter-code/cell-14-1.png)
+
+## Train and validation loss [#train-and-validation-loss]
 
 Seeing the loss in train and val loss. There is a slight modification to this as to how the splitting is done.
 
@@ -216,6 +230,8 @@ split_loss('val')
 train 2.12243390083313
 val 2.1646578311920166
 ```
+
+## Sampling from the model [#sampling-from-the-model]
 
 Sampling of the model: Forward pass -> Sampling from the distribution -> Continuing till we get the special token '.'
 
@@ -267,4 +283,4 @@ casube.
 ged.
 ```
 
-So yeah, this will be our starting point. Also use this as a revision for the previous lecture.
+So yeah, this will be our starting point. Also use this as a revision for the [previous lecture](/NeuralNetworks/Makemore-part2/).

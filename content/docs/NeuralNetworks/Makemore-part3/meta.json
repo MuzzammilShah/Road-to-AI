@@ -1,9 +1,11 @@
 {
   "title": "Language Model-3",
+  "icon": "Activity",
   "pages": [
     "index",
-    "---Notes and Codes---",
+    "---Lecture Notes---",
     "A-main-makemore-part3",
+    "---Notebooks---",
     "executed-starter-code",
     "A-main-notebook",
     "visualization-tools"

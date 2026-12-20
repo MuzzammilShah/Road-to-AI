@@ -6,6 +6,8 @@ title: "Manual Backpropagation-2"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Micrograd/notebooks/4_2_manual_backpropagation_simpleExpression.ipynb" />
 
+## Initial template [#initial-template]
+
 ```python
 class Value:
 
@@ -84,13 +86,13 @@ def draw_dot(root):
 draw_dot(L)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/4_2_manual_backpropagation_simpleExpression/cell-3-0.svg" alt="Cell 3 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/4_2_manual_backpropagation_simpleExpression/cell-4-0.svg" alt="Cell 4 output" loading="lazy" />
 
-----------------------
+## Filling the grad values [#filling-the-grad-values]
 
 **Now, let's start to fill those grad values**
 
---------------
+### Derivative of L wrt L [#derivative-of-l-wrt-l]
 
 **Let's first find the derivative of L w.r.t L**
 
@@ -142,9 +144,9 @@ L.grad = 1.0
 draw_dot(L)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/4_2_manual_backpropagation_simpleExpression/cell-11-0.svg" alt="Cell 11 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/4_2_manual_backpropagation_simpleExpression/cell-12-0.svg" alt="Cell 12 output" loading="lazy" />
 
------------
+### Derivative of L wrt f and d [#derivative-of-l-wrt-f-and-d]
 
 **Now, we find the derivative of L wrt to f and d**
 
@@ -261,17 +263,17 @@ d.grad = -2.0
 draw_dot(L)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/4_2_manual_backpropagation_simpleExpression/cell-20-0.svg" alt="Cell 20 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/4_2_manual_backpropagation_simpleExpression/cell-21-0.svg" alt="Cell 21 output" loading="lazy" />
 
-----------------------------
+## Derivatives of the middle nodes [#derivatives-of-the-middle-nodes]
 
 **VERY IMPORTANT PART**
 
 Now we'll be calculating the derivatives of the middle nodes
 
-**Starting with c & e**
+### Starting with c & e [#starting-with-c-e]
 
-dL/dd had already been calculated (Check end of 4_1-manual-backpropagation notebook)
+dL/dd had already been calculated (Check end of the [Manual Backpropagation-1 notebook](/NeuralNetworks/Micrograd/notebooks/4_1_manual_backpropagation_simpleExpression/))
 
 d = c + e
 
@@ -393,11 +395,9 @@ e.grad = -2.0
 draw_dot(L)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/4_2_manual_backpropagation_simpleExpression/cell-28-0.svg" alt="Cell 28 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/4_2_manual_backpropagation_simpleExpression/cell-29-0.svg" alt="Cell 29 output" loading="lazy" />
 
---------------
-
-**Continuing with a & b**
+### Continuing with a & b [#continuing-with-a-b]
 
 Same principle as above, but a different kind of equation here.
 
@@ -525,9 +525,9 @@ b.grad = -4.0
 draw_dot(L)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/4_2_manual_backpropagation_simpleExpression/cell-34-0.svg" alt="Cell 34 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/4_2_manual_backpropagation_simpleExpression/cell-35-0.svg" alt="Cell 35 output" loading="lazy" />
 
-----------------
+## Final generated graph [#final-generated-graph]
 
 **Hence the FINAL GENERATED GRAPH AFTER MANUAL BACKPROPAGATION!!**
 
@@ -535,4 +535,4 @@ draw_dot(L)
 draw_dot(L)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/4_2_manual_backpropagation_simpleExpression/cell-37-0.svg" alt="Cell 37 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/4_2_manual_backpropagation_simpleExpression/cell-38-0.svg" alt="Cell 38 output" loading="lazy" />

@@ -1,12 +1,13 @@
 ---
 title: "Deep Dive into LLMs"
+icon: Telescope
 ---
 
-**Timeline: 19th - 23rd March, 2025**
+<Callout type="info" title="Timeline">
+19th - 23rd March, 2025
+</Callout>
 
---------
-
-## **SECTION I: PRE-TRAINING** [#section-i-pre-training]
+## Section I · Pre-Training [#section-i-pre-training]
 
 <div style={{"textAlign":"center"}}>
     <img src="/assets/images/deepdive-into-llms/section-1.png" alt="Section 1 Summary" />
@@ -30,7 +31,7 @@ title: "Deep Dive into LLMs"
 
 *(Fig. STEP 4)* Basically means, "To generate data, predict one token at a time". And this is what ChatGPT is essentially doing, it is inferencing, its generating next words and that is what we are seeing in the tool itself.
 
-### GPT-2: training and inference [#gpt-2-training-and-inference]
+### GPT-2 training and inference [#gpt-2-training-and-inference]
 
 *(Fig. Demo)*
 
@@ -55,9 +56,7 @@ title: "Deep Dive into LLMs"
 
 Here we come to the end of SECTION I, where we went through the 'PRETRAINING' stage and the output produced is the 'BASE MODEL' as we see in the diagram. Now, most of the computational heavy lifting is already done here so in this next stage it will be fairly less expensive to implement. And this stage is called 'POST-TRAINING'.
 
-&nbsp;
-
-## **SECTION II: POST-TRAINING (Supervised Finetuning - SFT)** [#section-ii-post-training-supervised-finetuning-sft]
+## Section II · Post-Training (Supervised Finetuning, SFT) [#section-ii-post-training-supervised-finetuning-sft]
 
 <div style={{"textAlign":"center"}}>
     <img src="/assets/images/deepdive-into-llms/section-2.png" alt="Section 2 Summary" />
@@ -131,7 +130,7 @@ Here we come to the end of SECTION I, where we went through the 'PRETRAINING' st
 - *(Fig. recall: next token probabilities)* This part is probably the next most favorite part of the lecture for me.
 
 	Here, we are given two sample response from the model and are asked to choose the better one. Naturally, what i did was to see 'HOW I WOULD SOLVE' this problem and concluded that the second option (right) was better. Reason: I broke it down the same way in my head (logic wise only).
-	
+
 	Turns out there is a more computational way to explain this:
 
 	- Now, look at the diagram. While thinking of a response you can image the model generating the token from left to right. And for the token which will contain the answer is where the heavy amount of computation will happen.
@@ -154,7 +153,7 @@ Here we come to the end of SECTION I, where we went through the 'PRETRAINING' st
 
 Final summary for this section: So we can see how models actually need token to think (phew, this took me ages to cover lol, but so worth it).
 
-### Tokenization revisited: models struggle with spelling [#tokenization-revisited-models-struggle-with-spelling]
+### Tokenization revisited (models struggle with spelling) [#tokenization-revisited-models-struggle-with-spelling]
 
 *(Fig. Models are not good with spelling)*
 
@@ -174,9 +173,7 @@ This reminds me of the famous [LLM lecture video from Stanford](https://youtu.be
 
 You can watch the timestamp for this [here](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=7493s), But mainly its to show some headscratcher situations with the model. The main takeaway is this- See it as a stochastic system, you can just rely on it as a tool and not just "let it rip".
 
-&nbsp;
-
-## **SECTION III: POST-TRAINING (Reinforcement Learning - RL)** [#section-iii-post-training-reinforcement-learning-rl]
+## Section III · Post-Training (Reinforcement Learning, RL) [#section-iii-post-training-reinforcement-learning-rl]
 
 <div style={{"textAlign":"center"}}>
     <img src="/assets/images/deepdive-into-llms/section-3.png" alt="Section 3 Summary" />
@@ -244,9 +241,7 @@ DOWNSIDES:
 
 - It discovers "adversarial examples" of the reward model. E.g. after 1,000 updates, the top joke about pelicans is not the banger you want, but something totally non-sensical like "the the the the the the the the".
 
-&nbsp;
-
-## **SECTION IV: CONCLUSIONS** [#section-iv-conclusions]
+## Section IV · Conclusions [#section-iv-conclusions]
 
 <div style={{"textAlign":"center"}}>
     <img src="/assets/images/deepdive-into-llms/section-4.png" alt="Section 4 Summary" />
@@ -262,8 +257,6 @@ Ultimately, we've learnt the 3 main stages:
 - **Stage 2: Is where the personality comes in.**
 - **Stage 3:  Perfecting thinking process and improving the problem solving.**
 
-&nbsp;
-
 ## Lecture resources [#lecture-resources]
 
 - **Click [here](https://github.com/MuzzammilShah/Road-to-AI/tree/main/docs/assets/images/deepdive-into-llms/full-lecture.png) to view complete lecture drawing board image.**
@@ -272,5 +265,3 @@ Ultimately, we've learnt the 3 main stages:
 - **Import and view the above drawing board on [Excalidraw](https://excalidraw.com/)**
 
 Phew, that was one long lecture. Took me days to cover but it was truly refreshing. As he said again, very existing field to be in at a time like this. *See you on the next one, Happy learning!*
-
-&nbsp;

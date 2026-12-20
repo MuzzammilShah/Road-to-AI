@@ -2,9 +2,8 @@
 title: "Micrograd Functionality"
 ---
 
-----------
+## Example [#example]
 
-Example
 ```
 from micrograd.engine import Value
 
@@ -26,6 +25,8 @@ print(f'{a.grad:.4f}') # prints 138.8338, i.e. the numerical value of dg/da
 print(f'{b.grad:.4f}') # prints 645.5773, i.e. the numerical value of dg/db
 ```
 
+## Building the expression graph [#building-the-expression-graph]
+
 Here what we are doing is we have an expression that we are building, so we have two inputs 'a' and 'b'.
 
 They are -4 and 2. 
@@ -40,6 +41,7 @@ So, we are showing the functionality of Micrograd in some of the operations that
 
 **So micrograd in the background will create that entire mathematical expression (from c to f) \{Therefore acts as that Hidden Layer\}**
 
+## Backpropagation [#backpropagation]
 
 Apart from just doing a Forward Pass, i.e. finding g.
 
@@ -61,12 +63,11 @@ Now this query is important as it tells us: How this a & b is affecting -> g -> 
 
 So lets say, when we nudge the value of a little bit, then the value of g grows a little bit, therefore adjusting the value of that graph; vice versa.
 
-----------------
+## Neural Networks as mathematical expressions [#neural-networks-as-mathematical-expressions]
 
 **Neural Network are just a Mathematical Expression.**
 
 They take the Input data as well as the weights of the nodes -> MATHEMATICAL EXPRESSION -> Output, the predictions (basically a loss function is generated)
-
 
 Now, Backpropagation is just a general term. It doesn't care about NN at all. It only cares about arbitral mathematical equations/expressions.
 
@@ -77,8 +78,6 @@ We just happen to use this machinery/mechanism to train a NN.
 This is such a very basic, atom level expression. So a and b are in scaler level, so only takes one values each.
 
 (IMP) *See this timestamp once- **5:48 to 6:48***
-
-&nbsp;
 
 ---------
 Back to [Master Notes](/NeuralNetworks/Micrograd/notes/A-main-video-lecture-notes/)

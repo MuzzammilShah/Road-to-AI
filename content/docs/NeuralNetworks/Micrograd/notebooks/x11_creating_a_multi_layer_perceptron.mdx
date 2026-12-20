@@ -6,6 +6,8 @@ title: "Creating a MLP"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Micrograd/notebooks/x11_creating_a_multi_layer_perceptron.ipynb" />
 
+## Initial template [#initial-template]
+
 ```python
 from graphviz import Digraph
 
@@ -143,7 +145,7 @@ class Value:
         node._backward()
 ```
 
----------------
+## Creating the Neuron, Layer and MLP [#creating-the-neuron-layer-and-mlp]
 
 ```python
 import random
@@ -190,6 +192,8 @@ n(x)
 [Value(data=0.6731685486278488)]
 ```
 
+## Cleaning up the final output [#cleaning-up-the-final-output]
+
 Now in the final output, we see it in the form of a list right. \
 \
 So just for making this look better, we are adding this one line in the return statement of the layer method where if it is just one value left i.e. if it is the last value, then just return that value directly instead of putting it inside a list.
@@ -235,14 +239,16 @@ n(x)
 Value(data=-0.597277746687069)
 ```
 
-Like that!\
-\
+Like that!
+
+## Graph of the MLP [#graph-of-the-mlp]
+
 Now finally, lets make the graph of this
 
 ```python
 draw_dot(n(x))
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/x11_creating_a_multi_layer_perceptron/cell-11-0.svg" alt="Cell 11 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/x11_creating_a_multi_layer_perceptron/cell-12-0.svg" alt="Cell 12 output" loading="lazy" />
 
 **THAT'S AN ENTIRE MLP THAT WE'VE DEFINED NOW!**

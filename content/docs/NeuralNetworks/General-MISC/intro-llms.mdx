@@ -1,10 +1,11 @@
 ---
 title: "Intro to LLMs"
+icon: MessageSquare
 ---
 
-**Timeline: 7th & 17th-19th March, 2025**
-
---------
+<Callout type="info" title="Timeline">
+7th & 17th-19th March, 2025
+</Callout>
 
 ## LLM Inference [#llm-inference]
 
@@ -26,8 +27,6 @@ Now, running the model is not really a big task, not a lot is required. But the 
 
 Whatever is in the code file i.e. the neural network architecture - the forward pass implementation etc., is all algorithmically understood and so on. But the magic really happens in the parameters. Therefore, how do we obtain them?
 
-&nbsp;
-
 ## LLM Training [#llm-training]
 
 The parameters are obtained through a method called Training. So this step is essentially called 'Model Training'. What we read about before this is called 'Model Inference' where we just run the final model on a Mac or any device of yours. 
@@ -43,8 +42,6 @@ Now, its essential we talk about what a neural network actually is. The most pop
 This may seem like a fairly simple task, but this is one of the best possible assignment for a NN to learn from. Now consider this example, the NN is fed a page from wikipedia on 'Naruto'. It needs to learn everything about Naruto inorder to answer/complete the sentence on it. For example, who are his parents, name of his village, name of his sensei etc. Since it has been trained on all of this, and the user types in the sentence: `Naruto wants to become a _`, the model would know what the next word is and complete it by saying `Hokage` with probably a ~98% match.
 
 ***Fun fact: Till here is were the [GPT-1 implementation](/NeuralNetworks/GPT-1/) was done in the learning path :)***
-
-&nbsp;
 
 ## How do they work? [#how-do-they-work]
 
@@ -76,8 +73,6 @@ So ultimately, you can see LLMs as a inscrutable artifacts. What we mean by that
 
 *I am thinking maybe we can bring in one of chris nolan's quote from TENET here: "Don't try to understand it, feel it." (Not cool for academic situations I know, but I couldn't help myself lol)*
 
-&nbsp;
-
 ## Finetuning into an Assistant [#finetuning-into-an-assistant]
 
 The above process was just the first step of training called the 'pre-training'. Now comes the second step is called 'finetuning'.
@@ -90,11 +85,7 @@ Therefore if you look at it, in the first step it was quantity over quality but 
 
 Now also note that, after having done the fine tuning, if the user asks something which wasn't in the training, the model will still answer as it was trained to be a helpful assistant and must answer in that way. So its still generating a sequence of data but in a more structured/fine tuned way - left to right and then right to bottom when it comes to framing words -> sentences -> paragraphs. In the end you can say its more of a formatting stage as well as it is converting internet data into a more structured helpful assistant like manner.
 
-&nbsp;
-
 ## Summary so far [#summary-so-far]
-
-&nbsp;
 
 <div style={{"textAlign":"center"}}>
     <img src="/assets/images/intro-to-llms/intro-to-llm-summary.png" alt="Summary image" />
@@ -111,9 +102,7 @@ Other ways of fine tuning mentioned in Appendix chapter of the video:
 - RLHF: Reinforcement Learning from Human Feedback (the name prettymuch explains it lol)
 - Leaderboard: Like a chatbot arena, to rate which model performs better
 
-&nbsp;
-
-## INTERLUDE [#interlude]
+## Interlude [#interlude]
 
 So, I have skipped the notes for Part 2 as at the time of watching the video vs at the time it was recorded by sensei, A lot has changed. Infact, a lot of his ideas were also implemented (also goes on to show how brilliant this man actually is)
 
@@ -124,13 +113,11 @@ We can take the cases of some of his points like:
 - 'Thinking Systems' -> Again Deepseek comes into picture here, but with OpenAI's o1 model which was released slightly earlier, where the model would be provided time to think before it answers.
 - 'LLM OS' -> This is something which is not yet achieved at the time of me writing this, but I do know some companies which are on route to achieving this. My personal favorite that I am keeping track of is [Letta AI](https://www.letta.com/), where I first learnt about this :)
 
-&nbsp;
-
 ## LLM Security [#llm-security]
- 
+
 Naturally as every new tech emerges, there will be security challenges. Here are some security related challenges where its like a 'cat-mouse' game as each of these challenges have also been overcome as we'll see.
- 
-### Jailbreaks: [#jailbreaks]
+
+### Jailbreaks [#jailbreaks]
 
 <div style={{"textAlign":"center"}}>
     <img src="/assets/images/intro-to-llms/jailbreaks-examples.png" alt="Summary image" />
@@ -140,8 +127,8 @@ Naturally as every new tech emerges, there will be security challenges. Here are
 2.	The query being changed into its 'Base64 encoding' equivalent. Why this works is because it was only trained to refuse queries written in english, so it could be broken when provided in different language (real time example with claude)
 3.	Providing your direct query and adding a 'Universal Transferable Suffix' - which is a chunk of random words carefully fine-tuned and can be appended to a prompt to jailbreak the model.
 4.	The 'Scary panda' image - if you look closely it contains random noise, but when added with your dangerous prompt it jailbreaks the model as we are providing random noises to it.
- 
-### Prompt Injection: [#prompt-injection]
+
+### Prompt Injection [#prompt-injection]
 
 <div style={{"textAlign":"center"}}>
     <img src="/assets/images/intro-to-llms/prompt-injections-examples.png" alt="Summary image" />
@@ -150,26 +137,22 @@ Naturally as every new tech emerges, there will be security challenges. Here are
 1.	The attached image contains a very faint text which provides a new instruction and ending up hijacking the model to provide a different response.
 2.	If the website sources itself contain hidden plain texts which ends up injecting a new prompt to the model.
 3.	A google doc containing a prompt injection where it instructs it to pass details of the currently used account by sending a GET request (Real time example in BARD, although google engineers did prevent this. But it can be overcome if the attacker is within the google environment). So in this case the data of the user gets infiltrated to the attacker.
- 
-### Data poisoning / Backdoor attacks: [#data-poisoning-backdoor-attacks]
+
+### Data poisoning / Backdoor attacks [#data-poisoning-backdoor-attacks]
 
 <div style={{"textAlign":"center"}}>
     <img src="/assets/images/intro-to-llms/sleeping-agent.png" alt="Summary image" />
 </div>
 
 "Sleeper agent" attack - Adding a trigger word/phrase which then initiates an undesirable action which the attacker may have planned (This can happen when the attacker has access during the fine-tuning stage of the model. Turns out there also hasn't been any sufficient examples where this works in the pre-training stage, but it is important to be aware of such attacks).
- 
-### Other types of attacks: [#other-types-of-attacks]
+
+### Other types of attacks [#other-types-of-attacks]
 
 Adversarial inputs, Insecure output handling, Data reconstruction, Data extraction & privacy, Denial of service (DoS), Escalation, Watermarking & evasion, Model theft etc. (I haven't yet researched on all of them, but may try to comeback and update them here as I learn anything on it).
-
-&nbsp;
 
 ## LLM Security conclusions [#llm-security-conclusions]
 
 Now, obviously that was scary (at least it was for me). Lucky for us, defences for all of these attacks have been developed, published and incorporated. So many of the above mentioned attacks may not even work anymore as these are patched over time!  But this goes on to show the 'cat and mouse' - 'attack and defence' game that we have been seeing in traditional security, now appearing in LLM security as well.
-
-&nbsp;
 
 ## Lecture resources [#lecture-resources]
 
@@ -177,5 +160,3 @@ Now, obviously that was scary (at least it was for me). Lucky for us, defences f
 
 So still a lot of ongoing work and is a very exiting place to be a part of :)
 *See you on the next one, Happy learning!*
-
-&nbsp;

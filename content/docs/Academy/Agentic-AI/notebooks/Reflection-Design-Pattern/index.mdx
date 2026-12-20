@@ -1,27 +1,28 @@
 ---
-title: "Overview"
+title: "Reflection Design Pattern – Labs"
+sidebarTitle: "About the Labs"
 ---
 
 Labs for Module 2. The theory is in the [Reflection Design Pattern](/Academy/Agentic-AI/notes/2-reflection/) notes.
 
 <Cards>
-  <Card title="Chart Generation: First Run" href="/Academy/Agentic-AI/notebooks/Reflection-Design-Pattern/chart-generation-first-run/">
+  <Card title="Chart Generation · First Run" href="/Academy/Agentic-AI/notebooks/Reflection-Design-Pattern/chart-generation-first-run/">
     Ungraded lab: generate a chart, reflect on it and improve it (with my fix for a failing first attempt).
   </Card>
-  <Card title="Chart Generation: Full Workflow" href="/Academy/Agentic-AI/notebooks/Reflection-Design-Pattern/chart-generation-full-workflow/">
+  <Card title="Chart Generation · Full Workflow" href="/Academy/Agentic-AI/notebooks/Reflection-Design-Pattern/chart-generation-full-workflow/">
     The same lab run end to end as one workflow.
   </Card>
   <Card title="SQL Query Generation" href="/Academy/Agentic-AI/notebooks/Reflection-Design-Pattern/sql-query-generation/">
     Ungraded lab: reflection with external feedback to improve generated SQL queries.
   </Card>
-  <Card title="Graded Assignment" href="/Academy/Agentic-AI/notebooks/Reflection-Design-Pattern/graded-assignment/">
+  <Card title="Graded Lab · Reflective Writing" href="/Academy/Agentic-AI/notebooks/Reflection-Design-Pattern/graded-assignment/">
     Reflection in a research agent: draft, reflect and revise an essay.
   </Card>
 </Cards>
 
 ## My notes and observations [#my-notes-and-observations]
 
-### Chart generation: observation 1 [#chart-generation-observation-1]
+### Chart generation observation 1 [#chart-generation-observation-1]
 
 I had hit an error during the first chart generation where the LLM included one line in the code to merge the date and year, which was causing an issue. But the date column was already formated in the dataframe so this step was unncessary. While I tried to avoid that via prompt, it ended up generating another format of code, which is why I had added an additional line in the v1 chart generation part of the code to specifically comment out that part of the code. 
 
@@ -161,7 +162,7 @@ if match:
     exec(initial_code, exec_globals)
 ```
 
-And that solved the error and the output is visible in [Chart Generation: First Run](/Academy/Agentic-AI/notebooks/Reflection-Design-Pattern/chart-generation-first-run/)! Even the two diagrams have been downloaded and kept:
+And that solved the error and the output is visible in [Chart Generation · First Run](/Academy/Agentic-AI/notebooks/Reflection-Design-Pattern/chart-generation-first-run/)! Even the two diagrams have been downloaded and kept:
 
 ![First run: chart v1](/assets/images/academy/agentic-ai/notebooks/first-execution-chart_v1.png)
 
@@ -175,8 +176,7 @@ Now, the **Interesting obersation** here would be that, when the updated code an
 
 That really did put a smile on my face :D
 
-
-### Chart generation: observation 2 [#chart-generation-observation-2]
+### Chart generation observation 2 [#chart-generation-observation-2]
 
 This was during the execution of the last part of the notebook where it was the workflow as a whole. Now, the example was the same as what was shown in the course lecture, but for some reason the LLM actually ended up generating a good graph the first time itself and the second time, a slightly better one (this time like the one we saw in the lecture). I am not really sure why this behaviour occured but maybe I will comeback to this in the future.
 

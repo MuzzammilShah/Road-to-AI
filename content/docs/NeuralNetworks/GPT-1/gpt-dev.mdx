@@ -1,12 +1,12 @@
 ---
-title: "Notebook Implemented"
+title: "gpt-dev Notebook"
 ---
 
 {/* Generated from notebooks/NeuralNetworks/GPT-1/gpt-dev.ipynb by scripts/convert-notebooks.mjs. Do not edit: edit the notebook and run `npm run notebooks`. */}
 
 <NotebookDownload href="/notebooks/NeuralNetworks/GPT-1/gpt-dev.ipynb" />
 
-### Baseline language modeling and Code setup [#baseline-language-modeling-and-code-setup]
+## Baseline language modeling and Code setup [#baseline-language-modeling-and-code-setup]
 
 [Download the dataset](https://github.com/MuzzammilShah/NeuralNetworks-TransformerModel-1/blob/main/cleaned_dataset.txt) from the implementation repository.
 
@@ -271,7 +271,7 @@ Since we now have our first set of data which we need to feed into our transform
 
 &nbsp;
 
-Okay so the lecture goes on from the 22nd minute to the 34th, there was a lot of quick breakdown of the code since it was already done in the previous videos (i still couldn't get some of the visuals as to why we did what we did, but lets see how this goes). Also right now, the output maybe a little silly, but apparently we will be needing this generate function in the bigram model class later in the end when we want the model to refer the history of the sentences formed (like if we are at one point in a sentence, then need it to keep track of the previous characters generated up until that point).
+Okay so the lecture goes on from the 22nd minute to the 34th, there was a lot of quick breakdown of the code since it was already done in the [previous videos](/NeuralNetworks/Makemore-part1/) (i still couldn't get some of the visuals as to why we did what we did, but lets see how this goes). Also right now, the output maybe a little silly, but apparently we will be needing this generate function in the bigram model class later in the end when we want the model to refer the history of the sentences formed (like if we are at one point in a sentence, then need it to keep track of the previous characters generated up until that point).
 
 ```python
 import torch
@@ -399,9 +399,7 @@ Next what we want to do is that we want the tokens to communicate with each othe
 
 *Note: Added a **[bigram.py](https://github.com/MuzzammilShah/NeuralNetworks-TransformerModel-1/blob/main/bigram.py)** file which is essentially a python script containing all of the above implemented code. You can run it and see the output produced (There are some modifications to it, where if you have CUDA it utilises it and moves the training inputs, models to it etc. Along with knowing which mode your model is in- whether it is train or val. Apparently this isnt that important for a bigram model, but it is good practise)*
 
-----------
-
-### Building the "self-attention" [#building-the-self-attention]
+## Building the "self-attention" [#building-the-self-attention]
 
 From minute 42nd to 58th, sensei explains the mathematical trick to self-attention and he uses three versions to explain it. Essentially it is matrix multiplication of the lower triangle of the matrix.
 
@@ -477,9 +475,7 @@ tensor([[1.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000],
 - "self-attention" just means that the keys and values are produced from the same source as queries. In "cross-attention", the queries still get produced from x, but the keys and values come from some other, external source (e.g. an encoder module)
 - "Scaled" attention additional divides `wei` by 1/sqrt(head_size). This makes it so when input Q,K are unit variance, wei will be unit variance too and Softmax will stay diffuse and not saturate too much. Illustration below
 
-----------
-
-### Building the Transformer [#building-the-transformer]
+## Building the Transformer [#building-the-transformer]
 
 Implementation of the [Tranformer model diagram](https://machinelearningmastery.com/wp-content/uploads/2021/08/attention_research_1.png).
 
@@ -630,5 +626,3 @@ There were some final touch ups done to the code including:
 
 **Final Thoughts:**
 You will notice that the output won't be *too great*, as this is a transformer model trained on a character level, based on just the 6 million characters dataset on Harry Potter novels. Lastly, this is a decoder only transformer model as we see on GPT, So it only generates texts similar to what was fed into it. The additional layer of self attention, cross attention and decoder block haven't been implemented as they served a different purpose while the paper was written (it was written for you can say language translation, as the encoding was to convert from one language to another. The translated language is what we would have seen from the decoder).
-
-----------

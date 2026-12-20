@@ -1,0 +1,62 @@
+---
+title: "Introduction to Software Architecture"
+sidebarTitle: "Introduction"
+icon: Blocks
+---
+
+## System Architecture [#system-architecture]
+
+The structure of our system describes:
+- The intent of our product.
+- The qualities of the product.
+
+The software architecture impacts:
+- Performance and scale of the product.
+- Ease of adding new features.
+- Response to failure or security attack.
+
+Cost of redesign will be significant in terms of time and money, especially when working on a large scale system.
+
+## Definition of Software Architecture [#definition-of-software-architecture]
+
+[1] The software architecture of a system is a high-level description of the system's structure, [2] its different components, and [3] how those components communicate with each other to fulfill the systems' requirements and constraints.
+
+> [1] Its an abstraction that shows us the important components while hiding the implementation details. Therefore, technologies or programming languages are not part of the system architecture but of the implementation instead (a common misconception most engineers have). This is why the decisions about implementation should be delayed to the very end of the design.
+> 
+> [2] The components here are "black box" elements defined by their behavior and APIs. The components themselves be complex systems with their own software architecture design.
+> 
+> [3] Components come together to so what the system must do, which are our requirements. The system does not do what it shouldn't do, which are described in the system the constraints.
+
+## Levels of abstraction [#levels-of-abstraction]
+
+Software architecture can have many different levels of abstraction:
+- Classes/structs
+- Modules/packages/libraries
+- Services (processes/groups of processes)
+
+That gives us an advantage because this more distributed, multiple service approach allows us to architect systems that can:
+- Handle large amounts of requests
+- Process and store very large amounts of data
+- Serve many users every day
+
+Examples of such large scale systems: Ride-sharing, Video-on-demand, Social media, Online video games, Investment Services, Banks etc.
+
+## Why the architecture matters [#why-the-architecture-matters]
+
+If we get the architecture right:
+- We can go from a startup to a multi-billion dollar company and have positive impact on millions of people.
+
+If we get it wrong:
+- We waste months of engineering time building a system that doesn't meet our requirements.
+- Restructuring such a system which wasn't architected correctly is very hard and expensive, therefore the stakes are high.
+
+## Architecture in the Software Development Cycle [#architecture-in-the-software-development-cycle]
+
+Where does Software architecture fit in the overall SDC (Software Development Cycle)?
+
+> So if the SDC is Design -> Implementation -> Testing -> Deployment (And back to start for new feature), Software Architecture essentially comes after the Design and before the Implementation.
+
+## Main challenges of Software Architecture [#main-challenges-of-software-architecture]
+
+- We cannot prove it to be either correct or optimal.
+- So what we can do to guarantee success is to follow Methodical design process, Architectural patterns and Best practices which are industry proven.

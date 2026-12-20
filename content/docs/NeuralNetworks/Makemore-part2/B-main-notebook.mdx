@@ -1,10 +1,12 @@
 ---
-title: "Jupyter Notebook"
+title: "Set B · Notebook"
 ---
 
 {/* Generated from notebooks/NeuralNetworks/Makemore-part2/B-main-notebook.ipynb by scripts/convert-notebooks.mjs. Do not edit: edit the notebook and run `npm run notebooks`. */}
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Makemore-part2/B-main-notebook.ipynb" />
+
+## Starting code [#starting-code]
 
 ```python
 import torch
@@ -77,7 +79,7 @@ loss
 tensor(6.4365)
 ```
 
-------------
+## Implementing the training loop [#implementing-the-training-loop]
 
 ```python
 #Setting up the training of the Neural Net
@@ -123,7 +125,7 @@ tensor(3.6644, grad_fn=<NllLossBackward0>)
 tensor(3.5960, grad_fn=<NllLossBackward0>)
 ```
 
-**Adding mini-batches**
+## Adding mini-batches [#adding-mini-batches]
 
 ```python
 for _ in range(1000):
@@ -154,7 +156,7 @@ print(loss.item())
 2.398618459701538
 ```
 
-**Finding a good learning rate**
+## Finding a good learning rate [#finding-a-good-learning-rate]
 
 ```python
 X.shape, X.dtype, Y.shape, Y.dtype
@@ -230,7 +232,7 @@ plt.plot(lri, lossi)
 [<matplotlib.lines.Line2D at 0x225085e9b40>]
 ```
 
-![Cell 18 output](/notebook-outputs/NeuralNetworks/Makemore-part2/B-main-notebook/cell-18-1.png)
+![Cell 19 output](/notebook-outputs/NeuralNetworks/Makemore-part2/B-main-notebook/cell-19-1.png)
 
 But we would like to see which exponent value is recommended to use, so we'll update the x-axis
 
@@ -281,7 +283,7 @@ plt.plot(lri, lossi)
 [<matplotlib.lines.Line2D at 0x22507dc3850>]
 ```
 
-![Cell 21 output](/notebook-outputs/NeuralNetworks/Makemore-part2/B-main-notebook/cell-21-1.png)
+![Cell 22 output](/notebook-outputs/NeuralNetworks/Makemore-part2/B-main-notebook/cell-22-1.png)
 
 ^Here exp of `-1` is the closest to where the loss is less, so exponent of -1 is 0.1, which was the actual value we had considered anyway
 
@@ -334,6 +336,6 @@ plt.plot(lri, lossi)
 [<matplotlib.lines.Line2D at 0x22507e03700>]
 ```
 
-![Cell 25 output](/notebook-outputs/NeuralNetworks/Makemore-part2/B-main-notebook/cell-25-1.png)
+![Cell 26 output](/notebook-outputs/NeuralNetworks/Makemore-part2/B-main-notebook/cell-26-1.png)
 
 Yeah `0.1` seems fair I guess lol
