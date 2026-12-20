@@ -6,6 +6,8 @@ title: "Manual Gradient Descent Optimization"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Micrograd/notebooks/x14_manual_gradient_descent_optimization.ipynb" />
 
+## Initial template [#initial-template]
+
 ```python
 from graphviz import Digraph
 
@@ -146,7 +148,7 @@ class Value:
         node._backward()
 ```
 
----------------
+## The MLP [#the-mlp]
 
 ```python
 import random
@@ -197,7 +199,7 @@ class MLP:
         return [p for l in self.layers for p in l.parameters()]
 ```
 
--------------
+## The update function [#the-update-function]
 
 Now we are trying to slighly nudge the value in order to reduce the loss
 
@@ -208,9 +210,7 @@ for p in n.parameters():
   p.data += -0.01 * p.grad #The negative sign is to convert any negative value to positive. Therefore increasing the value of the data, therefore decresing the loss
 ```
 
-------------------
-
-------------
+## Forward pass, backward pass and update [#forward-pass-backward-pass-and-update]
 
 Now we follow three steps: Forward pass -> Backward pass -> Update
 
@@ -269,7 +269,7 @@ ypred
  Value(data=-0.16748189979649136)]
 ```
 
------------
+## Putting the entire process together [#putting-the-entire-process-together]
 
 Putting the entire process together in a single function
 
@@ -348,7 +348,7 @@ Value(data=8.0)
 
 If the loss was reduced, then you can `n.parameters` to see what were the values into the NN that caused to get the desired target outputs
 
---------------------------
+## Conclusion [#conclusion]
 
 Okay so the predicted output didn't exactly come as expected 🥲 (The first and last value weren't supposed to be negative lol) \
 \

@@ -36,16 +36,20 @@ const HTML_TAGS = new Set([
   'code',
   'div',
   'em',
+  'h4',
   'hr',
   'i',
   'img',
   'kbd',
+  'li',
+  'ol',
   'p',
   'span',
   'strong',
   'sub',
   'sup',
   'u',
+  'ul',
 ]);
 const VOID_TAGS = new Set(['br', 'hr', 'img']);
 
@@ -344,9 +348,9 @@ export function dropRedundantSpacers(mdx) {
     if (!spacer && !(block.length === 1 && DIVIDER_RE.test(block[0]))) return false;
     const before = blocks[i - 1]?.at(-1);
     const after = blocks[i + 1]?.[0];
-    if (before === undefined || after === undefined) return true;
-    const provided = spacer ? /^(#{2,6} |-{3,}\s*$)/ : /^## /;
-    return provided.test(before) || provided.test(after) || (spacer && SPACER_RE.test(after));
+    if (before === undefined || after === undefined || /^#{2,6} /.test(after)) return true;
+    if (!spacer) return /^## /.test(before) || DIVIDER_RE.test(after);
+    return /^(#{2,6} |-{3,}\s*$)/.test(before) || DIVIDER_RE.test(after) || SPACER_RE.test(after);
   };
   for (let i = blocks.findIndex(redundant); i !== -1; i = blocks.findIndex(redundant)) {
     blocks.splice(i, 1);
@@ -463,6 +467,8 @@ function htmlTagToJsx(tag, ctx) {
     else if (key === 'href') attrs.push(`href="${resolveHref(value, ctx, 'url')}"`);
     else attrs.push(value === undefined ? key : `${key}=${JSON.stringify(value)}`);
   }
+  // A raw heading takes the colour of the page or of the box it is in (readable in dark mode too).
+  if (name === 'h4') delete style.color;
   if (Object.keys(style).length) attrs.push(`style={${JSON.stringify(style)}}`);
   const open = `<${name}${attrs.length ? ` ${attrs.join(' ')}` : ''}`;
   return VOID_TAGS.has(name) ? `${open} />` : `${open}>`;

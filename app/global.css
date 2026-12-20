@@ -232,6 +232,11 @@ html > body[data-scroll-locked] {
   opacity: 1;
 }
 
+/* Coloured note boxes of the course notebooks: everything inside keeps the box's own text colour. */
+.prose div[style*="background"] :is(h4, strong, b, code, li, a) {
+  color: inherit;
+}
+
 /* Markdown output of a notebook cell (scripts/convert-notebooks.mjs), set apart from the prose. */
 .notebook-markdown-output {
   margin-block: 1rem;

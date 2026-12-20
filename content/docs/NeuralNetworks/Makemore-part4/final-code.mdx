@@ -6,6 +6,8 @@ title: "Final Code"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Makemore-part4/final-code.ipynb" />
 
+## Starter code [#starter-code]
+
 ```python
 import torch
 import torch.nn.functional as F
@@ -94,9 +96,7 @@ def cmp(s, dt, t):
   print(f'{s:15s} | exact: {str(ex):5s} | approximate: {str(app):5s} | maxdiff: {maxdiff}')
 ```
 
----------
-
-**FINAL CODE**
+## Final code [#final-code]
 
 [1:50:03](https://youtu.be/q8SA3rM6ckI?si=HV1qfgMFKATlDxk1&t=6603) to 1:54:25 - Putting all of the codes together to form a Neural Net, but by commenting out the `loss.backward()` :)
 
@@ -243,6 +243,8 @@ with torch.no_grad():
 #   cmp(str(tuple(p.shape)), g, p)
 ```
 
+## Calibrating the batch norm [#calibrating-the-batch-norm]
+
 ```python
 # calibrate the batch norm at the end of training
 
@@ -255,6 +257,8 @@ with torch.no_grad():
   bnmean = hpreact.mean(0, keepdim=True)
   bnvar = hpreact.var(0, keepdim=True, unbiased=True)
 ```
+
+## Train and validation loss [#train-and-validation-loss]
 
 ```python
 # evaluate train and val loss
@@ -287,6 +291,8 @@ val 2.1080715656280518
 ```python
 # Okay probably relatively slightly lower but thats cool
 ```
+
+## Sampling from the model [#sampling-from-the-model]
 
 ```python
 # sample from the model

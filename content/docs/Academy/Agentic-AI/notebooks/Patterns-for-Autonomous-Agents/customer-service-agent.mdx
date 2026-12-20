@@ -92,23 +92,23 @@ As you can see above, the schemas of each table are as follows:
 
 <div style={{"border":"1px solid #BFDBFE","borderLeft":"6px solid #3B82F6","background":"#EFF6FF","borderRadius":"6px","padding":"16px","fontFamily":"system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif","lineHeight":"1.6","color":"#1E3A8A"}}>
 
-  \<h4 style="margin-top:0; color:#1E40AF;">Inventory Table (<code>inventory_tbl</code>)\</h4>
-  \<ul>
-    \<li><strong>item_id</strong> (string): Unique product identifier (e.g., SG001).\</li>
-    \<li><strong>name</strong> (string): Style of sunglasses (e.g., Aviator, Round).\</li>
-    \<li><strong>description</strong> (string): Text description of the product.\</li>
-    \<li><strong>quantity_in_stock</strong> (int): Current stock available.\</li>
-    \<li><strong>price</strong> (float): Price in USD.\</li>
-  \</ul>
-  \<h4 style="margin-top:1em; color:#1E40AF;">Transactions Table (<code>transactions_tbl</code>)\</h4>
-  \<ul>
-    \<li><strong>transaction_id</strong> (string): Unique identifier (e.g., TXN001).\</li>
-    \<li><strong>customer_name</strong> (string): Name of the customer, or <code>OPENING_BALANCE</code> for initial entry.\</li>
-    \<li><strong>transaction_summary</strong> (string): Short description of the transaction.\</li>
-    \<li><strong>transaction_amount</strong> (float): Amount of money for this transaction.\</li>
-    \<li><strong>balance_after_transaction</strong> (float): Running balance after applying the transaction.\</li>
-    \<li><strong>timestamp</strong> (string): ISO-8601 formatted date/time of the transaction.\</li>
-  \</ul>
+  <h4 style={{"marginTop":"0"}}>Inventory Table (<code>inventory_tbl</code>)</h4>
+  <ul>
+    <li><strong>item_id</strong> (string): Unique product identifier (e.g., SG001).</li>
+    <li><strong>name</strong> (string): Style of sunglasses (e.g., Aviator, Round).</li>
+    <li><strong>description</strong> (string): Text description of the product.</li>
+    <li><strong>quantity_in_stock</strong> (int): Current stock available.</li>
+    <li><strong>price</strong> (float): Price in USD.</li>
+  </ul>
+  <h4 style={{"marginTop":"1em"}}>Transactions Table (<code>transactions_tbl</code>)</h4>
+  <ul>
+    <li><strong>transaction_id</strong> (string): Unique identifier (e.g., TXN001).</li>
+    <li><strong>customer_name</strong> (string): Name of the customer, or <code>OPENING_BALANCE</code> for initial entry.</li>
+    <li><strong>transaction_summary</strong> (string): Short description of the transaction.</li>
+    <li><strong>transaction_amount</strong> (float): Amount of money for this transaction.</li>
+    <li><strong>balance_after_transaction</strong> (float): Running balance after applying the transaction.</li>
+    <li><strong>timestamp</strong> (string): ISO-8601 formatted date/time of the transaction.</li>
+  </ul>
 </div>
 
 ## Planning with Code Execution [#planning-with-code-execution]
@@ -612,11 +612,11 @@ Use the `customer_service_agent(...)` helper to go from a natural-language reque
 <div style={{"border":"1px solid #93c5fd","borderLeft":"6px solid #3b82f6","background":"#eff6ff","borderRadius":"8px","padding":"14px 16px","color":"#1e3a8a","fontFamily":"system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif"}}>
   🔎 <strong>What does <code>reseed=True</code> do?</strong><br /><br />
   When you call <code>customer_service_agent(..., reseed=True)</code>, the agent <em>re-initializes</em> the demo data before running your prompt:
-  \<ul style="margin:8px 0 0 18px;">
-    \<li><strong>Resets</strong> the <code>inventory_tbl</code> to the default product set.\</li>
-    \<li><strong>Resets</strong> the <code>transactions_tbl</code> to a single opening-balance entry.\</li>
-    \<li>Ensures a <strong>clean, reproducible</strong> run so results aren’t affected by previous tests.\</li>
-  \</ul>
+  <ul style={{"margin":"8px 0 0 18px"}}>
+    <li><strong>Resets</strong> the <code>inventory_tbl</code> to the default product set.</li>
+    <li><strong>Resets</strong> the <code>transactions_tbl</code> to a single opening-balance entry.</li>
+    <li>Ensures a <strong>clean, reproducible</strong> run so results aren’t affected by previous tests.</li>
+  </ul>
   Set <code>reseed=False</code> if you want to <strong>preserve</strong> the current state and continue from prior operations.
 </div>
 

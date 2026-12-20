@@ -6,6 +6,8 @@ title: "Set A · Notebook"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Makemore-part2/A-main-notebook.ipynb" />
 
+## Reading the dataset [#reading-the-dataset]
+
 ```python
 import torch
 import torch.nn.functional as F
@@ -43,6 +45,8 @@ print(itos)
 ```text title="Output"
 {1: 'a', 2: 'b', 3: 'c', 4: 'd', 5: 'e', 6: 'f', 7: 'g', 8: 'h', 9: 'i', 10: 'j', 11: 'k', 12: 'l', 13: 'm', 14: 'n', 15: 'o', 16: 'p', 17: 'q', 18: 'r', 19: 's', 20: 't', 21: 'u', 22: 'v', 23: 'w', 24: 'x', 25: 'y', 26: 'z', 0: '.'}
 ```
+
+## Building the training dataset [#building-the-training-dataset]
 
 ```python
 # build the dataset
@@ -161,6 +165,8 @@ tensor([ 5, 13, 13,  1,  0, 15, 12,  9, 22,  9,  1,  0,  1, 22,  1,  0,  9, 19,
          1,  2,  5, 12, 12,  1,  0, 19, 15, 16,  8,  9,  1,  0])
 ```
 
+## Implementing the embedding lookup table [#implementing-the-embedding-lookup-table]
+
 ```python
 C = torch.rand((27, 2))
 ```
@@ -178,6 +184,8 @@ torch.Size([32, 3, 2])
 (PyTorch indexing is awesome) \
 \
 To index simultaneously all the elements of X, We simply do C[X]
+
+## Implementing the hidden layer [#implementing-the-hidden-layer]
 
 ```python
 W1 = torch.randn((6, 100))
@@ -212,6 +220,8 @@ torch.Size([32, 100])
 
 Hidden layer is now made^
 
+## Implementing the output layer [#implementing-the-output-layer]
+
 ```python
 W2 = torch.randn((100, 27))
 b2 = torch.rand(27)
@@ -245,6 +255,8 @@ prob.shape
 torch.Size([32, 27])
 ```
 
+## Implementing the negative log likelihood loss [#implementing-the-negative-log-likelihood-loss]
+
 ```python
 loss = -prob[torch.arange(32), Y].log().mean()
 loss
@@ -257,7 +269,7 @@ tensor(13.4043)
 We've made the final output layer^ \
 Found the loss function value, which we have to reduce
 
----------------------
+## Summary of the full network [#summary-of-the-full-network]
 
 **Summarising what we've done so far to make this more respectable :)**
 

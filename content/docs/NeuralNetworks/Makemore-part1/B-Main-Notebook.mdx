@@ -6,6 +6,8 @@ title: "Set B · Notebook"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Makemore-part1/B-Main-Notebook.ipynb" />
 
+## Loading the dataset [#loading-the-dataset]
+
 ```python
 words = open('names.txt', 'r').read().splitlines()
 ```
@@ -27,6 +29,8 @@ itos = {i:s for s,i in stoi.items()}
 P = N.float()
 P /= P.sum(1, keepdim=True)
 ```
+
+## Creating the bigram dataset for the neural net [#creating-the-bigram-dataset-for-the-neural-net]
 
 ```python
 #Creating the training set of bigrams (x,y)
@@ -69,6 +73,8 @@ ys
 tensor([ 5, 13, 13,  1,  0])
 ```
 
+## Feeding integers into the neural net [#feeding-integers-into-the-neural-net]
+
 ```python
 #Feeding these examples into a neural network
 import torch.nn.functional as F
@@ -109,7 +115,9 @@ plt.imshow(xenc)
 <matplotlib.image.AxesImage at 0x24c6d3e5ae0>
 ```
 
-![Cell 10 output](/notebook-outputs/NeuralNetworks/Makemore-part1/B-Main-Notebook/cell-10-1.png)
+![Cell 13 output](/notebook-outputs/NeuralNetworks/Makemore-part1/B-Main-Notebook/cell-13-1.png)
+
+## One linear layer of neurons [#one-linear-layer-of-neurons]
 
 ```python
 W = torch.randn((27, 27))   #Generating the weights
@@ -157,6 +165,8 @@ tensor(-0.4458)
 tensor(-0.4458)
 ```
 
+## Transforming the outputs into probabilities [#transforming-the-outputs-into-probabilities]
+
 ```python
 logits = xenc @ W   #log-counts
 counts = logits.exp()   #equivalent to N, as done in A-Main-Notebook
@@ -182,7 +192,7 @@ tensor([[0.0415, 0.0098, 0.0279, 0.0132, 0.0296, 0.1012, 0.1459, 0.0320, 0.0631,
          0.0649, 0.0244, 0.0376, 0.0174, 0.0137, 0.0036, 0.0035, 0.0208, 0.0044]])
 ```
 
--------------
+## Summary [#summary]
 
 ```python
 # SUMMARY ------------------------------>>>>

@@ -2,6 +2,8 @@
 title: "PyTorch Comparison"
 ---
 
+## Tensors in PyTorch [#tensors-in-pytorch]
+
 In PyTorch, everything is defined in Tensors.
 Tensors are just n-dimensional array of scalars.
 
@@ -36,6 +38,8 @@ torch.Tensor([[1,2,3], [4,5,6]])
 torch.Tensor([[1,2,3], [4,5,6]]).shape
 ```
 
+## Datatypes [#datatypes]
+
 Now for the datatype, python by default gives double to its decimal numbers.
 
 But PyTorch gives it only a single precision float i.e. Float32:
@@ -49,10 +53,14 @@ torch.Tensor([2.0]).double().dtype
 ```
 And we get Float64
 
+## Gradients of the leaf nodes [#gradients-of-the-leaf-nodes]
+
 Also, PyTorch assumes that we do not need the gradient values of the leaf nodes, so we manually assign them there - x1.requires_grad = True.
 By default they are set to False (For efficiency reasons)
 
 Now, we have made the variable declarations based on PyTorch.
+
+## Accessing the values [#accessing-the-values]
 
 When we try to access the values individually, they will be stored inside tensor objects
 ```
@@ -64,7 +72,7 @@ In order to remove the tensor wrap, we just add .item() to it
 x2.data.item()
 ```
 
---------
+## Conclusion [#conclusion]
 
 So the idea was to prove that everything we've build till now very much agrees with the PyTorch API syntax. 
 But to also realize that everything will become just for efficient with PyTorch.

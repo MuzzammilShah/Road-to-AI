@@ -6,6 +6,8 @@ title: "Manual Backpropagation-1"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Micrograd/notebooks/4_1_manual_backpropagation_simpleExpression.ipynb" />
 
+## Initial template [#initial-template]
+
 ```python
 class Value:
 
@@ -84,13 +86,13 @@ def draw_dot(root):
 draw_dot(L)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/4_1_manual_backpropagation_simpleExpression/cell-3-0.svg" alt="Cell 3 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/4_1_manual_backpropagation_simpleExpression/cell-4-0.svg" alt="Cell 4 output" loading="lazy" />
 
-----------------------
+## Filling the grad values [#filling-the-grad-values]
 
 **Now, let's start to fill those grad values**
 
---------------
+### Derivative of L wrt L [#derivative-of-l-wrt-l]
 
 **Let's first find the derivative of L w.r.t L**
 
@@ -142,9 +144,9 @@ L.grad = 1.0
 draw_dot(L)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/4_1_manual_backpropagation_simpleExpression/cell-11-0.svg" alt="Cell 11 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/4_1_manual_backpropagation_simpleExpression/cell-12-0.svg" alt="Cell 12 output" loading="lazy" />
 
------------
+### Derivative of L wrt f and d [#derivative-of-l-wrt-f-and-d]
 
 **Now, we find the derivative of L wrt to f and d**
 
@@ -261,4 +263,4 @@ d.grad = -2.0
 draw_dot(L)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/4_1_manual_backpropagation_simpleExpression/cell-20-0.svg" alt="Cell 20 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/4_1_manual_backpropagation_simpleExpression/cell-21-0.svg" alt="Cell 21 output" loading="lazy" />

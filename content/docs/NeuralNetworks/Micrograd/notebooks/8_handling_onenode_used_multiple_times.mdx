@@ -6,6 +6,8 @@ title: "Handling one node used multiple times"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Micrograd/notebooks/8_handling_onenode_used_multiple_times.ipynb" />
 
+## Initial template [#initial-template]
+
 ```python
 from graphviz import Digraph
 
@@ -147,13 +149,13 @@ o.backward()
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/8_handling_onenode_used_multiple_times/cell-6-0.svg" alt="Cell 6 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/8_handling_onenode_used_multiple_times/cell-7-0.svg" alt="Cell 7 output" loading="lazy" />
 
------------------
+## The bug when one node is used multiple times [#the-bug-when-one-node-is-used-multiple-times]
 
 Now, here we have noticed a bug. Which we can see in these following examples
 
-Example 1
+### Example 1 [#example-1]
 
 ```python
 a = Value(3.0, label='a')
@@ -162,7 +164,7 @@ b.backward()
 draw_dot(b)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/8_handling_onenode_used_multiple_times/cell-10-0.svg" alt="Cell 10 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/8_handling_onenode_used_multiple_times/cell-11-0.svg" alt="Cell 11 output" loading="lazy" />
 
 So here, the data value is correct, but the grad value is wrong. \
 \
@@ -172,7 +174,7 @@ In the graph the second arrow is right on top of the first one, so we only see o
 \
 So it seems like one value is stored and when another same one comes, the first one gets over-written, and therefore only one of those values is considered.
 
-Example 2
+### Example 2 [#example-2]
 
 ```python
 a = Value(-2.0, label='a')
@@ -185,7 +187,7 @@ f.backward()
 draw_dot(f)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/8_handling_onenode_used_multiple_times/cell-13-0.svg" alt="Cell 13 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/8_handling_onenode_used_multiple_times/cell-14-0.svg" alt="Cell 14 output" loading="lazy" />
 
 Okay so here, the derivative of f wrt a, b have two more cases: through e and d. \
 \
@@ -197,13 +199,15 @@ a is 3 and b is -2 \
 \
 So if you notice, through e was calculated first and then overwirtten by the calculations through d.
 
-----------------
+## The solution [#the-solution]
 
 So, the solution is simple. We just need to ensure that the gradient values get accumelated if the same variable is used again. \
 \
 (Mathematical explanation or proof will be to use the **Multivariable case rule** of the chain rule.)
 \
 So basically we'll add the new value with the prev added one
+
+### Updating the Value object [#updating-the-value-object]
 
 So, let's update the Value object
 
@@ -271,7 +275,7 @@ class Value:
         node._backward()
 ```
 
-------------
+## Checking the examples again [#checking-the-examples-again]
 
 Now lets check those examples again
 
@@ -282,7 +286,7 @@ b.backward()
 draw_dot(b)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/8_handling_onenode_used_multiple_times/cell-21-0.svg" alt="Cell 21 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/8_handling_onenode_used_multiple_times/cell-22-0.svg" alt="Cell 22 output" loading="lazy" />
 
 ```python
 a = Value(-2.0, label='a')
@@ -295,7 +299,7 @@ f.backward()
 draw_dot(f)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/8_handling_onenode_used_multiple_times/cell-22-0.svg" alt="Cell 22 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/8_handling_onenode_used_multiple_times/cell-23-0.svg" alt="Cell 23 output" loading="lazy" />
 
 And now we've got the correct gradient values! \
 \

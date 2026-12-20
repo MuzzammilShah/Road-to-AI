@@ -6,6 +6,8 @@ title: "Notebook"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Makemore-part5/Main-notebook-part-5.ipynb" />
 
+## Starter code [#starter-code]
+
 ```python
 import torch
 import torch.nn.functional as F
@@ -54,6 +56,8 @@ import random
 random.seed(42)
 random.shuffle(words)
 ```
+
+## Building the dataset [#building-the-dataset]
 
 ```python
 # build the dataset
@@ -115,6 +119,8 @@ for x,y in zip(Xtr[:20], Ytr[:20]):
 .....xav --> i
 ....xavi --> e
 ```
+
+## Layers from Part 3 [#layers-from-part-3]
 
 ```python
 # Near copy paste of the layers we have developed in Part 3
@@ -232,6 +238,8 @@ class Sequential:
 torch.manual_seed(42); # seed rng for reproducibility
 ```
 
+## The network [#the-network]
+
 ```python
 # original network
 # n_embd = 10 # the dimensionality of the character embedding vectors
@@ -266,6 +274,8 @@ for p in parameters:
 ```text title="Output"
 76579
 ```
+
+## Training [#training]
 
 ```python
 # same optimization as last time
@@ -322,6 +332,8 @@ for i in range(max_steps):
  190000/ 200000: 1.8555
 ```
 
+## Plotting the loss [#plotting-the-loss]
+
 ```python
 plt.plot(torch.tensor(lossi).view(-1, 1000).mean(1))
 ```
@@ -330,7 +342,9 @@ plt.plot(torch.tensor(lossi).view(-1, 1000).mean(1))
 [<matplotlib.lines.Line2D at 0x7fb5a03e3b50>]
 ```
 
-![Cell 11 output](/notebook-outputs/NeuralNetworks/Makemore-part5/Main-notebook-part-5/cell-11-1.png)
+![Cell 17 output](/notebook-outputs/NeuralNetworks/Makemore-part5/Main-notebook-part-5/cell-17-1.png)
+
+## Evaluating the loss [#evaluating-the-loss]
 
 ```python
 # put layers into eval mode (needed for batchnorm especially)
@@ -360,13 +374,15 @@ train 1.7690284252166748
 val 1.9936515092849731
 ```
 
-**Performance log**
+## Performance log [#performance-log]
 
 - original (3 character context + 200 hidden neurons, 12K params): train 2.058, val 2.105
 - context: 3 -> 8 (22K params): train 1.918, val 2.027
 - flat -> hierarchical (22K params): train 1.941, val 2.029
 - fix bug in batchnorm: train 1.912, val 2.022
 - scale up the network: n_embd 24, n_hidden 128 (76K params): train 1.769, val 1.993
+
+## Sampling from the model [#sampling-from-the-model]
 
 ```python
 # sample from the model
@@ -413,7 +429,7 @@ aiyan.
 aubreana.
 ```
 
-**Why convolutions? Brief preview/hint**
+## Why convolutions? Brief preview/hint [#why-convolutions-brief-previewhint]
 
 ```python
 for x,y in zip(Xtr[7:15], Ytr[7:15]):

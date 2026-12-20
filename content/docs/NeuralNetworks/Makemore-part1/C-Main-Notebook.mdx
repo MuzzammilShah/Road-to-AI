@@ -6,6 +6,8 @@ title: "Set C · Notebook"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Makemore-part1/C-Main-Notebook.ipynb" />
 
+## Loading the dataset [#loading-the-dataset]
+
 ```python
 words = open('names.txt', 'r').read().splitlines()
 ```
@@ -57,6 +59,8 @@ a .
 #Feeding these examples into a neural network
 import torch.nn.functional as F
 ```
+
+## Optimization [#optimization]
 
 ```python
 #<=========OPTIMIZATION============>
@@ -124,7 +128,7 @@ W.grad
 W.data += -0.1 * W.grad
 ```
 
---------------
+## Performing gradient descent [#performing-gradient-descent]
 
 ```python
 #JUST PUTTING THEM TOGETHER TO PERFORM GRADIENT DESCENT
@@ -167,9 +171,7 @@ W.data += -0.1 * W.grad
 
 Yay, that worked. Noice
 
-----------------
-
-**PUTTING THEM ALL TOGETHER**
+## Putting them all together [#putting-them-all-together]
 
 ```python
 # create the dataset
@@ -240,7 +242,7 @@ for k in range(20):
 
 SO WE ALMOST ACHIEVED A VERY LOW LOSS VALUE. SIMILAR TO THE LOSS VALUE WE CALCULATED IN A-MAIN, WHEN WE TYPED OUR OWN NAME AND SAW HOW IT PERFORMS
 
---------------
+## Sampling from the model [#sampling-from-the-model]
 
 Finally *drumrolls*, we are going to see how sampling from this model produces the outputs (Spoiler alert: it will be the same as how we made the model manually, coz... it is the same model just that we made it using Neural nets)
 

@@ -6,6 +6,8 @@ title: "Backward Function - Each operation"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Micrograd/notebooks/7_0_backward_func_each_operation.ipynb" />
 
+## Initial template [#initial-template]
+
 ```python
 from graphviz import Digraph
 
@@ -83,9 +85,9 @@ class Value:
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_0_backward_func_each_operation/cell-3-0.svg" alt="Cell 3 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_0_backward_func_each_operation/cell-4-0.svg" alt="Cell 4 output" loading="lazy" />
 
-----------
+## Adding the backward function [#adding-the-backward-function]
 
 We'll be adding a 'backward' function to our Value object and then implement its functionality in each of the operation function. \
 \
@@ -163,6 +165,8 @@ n = x1w1x2w2 + b; n.label = 'n'
 o = n.tanh(); o.label = 'o'
 ```
 
+## Calling `_backward` node by node [#calling-backward-node-by-node]
+
 Now, we call the '_backward' function that we have made one by one in order (backwards through the equation/graph) \
 \
 But before we could do that, we have to first set the value of o.grad to 1.0 \
@@ -178,7 +182,7 @@ o.grad = 1.0
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_0_backward_func_each_operation/cell-10-0.svg" alt="Cell 10 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_0_backward_func_each_operation/cell-11-0.svg" alt="Cell 11 output" loading="lazy" />
 
 Now. we go with o
 
@@ -190,7 +194,7 @@ o._backward()
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_0_backward_func_each_operation/cell-13-0.svg" alt="Cell 13 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_0_backward_func_each_operation/cell-14-0.svg" alt="Cell 14 output" loading="lazy" />
 
 Now, from n
 
@@ -202,7 +206,7 @@ n._backward()
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_0_backward_func_each_operation/cell-16-0.svg" alt="Cell 16 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_0_backward_func_each_operation/cell-17-0.svg" alt="Cell 17 output" loading="lazy" />
 
 Now, b is a leaf node so we just leave it there (Another reason why _backward was initiallised to None function, it's because it won't be called for leaf nodes. Therefore we set it to None for them) \
 \
@@ -216,7 +220,7 @@ x1w1x2w2._backward()
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_0_backward_func_each_operation/cell-19-0.svg" alt="Cell 19 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_0_backward_func_each_operation/cell-20-0.svg" alt="Cell 20 output" loading="lazy" />
 
 Now finally, to finding the gradient of the intial values
 
@@ -229,10 +233,8 @@ x2w2._backward()
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_0_backward_func_each_operation/cell-22-0.svg" alt="Cell 22 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/7_0_backward_func_each_operation/cell-23-0.svg" alt="Cell 23 output" loading="lazy" />
 
-----------------
-
-**Final output^**
+## Final output [#final-output]
 
 Hence, we have not only verified the manual backpropagation calculation that we did, but also created funtions directly for each of them!

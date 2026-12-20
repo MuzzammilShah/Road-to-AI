@@ -2,7 +2,8 @@
 title: "Micrograd Functionality"
 ---
 
-Example
+## Example [#example]
+
 ```
 from micrograd.engine import Value
 
@@ -24,6 +25,8 @@ print(f'{a.grad:.4f}') # prints 138.8338, i.e. the numerical value of dg/da
 print(f'{b.grad:.4f}') # prints 645.5773, i.e. the numerical value of dg/db
 ```
 
+## Building the expression graph [#building-the-expression-graph]
+
 Here what we are doing is we have an expression that we are building, so we have two inputs 'a' and 'b'.
 
 They are -4 and 2. 
@@ -37,6 +40,8 @@ So, we are showing the functionality of Micrograd in some of the operations that
 **Therefore, we are building an expression graph \{Hidden Layer\} -> with these two values 'a' and 'b' as an input \{Input Layer\} -> producing an output of 'g' \{Output Layer\}**
 
 **So micrograd in the background will create that entire mathematical expression (from c to f) \{Therefore acts as that Hidden Layer\}**
+
+## Backpropagation [#backpropagation]
 
 Apart from just doing a Forward Pass, i.e. finding g.
 
@@ -58,7 +63,7 @@ Now this query is important as it tells us: How this a & b is affecting -> g -> 
 
 So lets say, when we nudge the value of a little bit, then the value of g grows a little bit, therefore adjusting the value of that graph; vice versa.
 
-----------------
+## Neural Networks as mathematical expressions [#neural-networks-as-mathematical-expressions]
 
 **Neural Network are just a Mathematical Expression.**
 

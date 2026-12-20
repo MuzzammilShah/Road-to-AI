@@ -6,6 +6,8 @@ title: "Optimization Single Step Preview"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Micrograd/notebooks/5_optimization_single_step_preview.ipynb" />
 
+## Initial template [#initial-template]
+
 ```python
 class Value:
 
@@ -94,9 +96,9 @@ b.grad = -4.0
 draw_dot(L)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/5_optimization_single_step_preview/cell-4-0.svg" alt="Cell 4 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/5_optimization_single_step_preview/cell-5-0.svg" alt="Cell 5 output" loading="lazy" />
 
---------------------
+## Nudging the leaf nodes [#nudging-the-leaf-nodes]
 
 Now, we are going to try and nudge the leaf nodes (because those are usually what we have control over. In our example: a,b,c,f) slightly towards the gradient value, to nudge L towards a more positive direction.
 

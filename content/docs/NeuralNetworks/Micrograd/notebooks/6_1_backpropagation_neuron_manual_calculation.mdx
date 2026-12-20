@@ -6,6 +6,8 @@ title: "Backpropagation Neuron - Manual Calculation"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/Micrograd/notebooks/6_1_backpropagation_neuron_manual_calculation.ipynb" />
 
+## Initial template [#initial-template]
+
 ```python
 class Value:
 
@@ -84,11 +86,9 @@ def draw_dot(root):
 draw_dot(L)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_1_backpropagation_neuron_manual_calculation/cell-3-0.svg" alt="Cell 3 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_1_backpropagation_neuron_manual_calculation/cell-4-0.svg" alt="Cell 4 output" loading="lazy" />
 
-------------------
-
-**Implementing the Neuron Mathematical Mode**
+## Implementing the Neuron Mathematical Model [#implementing-the-neuron-mathematical-model]
 
 <img src="https://imgs.search.brave.com/eGlTokdhbINxZOKkAUnAz_Cu-grWMt7LkMKJoi66gdQ/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly9jczIz/MW4uZ2l0aHViLmlv/L2Fzc2V0cy9ubjEv/bmV1cm9uX21vZGVs/LmpwZWc" alt="Neuron Model" loading="lazy" />
 
@@ -122,7 +122,9 @@ n = x1w1x2w2 + b; n.label = 'n'
 draw_dot(n)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_1_backpropagation_neuron_manual_calculation/cell-10-0.svg" alt="Cell 10 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_1_backpropagation_neuron_manual_calculation/cell-11-0.svg" alt="Cell 11 output" loading="lazy" />
+
+## Adding the activation function (tanh) [#adding-the-activation-function-tanh]
 
 Now, we have to get the output i.e. by having the dot product with the activation function.
 
@@ -133,6 +135,8 @@ Now, tanh is a hyperbolic expression. So it doesnt just contain +, -, it also ha
 &nbsp;
 
 <img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/b8dc4c309a551cafc2ce5c883c924ecd87664b0f" alt="tanh equation" loading="lazy" />
+
+### Updating the Value object [#updating-the-value-object]
 
 So now, lets update our Value object
 
@@ -201,11 +205,11 @@ o = n.tanh(); o.label = 'o'
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_1_backpropagation_neuron_manual_calculation/cell-18-0.svg" alt="Cell 18 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_1_backpropagation_neuron_manual_calculation/cell-19-0.svg" alt="Cell 19 output" loading="lazy" />
 
 We have received that output. So now, tanh is our little 'micrograd supported' node here, as an operation :)
 
-------------------
+## Manual backpropagation [#manual-backpropagation]
 
 We'll be doing the manual backpropagation calculation now
 
@@ -227,6 +231,8 @@ n = x1w1x2w2 + b; n.label = 'n'
 o = n.tanh(); o.label = 'o'
 ```
 
+### Derivative of o wrt o [#derivative-of-o-wrt-o]
+
 First we know the derivative of o wrt o will be 1, so
 
 ```python
@@ -237,7 +243,9 @@ o.grad = 1.0
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_1_backpropagation_neuron_manual_calculation/cell-25-0.svg" alt="Cell 25 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_1_backpropagation_neuron_manual_calculation/cell-26-0.svg" alt="Cell 26 output" loading="lazy" />
+
+### Derivative of o wrt n [#derivative-of-o-wrt-n]
 
 Now, for do/dn we need to find the derivative through tanh
 \
@@ -281,7 +289,9 @@ n.grad = 0.5
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_1_backpropagation_neuron_manual_calculation/cell-30-0.svg" alt="Cell 30 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_1_backpropagation_neuron_manual_calculation/cell-31-0.svg" alt="Cell 31 output" loading="lazy" />
+
+### Through the addition nodes [#through-the-addition-nodes]
 
 Here, we know from previous example that, if it is an addition operation, then the derivative just comes as 1. So here the gradient value of n will itself channel out to its child nodes.
 
@@ -294,7 +304,7 @@ x1w1x2w2.grad = 0.5
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_1_backpropagation_neuron_manual_calculation/cell-33-0.svg" alt="Cell 33 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_1_backpropagation_neuron_manual_calculation/cell-34-0.svg" alt="Cell 34 output" loading="lazy" />
 
 Continuing, same we have the '+' operation again. So the grad value of x1w1x2w2 flows onto its child nodes
 
@@ -307,7 +317,9 @@ x2w2.grad = 0.5
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_1_backpropagation_neuron_manual_calculation/cell-36-0.svg" alt="Cell 36 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_1_backpropagation_neuron_manual_calculation/cell-37-0.svg" alt="Cell 37 output" loading="lazy" />
+
+### Through the product nodes [#through-the-product-nodes]
 
 Now, its the product '*' (We have already seen how it interchanges the values) \
 So\
@@ -330,11 +342,11 @@ w2.grad = 1.0
 draw_dot(o)
 ```
 
-<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_1_backpropagation_neuron_manual_calculation/cell-39-0.svg" alt="Cell 39 output" loading="lazy" />
+<img src="/notebook-outputs/NeuralNetworks/Micrograd/notebooks/6_1_backpropagation_neuron_manual_calculation/cell-40-0.svg" alt="Cell 40 output" loading="lazy" />
 
 *P.S. I have edited this file from my local system, I have modified the above cells to the correct value (x1.grad), so in the above node x1, the grad value should display 0.5 not 1.0*
 
------------
+## Role of the weights [#role-of-the-weights]
 
 **Now, here the weights play a huge rule in reducing the loss function value in the end. Therefore, he we can get to know by changing which 'w' we can affect the final output.** \
 \
