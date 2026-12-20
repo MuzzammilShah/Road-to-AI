@@ -222,6 +222,14 @@ html > body[data-scroll-locked] {
   margin-top: 0.5rem;
 }
 
+/* Quotes hold side notes here, so plain text instead of the theme's bold italics in quote marks. */
+.prose :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  color: var(--color-fd-muted-foreground);
+  font-style: normal;
+  font-weight: 400;
+  quotes: none;
+}
+
 /* Links in notes take the section colour on hover (Fumadocs fades them to 80% opacity instead). */
 .prose :where(a:not([data-card])):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
   transition: color 150ms ease;
@@ -233,8 +241,12 @@ html > body[data-scroll-locked] {
 }
 
 /* Coloured note boxes of the course notebooks: text inside keeps the box's own colour. */
-.prose div[style*="background"] :is(h4, strong, b, li, a) {
+.prose div[style*="background"] :is(h4, strong, b, code, li, a) {
   color: inherit;
+}
+
+.prose div[style*="background"] code {
+  background-color: transparent;
 }
 
 /* Markdown output of a notebook cell (scripts/convert-notebooks.mjs), set apart from the prose. */
