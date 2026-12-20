@@ -4,8 +4,6 @@ title: "Bigram Script Breakdown"
 
 Following is a breakdown of the ***[bigram.py](https://github.com/MuzzammilShah/NeuralNetworks-TransformerModel-1/blob/main/bigram.py)*** script added in the implementation repository.
 
-----------
-
 ## 1. Initialisation [#1-initialisation]
 
 ```
@@ -56,8 +54,6 @@ def get_batch(split):
 
 The above codes have the same explanation as in the notebook combined together. Preparation of the dataset, splitting them into train and val. Finally loading batches of data.
 
-&nbsp;
-
 ## 2. `estimate_loss()` Function [#2-estimate_loss-function]
 
 ```
@@ -89,8 +85,6 @@ def estimate_loss():
 - `model.train()`: Switch back to training mode.
 - `return out`: Returns a dictionary with average training and validation loss.
 
-&nbsp;
-
 ## 3. `BigramLanguageModel` Class [#3-bigramlanguagemodel-class]
 
 This is the core model for the character-level bigram model.
@@ -108,8 +102,6 @@ class BigramLanguageModel(nn.Module):
 - `nn.Embedding(vocab_size, vocab_size)`:
     - A lookup table that maps each character (index) to a learnable vector of size `vocab_size`.
     - The model simply learns a direct mapping from each character to the probabilities of the next character.
-
-&nbsp;
 
 ## 4. `forward()` Method [#4-forward-method]
 
@@ -143,8 +135,6 @@ def forward(self, idx, targets=None):
         - `logits`: The raw scores for the next token.
         - `loss`: The loss value (if `targets` were provided).
 
-&nbsp;
-
 ## 5. `generate()` Method [#5-generate-method]
 
 ```
@@ -171,8 +161,6 @@ def generate(self, idx, max_new_tokens):
     - Use `torch.multinomial(probs, num_samples=1)` to sample a token based on probabilities.
     - Append `idx_next` to the sequence.
     - Return the final sequence.
-
-&nbsp;
 
 ## 6. Training Loop [#6-training-loop]
 
@@ -215,8 +203,6 @@ for iter in range(max_iters):
         - `loss.backward()`: Computes gradients.
         - `optimizer.step()`: Updates model weights.
 
-&nbsp;
-
 ## 7. Generating text [#7-generating-text]
 
 ```
@@ -232,10 +218,6 @@ print(decode(m.generate(context, max_new_tokens=500)[0].tolist()))
     Generates 500 tokens from the model.
 - `decode(...)`:
     Converts the generated token sequence back into text.
-
-&nbsp;
-
-----------
 
 ## Final Thoughts [#final-thoughts]
 - This is a simple character-level bigram model, meaning each character prediction is based only on the previous character.

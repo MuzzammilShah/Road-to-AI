@@ -14,7 +14,7 @@
 // - the .ipynb is copied to public/notebooks/<notebook path>.ipynb for the download link
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { convertMarkdown, dropLeadingH1, uniqueSlug } from './lib/mdx.mjs';
+import { convertMarkdown, dropLeadingH1, dropRedundantSpacers, uniqueSlug } from './lib/mdx.mjs';
 import {
   assertAsset,
   CONTENT_DIR,
@@ -102,7 +102,7 @@ for (const src of notebooks) {
   ensureDir(out);
   writeFileSync(
     out,
-    `---\ntitle: ${JSON.stringify(title)}\n---\n\n{/* Generated from notebooks/${src} by scripts/convert-notebooks.mjs. Do not edit: edit the notebook and run \`npm run notebooks\`. */}\n\n<NotebookDownload href="${download}" />\n\n${parts.join('\n\n')}\n`,
+    `---\ntitle: ${JSON.stringify(title)}\n---\n\n{/* Generated from notebooks/${src} by scripts/convert-notebooks.mjs. Do not edit: edit the notebook and run \`npm run notebooks\`. */}\n\n<NotebookDownload href="${download}" />\n\n${dropRedundantSpacers(parts.join('\n\n'))}\n`,
   );
   stats.notebooks++;
 }

@@ -192,6 +192,36 @@ html > body[data-scroll-locked] {
   height: auto;
 }
 
+/*
+ * Dividers: one line under the page title and one under every main heading (`##`, the un-indented TOC
+ * entries), with generous space above each section. Pages need no manual `&nbsp;`/`---` around headings.
+ * Remove `text-transform` + `letter-spacing` for page titles in normal case.
+ */
+.page-title {
+  border-bottom: 1px solid var(--color-fd-border);
+  padding-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.prose :where(h2):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  margin-block: 3.5rem 1.25rem;
+  border-bottom: 1px solid var(--color-fd-border);
+  padding-bottom: 0.5rem;
+}
+
+.prose :where(h3):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  margin-top: 2.25rem;
+}
+
+.prose :where(h2 + h3, h3 + h4) {
+  margin-top: 1rem;
+}
+
+.prose > :where(h2, h3):first-child {
+  margin-top: 0.5rem;
+}
+
 /* Links in notes take the section colour on hover (Fumadocs fades them to 80% opacity instead). */
 .prose :where(a:not([data-card])):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
   transition: color 150ms ease;

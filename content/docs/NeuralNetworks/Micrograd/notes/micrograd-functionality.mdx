@@ -2,8 +2,6 @@
 title: "Micrograd Functionality"
 ---
 
-----------
-
 Example
 ```
 from micrograd.engine import Value
@@ -40,7 +38,6 @@ So, we are showing the functionality of Micrograd in some of the operations that
 
 **So micrograd in the background will create that entire mathematical expression (from c to f) \{Therefore acts as that Hidden Layer\}**
 
-
 Apart from just doing a Forward Pass, i.e. finding g.
 
 We are also going to perform Backpropagation where we find the derivative of g by going backwards from output -> hidden -> input by recursively applying chain of rule (from calculus).
@@ -67,7 +64,6 @@ So lets say, when we nudge the value of a little bit, then the value of g grows 
 
 They take the Input data as well as the weights of the nodes -> MATHEMATICAL EXPRESSION -> Output, the predictions (basically a loss function is generated)
 
-
 Now, Backpropagation is just a general term. It doesn't care about NN at all. It only cares about arbitral mathematical equations/expressions.
 
 We just happen to use this machinery/mechanism to train a NN.
@@ -77,8 +73,6 @@ We just happen to use this machinery/mechanism to train a NN.
 This is such a very basic, atom level expression. So a and b are in scaler level, so only takes one values each.
 
 (IMP) *See this timestamp once- **5:48 to 6:48***
-
-&nbsp;
 
 ---------
 Back to [Master Notes](/NeuralNetworks/Micrograd/notes/A-main-video-lecture-notes/)

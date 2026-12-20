@@ -2,11 +2,9 @@
 title: "Set B · Bigram Neural Net"
 ---
 
-----------
+## Part 2 · Intro to the neural network approach [#part-2-the-neural-network-approach-intro]
 
-## PART 2: the neural network approach: intro [#part-2-the-neural-network-approach-intro]
-
-#### **Timestamp**: [01:02:57](https://www.youtube.com/watch?v=PaCmpygFfXo&t=3777s) [#timestamp-010257]
+#### Timestamp [01:02:57](https://www.youtube.com/watch?v=PaCmpygFfXo&t=3777s) [#timestamp-010257]
 
 (Start from 01:03:40) Now in the first half of this, we arrived at the model doing everything explicitly. We were performing counts and we were normalizing those counts. 
 Now, we'll be doing an alternative approach but the final output will be the same.
@@ -27,11 +25,9 @@ So knowing what character comes next is the bigram, allows us to check what will
 Because we have a loss function and we're gonna minimize it. 
 We're gonna tune the weights, so that the NN is gonna correctly predict the next probability of the next characters.
 
-&nbsp;
-
 ## Creating the bigram dataset for the neural net [#creating-the-bigram-dataset-for-the-neural-net]
 
-#### **Timestamp**: [01:05:26](https://www.youtube.com/watch?v=PaCmpygFfXo&t=3926s) [#timestamp-010526]
+#### Timestamp [01:05:26](https://www.youtube.com/watch?v=PaCmpygFfXo&t=3926s) [#timestamp-010526]
 
 We have created a training dataset. Where we have integer representations of the letter from a word/name.
 ```
@@ -46,11 +42,9 @@ tensor([ 0, 5, 13, 13, 1])
 tensor([ 5, 13, 13, 1, 0])
 ```
 
-&nbsp;
-
 ## Feeding integers into neural nets? one-hot encodings [#feeding-integers-into-neural-nets-one-hot-encodings]
 
-#### **Timestamp**: [01:10:01](https://www.youtube.com/watch?v=PaCmpygFfXo&t=4201s) [#timestamp-011001]
+#### Timestamp [01:10:01](https://www.youtube.com/watch?v=PaCmpygFfXo&t=4201s) [#timestamp-011001]
 
 Now we can't just directly feed those integer values into the NN. As we have seen before, for each neuron we have these certain x values and some weights w which are multiplied to it, so it doesn't really make sense to add directly add those integer values that we found into it.
 
@@ -70,22 +64,18 @@ PyTorch has a 'ONE_HOT' function - [Documentation](https://pytorch.org/docs/stab
 
 - So here we make sure that we type case the dtype of the output encoded vector to float type because by default it is in integer.
 
-&nbsp;
+## The "neural net" as one linear layer of neurons implemented with matrix multiplication [#the-neural-net-one-linear-layer-of-neurons-implemented-with-matrix-multiplication]
 
-## The "neural net": one linear layer of neurons implemented with matrix multiplication [#the-neural-net-one-linear-layer-of-neurons-implemented-with-matrix-multiplication]
-
-#### **Timestamp**: [01:13:53](https://www.youtube.com/watch?v=PaCmpygFfXo&t=4433s) [#timestamp-011353]
+#### Timestamp [01:13:53](https://www.youtube.com/watch?v=PaCmpygFfXo&t=4433s) [#timestamp-011353]
 
 Here we are multiplying the input values to the weights. We are performing matrix multiplication (`@` is used for matrix multiplication in PyTorch)
 `(5, 27) x (27, 27) -> (5, 27)`
 
 We also use `rand()` while generating the weights, which actually follows [normal distribution for selecting the values within a certain range](https://www.scribbr.de/wp-content/uploads/2023/01/standard-normal-distribution-example.webp).
 
-&nbsp;
+## Transforming neural net outputs into probabilities with the softmax [#transforming-neural-net-outputs-into-probabilities-the-softmax]
 
-## Transforming neural net outputs into probabilities: the softmax [#transforming-neural-net-outputs-into-probabilities-the-softmax]
-
-#### **Timestamp**: [01:18:46](https://www.youtube.com/watch?v=PaCmpygFfXo&t=4726s) [#timestamp-011846]
+#### Timestamp [01:18:46](https://www.youtube.com/watch?v=PaCmpygFfXo&t=4726s) [#timestamp-011846]
 
 In this Neural Network, we have the 27 inputs, 27 weights and that's it. We are only going to be doing the w times x.
 
@@ -109,11 +99,9 @@ For the output, we are obviously trying to achieve what we did in A-Main, where 
 
 Now as we tune the weights `W` we can control the probability value coming out. So the aim is to find a good `W` such that the probability distribution is pretty good and the way we measure the "pretty good" is by the loss function.
 
-&nbsp;
-
 ## Summary, preview to next steps, reference to micrograd [#summary-preview-to-next-steps-reference-to-micrograd]
 
-#### **Timestamp**: [01:26:17](https://www.youtube.com/watch?v=PaCmpygFfXo&t=5177s) [#timestamp-012617]
+#### Timestamp [01:26:17](https://www.youtube.com/watch?v=PaCmpygFfXo&t=5177s) [#timestamp-012617]
 
 Did a breakdown of the entire process and Andrej also wrote this piece of code where we see the step by step breakdown of one particular word.
 
@@ -125,5 +113,3 @@ probs = counts / counts.sum(1, keepdims=True) # probabilities for next character
 
 # btw: these 2 lines here are together called a 'softmax'
 ```
-
-&nbsp;

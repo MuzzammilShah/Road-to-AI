@@ -2,23 +2,18 @@
 title: "Set A · Building the MLP"
 ---
 
-----------
-
 ## Introduction [#introduction]
 
-#### **Timestamp**: [00:00:00](https://www.youtube.com/watch?v=TCH_1BHY58I&t=0s) [#timestamp-000000]
+#### Timestamp [00:00:00](https://www.youtube.com/watch?v=TCH_1BHY58I&t=0s) [#timestamp-000000]
 
 In the previous lecture, we had implemented a Bigram character level language model where we took one character and tried to predict the next one. This was all and good if we just wanted to predict two different characters. But we saw that it didn't do very well when we tried to predict words out of it, plus we only implemented a single layer of neuron.
 Now, if we go with the same approach (where we did counts and build a graph matrix), for each character the number of matrix rows and columns will increase i.e. from 27x27 to 27x27x27 and so on. 
 
 So now we will be moving on to another model called MLP (Multi Layer Perceptron).
 
-&nbsp;
+## Bengio et al. 2003 (MLP language model) paper walkthrough [#bengio-et-al-2003-mlp-language-model-paper-walkthrough]
 
-## Bengio et al. 2003 (MLP language model) paper walkthrough. [#bengio-et-al-2003-mlp-language-model-paper-walkthrough]
-
-#### **Timestamp**: [00:01:48](https://www.youtube.com/watch?v=TCH_1BHY58I&t=108s) [#timestamp-000148]
-
+#### Timestamp [00:01:48](https://www.youtube.com/watch?v=TCH_1BHY58I&t=108s) [#timestamp-000148]
 
 Paper Review: (Now this obviously wasn't the first paper to introduce this, but it was definitely the most influential one)
 [Paper Link](https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf)
@@ -33,11 +28,9 @@ They are basically proposing a vector dimensional space (3D Space - You can revi
 
 *Update: Yeah it all makes sense now lol*
 
-&nbsp;
-
 ## (re-)building our training dataset [#re-building-our-training-dataset]
 
-#### **Timestamp**: [00:09:03](https://www.youtube.com/watch?v=TCH_1BHY58I&t=543s) [#timestamp-000903]
+#### Timestamp [00:09:03](https://www.youtube.com/watch?v=TCH_1BHY58I&t=543s) [#timestamp-000903]
 
 We are preparing our dataset. Its the same `name.txt` file we used before. 
 We have made a slight change to how we formatted the dataset (The \< S > and \< E >), so here we are adding a `block size` which represents 'How many characters should we consider for predicting the next one'
@@ -46,11 +39,9 @@ We've used 3 to follow the diagram in the research paper, the 3 different inputs
 
 Prepared the X and Y values.
 
-&nbsp;
-
 ## Implementing the embedding lookup table [#implementing-the-embedding-lookup-table]
 
-#### **Timestamp**: [00:12:19](https://www.youtube.com/watch?v=TCH_1BHY58I&t=739s) [#timestamp-001219]
+#### Timestamp [00:12:19](https://www.youtube.com/watch?v=TCH_1BHY58I&t=739s) [#timestamp-001219]
 
 (Basically showing a broken down alternative way of implementing this, but ultimately the point is to show how simple and direct it is to do indexing in PyTorch)
 
@@ -65,11 +56,9 @@ So, adding that character to the look-up table is called INDEXING. There is also
 
 So long story short, in order to embed all of `X` (our 27 characters in 2 dimension) into `C`, we simply do `C[X]`
 
-&nbsp;
+## Implementing the hidden layer + internals of torch.Tensor (storage, views) [#implementing-the-hidden-layer-internals-of-torchtensor-storage-views]
 
-## Implementing the hidden layer + internals of torch.Tensor: storage, views [#implementing-the-hidden-layer-internals-of-torchtensor-storage-views]
-
-#### **Timestamp**: [00:18:35](https://www.youtube.com/watch?v=TCH_1BHY58I&t=1115s) [#timestamp-001835]
+#### Timestamp [00:18:35](https://www.youtube.com/watch?v=TCH_1BHY58I&t=1115s) [#timestamp-001835]
 
 Now we try to build the hidden layer. Here we consider the size of the embedding layer `C[X].shape` is `torch.Size([32, 3, 2])`
 
@@ -111,14 +100,11 @@ And finally, since this is the hidden tanh layer, we implement that as well, so 
 
 AND THAT'S OUR HIDDEN LAYER!
 
-
 (psst.. fun flashback. In the equation we also have the addition of biases to the weights before matrix multiplying them. W1 is `[6, 100]` and b1 is `100`, so here **broadcasting** is happening! so its `[1, 100]` for b1)
-
-&nbsp;
 
 ## Implementing the output layer [#implementing-the-output-layer]
 
-#### **Timestamp**: [00:29:15](https://www.youtube.com/watch?v=TCH_1BHY58I&t=1755s) [#timestamp-002915]
+#### Timestamp [00:29:15](https://www.youtube.com/watch?v=TCH_1BHY58I&t=1755s) [#timestamp-002915]
 
 Now finally lets implement our final layer. So we assign W2 and b2. So W2 takes the input of 100 neurons from the hidden layer and we need the output as 27 as we have 27 characters and the bias is also set to 27.
 
@@ -134,11 +120,9 @@ logits = h @ W2 + b2
 
 So finally, our output layer (logits) dimension will be `[32, 27]`
 
-&nbsp;
-
 ## Implementing the negative log likelihood loss [#implementing-the-negative-log-likelihood-loss]
 
-#### **Timestamp**: [00:29:53](https://www.youtube.com/watch?v=TCH_1BHY58I&t=1793s) [#timestamp-002953]
+#### Timestamp [00:29:53](https://www.youtube.com/watch?v=TCH_1BHY58I&t=1793s) [#timestamp-002953]
 
 Now as we've seen in the part 1 of makemore, we need to take those logits values and first exponentiate them to get our "fake counts" and then normalize them to get the probability.
 
@@ -167,11 +151,9 @@ loss = -prob[torch.arange(32), Y].log().mean()
 
 So this is the `loss` value that we would like to minimize, so that we can get the network the predict the next character of the sequence correctly.
 
-&nbsp;
-
 ## Summary of the full network [#summary-of-the-full-network]
 
-#### **Timestamp**: [00:32:17](https://www.youtube.com/watch?v=TCH_1BHY58I&t=1937s) [#timestamp-003217]
+#### Timestamp [00:32:17](https://www.youtube.com/watch?v=TCH_1BHY58I&t=1937s) [#timestamp-003217]
 
 Now we're just putting them altogether (To make it more respectable lol)
 
@@ -202,5 +184,3 @@ prob = counts / counts.sum(1, keepdims=True)
 loss = - prob[torch.arange(32), Y].log().mean()
 loss
 ```
-
-&nbsp;

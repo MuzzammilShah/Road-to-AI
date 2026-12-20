@@ -67,7 +67,7 @@ export default async function Page(props: PageProps<'/[...slug]'>) {
       tableOfContent={{ enabled: !page.data.hideToc, style: 'normal' }}
       tableOfContentPopover={{ enabled: !page.data.hideToc, style: 'normal' }}
     >
-      <DocsTitle>{page.data.title}</DocsTitle>
+      <DocsTitle className="page-title">{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
       <DocsBody>
         <MDX

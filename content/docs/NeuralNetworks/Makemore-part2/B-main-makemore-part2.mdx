@@ -2,11 +2,9 @@
 title: "Set B · Training the MLP"
 ---
 
-----------
-
 ## Introducing F.cross_entropy and why [#introducing-fcross_entropy-and-why]
 
-#### **Timestamp**: [00:32:49](https://www.youtube.com/watch?v=TCH_1BHY58I&t=1969s) [#timestamp-003249]
+#### Timestamp [00:32:49](https://www.youtube.com/watch?v=TCH_1BHY58I&t=1969s) [#timestamp-003249]
 
 Now, after finding/calculating the `logits` value, instead of finding its exponent, then its probability distribution and then the negative log likelihood, we directly use PyTorch's `F.cross_entropy()` - it basically does all of those three steps, but is much more efficient.
 
@@ -32,11 +30,9 @@ loss = F.cross_entropy(logits, Y)
 loss
 ```
 
-&nbsp;
-
 ## Implementing the training loop, overfitting one batch [#implementing-the-training-loop-overfitting-one-batch]
 
-#### **Timestamp**: [00:37:56](https://www.youtube.com/watch?v=TCH_1BHY58I&t=2276s) [#timestamp-003756]
+#### Timestamp [00:37:56](https://www.youtube.com/watch?v=TCH_1BHY58I&t=2276s) [#timestamp-003756]
 
 Now we implement the training of the neural net for that set of data (we just took the first five words for now)
 
@@ -64,7 +60,6 @@ Then we update the values
 for p in parameters:
 	p.data += -0.1 * p.grad
 ```
-
 
 Now, we want all of this in a loop, so putting them all together:
 ```
@@ -94,11 +89,9 @@ for p in parameters:
 	p.requires_grad = True
 ```
 
-&nbsp;
-
 ## Training on the full dataset, minibatches [#training-on-the-full-dataset-minibatches]
 
-#### **Timestamp**: [00:41:25](https://www.youtube.com/watch?v=TCH_1BHY58I&t=2485s) [#timestamp-004125]
+#### Timestamp [00:41:25](https://www.youtube.com/watch?v=TCH_1BHY58I&t=2485s) [#timestamp-004125]
 
 First we try to train on the entire dataset, we noticed that the loss was decreasing but there was a fair bit of lag during each step. So the gradient is moving in the right direction but with much larger time and steps.
 
@@ -106,11 +99,9 @@ So we split them into mini batches, and only send those sets of batches for trai
 
 This is a much better practice to follow, as "it is much better to take the approximate gradient and make more steps; then taking the exact gradient with fewer steps."
 
-&nbsp;
-
 ## Finding a good initial learning rate [#finding-a-good-initial-learning-rate]
 
-#### **Timestamp**: [00:45:40](https://www.youtube.com/watch?v=TCH_1BHY58I&t=2740s) [#timestamp-004540]
+#### Timestamp [00:45:40](https://www.youtube.com/watch?v=TCH_1BHY58I&t=2740s) [#timestamp-004540]
 
 So, in the update section we had just randomly guessed a value for the learning rate, we put it as `0.1`. But there is also a way to determine the best possible learning rate.
 
@@ -165,5 +156,3 @@ We kept on training till the loss reduces and once we feel like we were close, w
 So this is not exactly how we do in production, but the process is the same. We decide on a learning rate, train for a while and towards the end we do like a learning rate decay and then finally we get a trained neural net!
 
 (Also, we have surpassed the loss value we got in the bigram model! So we've already made improvements)
-
-&nbsp;

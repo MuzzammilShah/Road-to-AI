@@ -62,7 +62,6 @@ Instead of building this backend from scratch, you’ll be using tools that let 
 | **Pydantic**            | Ensures inputs and outputs are valid |
 | **AISuite tools**       | Bridge between the LLM and the service |
 
-
 ### 3.2 Endpoints [#32-endpoints]
 The service provides several routes that simulate common email actions.  
 Later on, these will be wrapped as tools so the assistant can use them automatically:
@@ -77,7 +76,6 @@ Later on, these will be wrapped as tools so the assistant can use them automatic
 - `PATCH /emails/{id}/unread` → mark an email as unread  
 - `DELETE /emails/{id}` → delete an email by ID  
 - `GET /reset_database` → reset emails to initial state (for testing)  
-
 
 > 💡 **Key idea:** These endpoints act as the “inbox controls.”  
 > In the next steps, you’ll expose them as Python functions (tools) that the LLM can call—turning raw routes into agent actions.
@@ -283,7 +281,7 @@ display_functions.pretty_print_chat_completion(response)
 
 <NotebookHtmlOutput src="/notebook-outputs/Academy/Agentic-AI/notebooks/Tool-Use/email-assistant-workflow/cell-14-0.html" />
 
-### 6.4. Missing tool: `delete_email` [#64-missing-tool-delete_email]
+### 6.4. Missing tool · `delete_email` [#64-missing-tool-delete_email]
 
 What happens if the tool you need isn’t available?  
 
@@ -298,7 +296,6 @@ Since the `delete_email` tool is not registered, the LLM will still attempt to r
     This highlights an important point: <b>the tools you make available directly determine what the agent can do.</b>
   </p>
 </div>
-
 
 **Available tools**
 
@@ -387,7 +384,7 @@ display_functions.pretty_print_chat_completion(response)
 
 <NotebookHtmlOutput src="/notebook-outputs/Academy/Agentic-AI/notebooks/Tool-Use/email-assistant-workflow/cell-18-0.html" />
 
-### 6.5. Targeted action: Delete the “Happy Hour” email [#65-targeted-action-delete-the-happy-hour-email]
+### 6.5. Targeted action · Delete the “Happy Hour” email [#65-targeted-action-delete-the-happy-hour-email]
 
 The test inbox comes preloaded with a message titled **“Happy Hour.”**  Your task is to instruct the agent to locate this message and delete it.
 

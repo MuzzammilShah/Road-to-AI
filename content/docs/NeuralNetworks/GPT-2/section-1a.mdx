@@ -6,15 +6,12 @@ title: "Section 1a · GPT-2 Model"
 
 <NotebookDownload href="/notebooks/NeuralNetworks/GPT-2/section-1a.ipynb" />
 
-----------
-
 > **How to read this section?**
 > - Section Headers (In Bold) to segregate the main categories.
 > - Sub Headers to represent the respective section explained by sensei in the video
 > - The code snippet breakdown: Till that point along with explanation on what was done. The final code snippet is in the `Train.py` file.
 
 ## Introduction [#introduction]
-
 
 We will be reproducing the GPT 2 model that was released by OpenAI based on their paper and the source code released. We will be working on the 124 million parameter model, which was the smallest of the mini-series which was released- So, during each release, mini models are made i.e. from smaller parameters to larger ones. And usually the larger ones end up being THE "GPT Model".
 
@@ -61,8 +58,6 @@ So basically there have been some reshuffling of the order of the layers and the
 - The Norm Layer (layer norm - ln) is added before the Multi-Head attention layer
 
 - One more Norm Layer (layer norm - ln) has been added before the final section of the model i.e. after the self-attention block and before Linear-Softmax layers.
-
-&nbsp;
 
 ## Implementing the GPT-2 nn.Module [#implementing-the-gpt-2-nnmodule]
 
@@ -289,8 +284,6 @@ The Operations that will follow:
 > - **At this stage, RIGHT HERE, RIGHT NOW we have COMPLETED THE GPT 2 IMPLEMENTATION!**. This was the entire setup which was done in less than 100 lines of code in contrast to HuggingFace's 1000.
 > - Now we can go ahead and take all the weights directly from the model we took from HF (thats why we even kept the naming same), set them and then do generation.
 
-&nbsp;
-
 ## Loading the huggingface/GPT-2 parameters [#loading-the-huggingfacegpt-2-parameters]
 
 ```python
@@ -366,8 +359,7 @@ model = GPT.from_pretrained('gpt2')
 print("didn't crash yay!")
 ```
 
-### **Debugging moment, yay! (part 1)** [#debugging-moment-yay-part-1]
-
+### Debugging moment, yay! (part 1) [#debugging-moment-yay-part-1]
 
 After having done that, we tried to run the python script to see if we are able to load the model from HF into our GPT nn.Module successfully. We did in the end! But there were two hiccups we faced on the way, which i wanted to add here to show how the smallest of details matter.
 
@@ -392,9 +384,6 @@ Then we noticed that the transposed values werent matching, they were switched: 
 And upon further debug I saw that in the GPT.__init__() in lm_head i had switched the order of the parameters `self.lm_head = nn.Linear(config.vocab_size, config.n_embd, bias=False)  # ❌ current incorrect`, therefore it was switched: `self.lm_head = nn.Linear(config.n_embd, config.vocab_size, bias=False)`.
 
 *So yeah, that was some fun and "I definetly didnt freak out for a moment" 10 minutes of debugging haha.*
-
-
-&nbsp;
 
 ## Implementing the forward pass to get logits [#implementing-the-forward-pass-to-get-logits]
 
@@ -437,8 +426,6 @@ Next set of codes we are forwarding the positional and token embeddings:
 - Right now, these `logits` are just a softmax away from becoming probabilities.
 
 So, this was the forward pass of our network and we are getting our logits, now we should be able to generate from our model immediately :) (or so i thought haha).
-
-&nbsp;
 
 ## Sampling init, prefix tokens, tokenization [#sampling-init-prefix-tokens-tokenization]
 
@@ -494,8 +481,6 @@ Here, our aim is to set a **prefix tokens** like how we did in section 0, where 
 
 - Finally we are passing it to the CUDA machine. The `x` here in `x = tokens.to("cuda")`, is the index `idx` that goes into the forward pass of the GPT, processes the tokens and produces the `logits` which contains the 9th token i.e. the tokens which were generated/predicted when the prefix text was passed to it.
 
-&nbsp;
-
 ## Sampling loop [#sampling-loop]
 
 Now we will be writing a sampling loop to generate from this model.
@@ -544,8 +529,7 @@ for i in range(num_return_sequences):
 
 Now, we run the python script and see what our model generates!
 
-### **Dubugging moment, yay! (part 2)** [#dubugging-moment-yay-part-2]
-
+### Dubugging moment, yay! (part 2) [#dubugging-moment-yay-part-2]
 
 So, i had faced several issues which i would like to point out. I haven't updated them in this notebook (coz i want to revisit them) but its been updated in the main *train.py* file :)
 
@@ -605,11 +589,7 @@ So, in my `forward`, `lm_head` is not inside `self.transformer` — it's declare
 
 ![Resolved first output](/assets/images/gpt2/fixed-first-run-output.png)
 
-
-
 > **Milestone checkpoint!**
 >
 > - And boom! we have our output from the model!
 > - Everything we've done so far: Imported all the weights, initialised GPT2 (this is the exact openai gpt 2), they can generate sequences and they look sensible. We've obviously provided the weights of the model. The next task is to do this using random numbers and see if we can generate similar or better sequence of characters.
-
-&nbsp;

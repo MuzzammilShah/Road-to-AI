@@ -22,7 +22,6 @@ The evaluation will compare the URLs retrieved by the agent against a **predefin
 
 This allows you to quantify whether the system is pulling information from trustworthy sources, using an **objective, per-example ground truth evaluation**.
 
-
 ### 1.1. Lab overview [#11-lab-overview]
 
 In the video, Andrew showed a case where web search results were of **poor quality**, making it difficult to trust the information retrieved.  
@@ -40,7 +39,6 @@ This evaluation will be implemented as a single function that performs an **obje
 
 *[Image not included: course material, property of DeepLearning.AI.]*  
 
-
 ### 1.2. 🎯 Learning outcomes [#12-learning-outcomes]
 
 You will learn how to:
@@ -49,7 +47,7 @@ You will learn how to:
 * Create an evaluation to verify if your sources come from your **preferred domains**.  
 * Add a **component-level evaluation** to the web search function.
 
-## 2. Setup: Import libraries and load environment [#2-setup-import-libraries-and-load-environment]
+## 2. Setup · Import libraries and load environment [#2-setup-import-libraries-and-load-environment]
 
 As in previous labs, you start by importing the required libraries and initializing your environment.
 
@@ -73,7 +71,7 @@ import utils
 client = Client()
 ```
 
-## 3. Research Step – `find_references` [#3-research-step-find_references]
+## 3. Research Step · `find_references` [#3-research-step-find_references]
 
 In the graded lab, the function you implemented both **searched the web and wrote a draft report** in one step.
 
@@ -139,7 +137,7 @@ utils.print_html(
 
 <NotebookHtmlOutput src="/notebook-outputs/Academy/Agentic-AI/notebooks/Evaluations-and-Error-Analysis/component-level-evals/cell-6-0.html" />
 
-## 4. Evaluation Step – Preferred Domains [#4-evaluation-step-preferred-domains]
+## 4. Evaluation Step · Preferred Domains [#4-evaluation-step-preferred-domains]
 
 Not all sources retrieved by web search are equally reliable.  
 In this lab, we focus on **just one step from the previous graded lab** — the `find_references` research step — and show how to design a **component-level evaluation** that checks whether the returned domains belong to a predefined list of **preferred domains**.  
@@ -148,7 +146,6 @@ This is an example of an **objective evaluation with a clear per-example ground 
 As a reminder from the lecture, recall the two axes of evaluation: along these axes we are working in the **upper-left quadrant** — objective evaluations with explicitly defined ground truth applied at the level of each example.
 
 *[Image not included: course material, property of DeepLearning.AI.]*
-
 
 ### Why component-level evaluations? [#why-component-level-evaluations]
 
