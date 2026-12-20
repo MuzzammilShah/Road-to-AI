@@ -72,6 +72,8 @@ The four current sections, in dropdown order, are `NeuralNetworks/` ("Neural Net
 
 ## 4. Content structure standard
 
+**This is the settled design of the site (December 2026).** New content follows it as it is; change the standard itself only on purpose, and then everywhere at once.
+
 Every section uses the same pattern, so a reader moving between sections always finds things in the same place. Follow it for anything new.
 
 ```
@@ -103,7 +105,7 @@ What it looks like (Neural Networks):
 
 **Rules:**
 1. **One expand is enough.** An opened unit shows its first page, then caps headings with the pages directly under them. No deeper nesting.
-2. **Same headings in every unit, however long the list.** Micrograd's 8 notes and 19 notebooks live in `notes/` and `notebooks/` folders, but its `meta.json` spreads them (`"---Lecture Notes---", "...notes", "---Notebooks---", "...notebooks"`), so the sidebar shows them flat.
+2. **Same headings in every unit, however long the list.** Micrograd's 8 notes and 19 notebooks (in their current order, which is deliberate: Graph Visualisation comes before Value Object) live in `notes/` and `notebooks/` folders, but its `meta.json` spreads them (`"---Lecture Notes---", "...notes", "---Notebooks---", "...notebooks"`), so the sidebar shows them flat.
 3. **A unit with one page is a page, not a folder.** Give it an `icon` in its front matter (Library chapters, Workshop sections, Tokenizer, Academy module 1).
 4. **Titles say what the page is.** Not three "Lecture Notes" in a row: "Set A · Counting Bigrams", "Set A · Notebook", "Exercise 2 · Cross-Entropy", "Graded Lab · Reflective Writing". Separate parts with ` · `, not `:` or `-`. Keep sidebar labels to about 27 characters where you can, or they wrap onto two lines. **No index or chapter numbers in sidebar labels** of Library, Academy and Workshop pages: the order shows the sequence, and the chapter number is in the note at the top of the page.
 5. **Group overview pages** are titled `"<Group> – Overview"` with `sidebarTitle: "Overview"`. **A unit's first page is never titled "Overview".**
@@ -115,18 +117,32 @@ What it looks like (Neural Networks):
 **Headings inside a page** (they build the right-hand table of contents, which indents `##`, `###` and `####`):
 - `##` is a topic, `###` a sub-topic, `####` a point or a timestamp (Micrograd's Master Notes: `##` topic, `####` timestamp; skipping `###` like that is fine).
 - Never `#` (the title is the page's `#`), never `#####` or deeper (use `####` or bold text), never a deeper heading before its parent (no page starting at `###`).
-- **Plain words only**, because headings are also the table of contents: no `**bold**`, no icons, no trailing `:` or `-`. Write "Batch normalization summary" instead of "Batch normalization: summary"; when two parts are needed, use ` · ` ("Set A · Intro") or parentheses. Hyphenated words (GPT-2) are fine. The notebook converter does this to notebook headings by itself.
+- **Plain words only**, because headings are also the table of contents: no `**bold**`, no icons or emoji, no trailing `:` or `-`. Write "Batch normalization summary" instead of "Batch normalization: summary"; when two parts are needed, use ` · ` ("Set A · Intro") or parentheses. Hyphenated words (GPT-2) are fine. The notebook converter does this to notebook headings by itself.
 - Give every content page headings, so its table of contents isn't empty (notebooks too: section 7).
 - Keep every explicit `[#id]`, also when you reword the heading: old links point at them. If a heading must stop being a heading, keep its id on an element, e.g. `<span id="chapter-1" />` (as the Library chapters do).
 - Notebook pages take their headings from the notebook's markdown cells: fix them in the `.ipynb` (only the `source` strings) and re-run `npm run notebooks`.
 
-**Dividers and spacing come from the design; don't add them by hand.** The page title (shown in caps) and every `##` get a line under them and space above them (`.page-title` and `.prose h2` in `app/global.css`). So no `&nbsp;` or `---` around headings, and none at the start or end of a page. The notebook converter drops them.
+**Dividers and spacing come from the design; don't add them by hand:**
+- the **page title** is shown in caps, with **no line** under it (`.page-title` in `app/global.css`);
+- every **`##`** has a line under it and space above it (`.prose h2`); `###` and `####` have no line;
+- every **page ends** with a line above the previous/next links (the `<hr>` in `app/(docs)/[...slug]/page.tsx`).
+
+So no `&nbsp;` or `---` around headings, and none at the start or end of a page. The notebook converter drops them.
 
 **Notes at the top of a page are callouts**, not loose text:
-- `<Callout type="info" title="Timeline">` for when a lecture was studied (the first page of a Neural Networks unit);
+- `<Callout type="info" title="Timeline">` for when a lecture or course was studied (the first page of a Neural Networks unit, a course's overview): `8th - 9th February, 2025`, or `November, 2026 - Present (Ongoing)` while it is running;
 - `<Callout type="info" title="Chapter 7">` with `**Topic:** … | **Date:** …` for a Library chapter;
 - `<Callout type="info" title="Note from the author">` for a personal remark about the page;
-- `<Callout type="warn" title="Work in progress">` (or "Coming soon", "On a hiatus") for anything unfinished, and `title="Credits"` for course material.
+- `<Callout type="warn" title="Work in progress">` (or "Coming soon", "On a hiatus") for anything unfinished, and `title="Credits"` for course material (this one goes at the end of the overview page).
+
+**A course or book overview page** says what it is, with a link to it, who it is by and on which platform, when it was studied, and who owns the material ("Credits"). While it is still running it also has a "Work in progress" callout; when it is finished, remove that callout and complete the dates. Example: `content/docs/Workshop/Software-Architecture/index.mdx`.
+
+**Link every mention of another page.** When a note or notebook refers to another page, notebook, lecture or script ("the previous lecture", "check the Value Object notebook", "`gpt.py`"), make those words a link:
+- in a page: `[Value Object](/NeuralNetworks/Micrograd/notebooks/3-value-object/)`;
+- in a notebook's markdown cell: the full address, `[Value Object notebook](https://docs.muhammedshah.com/NeuralNetworks/Micrograd/notebooks/3-value-object/)`. It also works in the downloaded `.ipynb`, and the converter shortens it, so `check:links` verifies it;
+- a script that isn't on the site: its file on GitHub.
+
+Use the page's sidebar title rather than its file name, and don't link a page to itself.
 
 **Sidebar headings and dividers** are `meta.json` separators: `"---Label---"` renders as a caps heading, `"---[Icon]Label---"` as a caps heading with an icon (groups), `"---"` as a thin line. The caps and the line come from `.sidebar-heading` / `.sidebar-divider` in `app/global.css` (added by the `sidebar-separators` plugin in `lib/source.ts`). Separators never change a URL.
 
@@ -293,7 +309,7 @@ Notebooks are never run by the site. It converts their **saved outputs**, so run
    "NeuralNetworks/GPT-2/section-3.ipynb": "Section 3"
    ```
    Give it a title that says what the notebook is ("Section 3 · Distributed Training", "Set A · Notebook"), not just "Jupyter Notebook" (section 4).
-   Also give the notebook `##` headings in its markdown cells (they become the page's table of contents).
+   Also give the notebook `##` headings in its markdown cells (they become the page's table of contents), and link other pages it mentions by their full address (section 4).
 3. Add `section-3` to `content/docs/NeuralNetworks/GPT-2/meta.json`, under its `"---Notebooks---"` heading. (In Academy, list it in the module's `(module-N)/meta.json` as `"../notebooks/<Lab group>/<name>"`.)
 4. Run `npm run notebooks`. This creates:
    - `content/docs/…/section-3.mdx` (the page);
@@ -398,7 +414,7 @@ Some paragraph.
 Another paragraph.
 ```
 
-Without the empty line above, Markdown turns `---` into an underline for the text before it, making that text a heading. Only use dividers inside a section: titles and `##` headings bring their own (section 4).
+Without the empty line above, Markdown turns `---` into an underline for the text before it, making that text a heading. Only use dividers inside a section: `##` headings and the end of the page bring their own (section 4).
 
 **Links and images:**
 ```mdx
