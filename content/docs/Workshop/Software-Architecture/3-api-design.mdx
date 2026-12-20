@@ -18,10 +18,9 @@ icon: Webhook
 	- Making our operations idempotent
 	- API Pagination
 	- Asynchronous Operations
+
 		If an operation that would take time to provide a result (and it is a genuinely longer run since the response needs it) - the pattern used for these situations is an Asynchronous API. So then the client application receives a response immediately without having to wait for the final result. That response normally includes some form of an identifier that allows- to track the progress/status of the operation and finally receive the final result.
 	- API Versioning
-
-&nbsp;
 
 ## RPC (Remote Procedure Calls) [#rpc-remote-procedure-calls]
 
@@ -40,12 +39,14 @@ I think the attached diagrams best explain RPCs, but also along with these point
 - RPC are used in communication between *two backend systems*.
 - Frameworks that support RPC from frontend clients are less common.
 
-![RPC Diagram 1](/assets/images/workshop/software-architecture/3-api-design/rpc-2.png)
-![RPC Diagram 1](/assets/images/workshop/software-architecture/3-api-design/rpc-3.png)
+![RPC Diagram 2](/assets/images/workshop/software-architecture/3-api-design/rpc-2.png)
+
+![RPC Diagram 3](/assets/images/workshop/software-architecture/3-api-design/rpc-3.png)
 
 - RPC is a perfect choice for:
 	- API provided to a different company instead of an end user app/web page (so the developers of the other(client) company choose how to communicate with our APIs - it can be via whichever language they are comfortable with to communicate with our stub).
-	  ![RPC Diagram 1](/assets/images/workshop/software-architecture/3-api-design/rpc-4.png)
+
+	  ![RPC Diagram 4](/assets/images/workshop/software-architecture/3-api-design/rpc-4.png)
 	- Communication between different component within a large system.
 - RPC approach would not be a good fit:
 	- Where we don't want to abstract the network communication away.
@@ -57,13 +58,13 @@ I think the attached diagrams best explain RPCs, but also along with these point
 
 ### Popular RPC Frameworks and Technologies [#popular-rpc-frameworks-and-technologies]
 
-#### [**gRPC**](https://grpc.io/) [#grpc]
+#### [gRPC](https://grpc.io/) [#grpc]
 
-[_gRPC_](https://grpc.io/) is a modern open source high performance Remote Procedure Call (RPC) framework. It was originally developed by Google in 2015 as the next generation of its own internal RPC infrastructure.
+[_gRPC_](https://grpc.io/) is a modern open source high performance Remote Procedure Call (RPC) framework. It was originally developed by Google in 2015 as the next generation of its own internal RPC infrastructure.
 
-It uses [HTTP/2](https://en.wikipedia.org/wiki/HTTP/2) as its transport protocol and [Protocol Buffers](https://developers.google.com/protocol-buffers) as its **_Interface Description Language.** 
+It uses [HTTP/2](https://en.wikipedia.org/wiki/HTTP/2) as its transport protocol and [Protocol Buffers](https://developers.google.com/protocol-buffers) as its *Interface Description Language*.
 
-gRPC_ currently supports the following languages:
+gRPC currently supports the following languages:
 - [C#](https://grpc.io/docs/languages/csharp/)
 - [C++](https://grpc.io/docs/languages/cpp/)
 - [Dart](https://grpc.io/docs/languages/dart/)
@@ -75,26 +76,24 @@ gRPC_ currently supports the following languages:
 - [PHP](https://grpc.io/docs/languages/php/)
 - [Python](https://grpc.io/docs/languages/python/)
 - [Ruby](https://grpc.io/docs/languages/ruby/)
-  
-#### [**Apache Thrift**](https://thrift.apache.org/) [#apache-thrift]
 
-[Thrift](https://thrift.apache.org/) is a lightweight, language-independent software stack for point-to-point RPC.
+#### [Apache Thrift](https://thrift.apache.org/) [#apache-thrift]
 
-Thrift makes it easy for programs written in different programming languages to share data and call remote procedures since it [supports more than 28 languages](https://github.com/apache/thrift/blob/master/LANGUAGES.md), including C++, Java, Python, Go, Scala, Swift, PHP, Ruby, Perl, C#, JavaScript, Node.js, and other languages.
+[Thrift](https://thrift.apache.org/) is a lightweight, language-independent software stack for point-to-point RPC.
 
-Thrift was created at Facebook for "scalable cross-language services development". It uses its own _Interface Description Language called_ [Thrift interface description language](https://thrift.apache.org/docs/idl).
+Thrift makes it easy for programs written in different programming languages to share data and call remote procedures since it [supports more than 28 languages](https://github.com/apache/thrift/blob/master/LANGUAGES.md), including C++, Java, Python, Go, Scala, Swift, PHP, Ruby, Perl, C#, JavaScript, Node.js, and other languages.
 
-A full tutorial for all the supported languages can be found [here](https://thrift.apache.org/tutorial/).
+Thrift was created at Facebook for "scalable cross-language services development". It uses its own *Interface Description Language* called [Thrift interface description language](https://thrift.apache.org/docs/idl).
 
-#### [**Java Remote Method Invocation (RMI)**](https://docs.oracle.com/javase/tutorial/rmi/) [#java-remote-method-invocation-rmi]
+A full tutorial for all the supported languages can be found [here](https://thrift.apache.org/tutorial/).
+
+#### [Java Remote Method Invocation (RMI)](https://docs.oracle.com/javase/tutorial/rmi/) [#java-remote-method-invocation-rmi]
 
 RPC framework that allows one Java virtual machine to invoke methods on an object running in another Java virtual machine.
 
-RMI uses Java as the _Interface Description Language._ 
+RMI uses Java as the _Interface Description Language._ 
 
-You can find the full tutorial [here](https://docs.oracle.com/javase/tutorial/rmi/).
-
-&nbsp;
+You can find the full tutorial [here](https://docs.oracle.com/javase/tutorial/rmi/).
 
 ## Rest API [#rest-api]
 
@@ -115,7 +114,7 @@ You can find the full tutorial [here](https://docs.oracle.com/javase/tutorial/r
 | Our system is abstracted away from the client through a set of *methods* the client can call. | The *resources* encapsulate different entities in our system.                               |
 | API expansion through adding more *methods*.                                                  | REST API allows the user to manipulate those *resources* through a small number of methods. |
 
-### RPC vs REST API - HATEOAS [#rpc-vs-rest-api-hateoas]
+### RPC vs REST API (HATEOAS) [#rpc-vs-rest-api-hateoas]
 
 - REST API is dynamic in nature.
 - In RPC, the actions the client can take regardless of its state are statically defined ahead of time by IDL.
@@ -156,22 +155,27 @@ Response:
 - Each resource is either:
 	- Simple resource - has a state and can contain one/more sub-resources.
 	- Collection resource - Contains a list of resources of the same type.
-- Example:
-	`http://hammedflix.com/movies`
-	^ Collection resource
-	
-	`http://hammedflix.com/movies/harry-potter-and-the-philosophers-stone`
-	`http://hammedflix.com/movies/harry-potter-and-the-chamber-of-secrets`
-	....
-	`http://hammedflix.com/movies/harry-potter-and-the-deathly-hallows`
-	^ Simple resource of type movie
-	
-	`http://hammedflix.com/movies/harry-potter-and-the-philosophers-stone`
-	^ Simple resource of type movie
-	`http://hammedflix.com/movies/harry-potter-and-the-philosophers-stone/directors`
-	^ Collection resource (or sub-resource)
 
-Best Practices:
+Example:
+
+```text
+http://hammedflix.com/movies
+^ Collection resource
+
+http://hammedflix.com/movies/harry-potter-and-the-philosophers-stone
+http://hammedflix.com/movies/harry-potter-and-the-chamber-of-secrets
+....
+http://hammedflix.com/movies/harry-potter-and-the-deathly-hallows
+^ Simple resource of type movie
+
+http://hammedflix.com/movies/harry-potter-and-the-philosophers-stone
+^ Simple resource of type movie
+http://hammedflix.com/movies/harry-potter-and-the-philosophers-stone/directors
+^ Collection resource (or sub-resource)
+```
+
+**Best Practices:**
+
 - Naming our resources using nouns.
 - Making distinction between collection resources and simple resources (plural and singular).
 - Giving the resources clear and meaningful names (and not keeping it too generic of a name like 'elements', 'entities', 'items', 'instances', 'values' or 'objects').
@@ -193,7 +197,8 @@ Best Practices:
 	- Get/List -> GET
 	- In some situations we define additional custom methods but those are very uncommon.
 
-What HTTP Methods Guarentees:
+**What HTTP Methods Guarantee:**
+
 - GET method is considered safe, so applying it to a resource would not change its state.
 - GET, PUT, DELETE methods are idempotent, so applying them multiple times would result in the same state change as applying them once.
 - GET requests are considered cacheable by default.
@@ -205,24 +210,35 @@ What HTTP Methods Guarentees:
 We will also take the movie streaming service platform as an example.
 
 1. **Identifying Entities**
-	   Users, Movies, Actors and Reviews.
-2. **Mapping Entities to URIs**
-	   `/users`, `/users/{user-id}`
-	   
-	   `/movies`, `movies/{movie-id}`
-	   
-	   `/actors`, `actors/{actor-id}`
-	   
-	   `/movies/{movie-id}/reviews`
-	   `/movies/{movie-id}/reviews/{review-id}`
-3. **Defining Resources Representations**
-	   Best represented via JSON.
-	   Example: GET */movies/\{movie-id\}* -> `{ "movie-info":{"name":"Harry Potter and the Prisoner of Azkaban", "id":"hp-03"}, "links":{"streaming-on":"HammedFlix", "reviews":"/movies/hp-03/reviews", "actors":"movies/hp-03/actors"} }`
-4. **Assigning HTTP Methods to Operations on Resources**
-	   POST `/users` or GET,PUT, DELETE `/users/{user-id}`
 
-### Additional Links [#additional-links]
+	Users, Movies, Actors and Reviews.
+2. **Mapping Entities to URIs**
+
+	- `/users`, `/users/{user-id}`
+	- `/movies`, `/movies/{movie-id}`
+	- `/actors`, `/actors/{actor-id}`
+	- `/movies/{movie-id}/reviews`, `/movies/{movie-id}/reviews/{review-id}`
+
+3. **Defining Resources Representations**
+
+	Best represented via JSON. Example: GET `/movies/{movie-id}`
+
+	```json
+	{
+	  "movie-info": { "name": "Harry Potter and the Prisoner of Azkaban", "id": "hp-03" },
+	  "links": {
+	    "streaming-on": "HammedFlix",
+	    "reviews": "/movies/hp-03/reviews",
+	    "actors": "movies/hp-03/actors"
+	  }
+	}
+	```
+
+4. **Assigning HTTP Methods to Operations on Resources**
+
+	POST `/users` or GET, PUT, DELETE `/users/{user-id}`
+
+## Additional Links [#additional-links]
+
 - [HTTP Methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods)
 - [Roy Thomas Fielding REST DISSERTATION](https://roy.gbiv.com/pubs/dissertation/fielding_dissertation.pdf)
-
-&nbsp;
