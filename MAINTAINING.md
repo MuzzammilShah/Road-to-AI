@@ -103,9 +103,9 @@ What it looks like (Neural Networks):
 
 **Rules:**
 1. **One expand is enough.** An opened unit shows its first page, then caps headings with the pages directly under them. No deeper nesting.
-2. **Exception:** a heading with more than about 6 pages becomes a collapsed sub-folder instead (Micrograd's `notes/` and `notebooks/`).
+2. **Same headings in every unit, however long the list.** Micrograd's 8 notes and 19 notebooks live in `notes/` and `notebooks/` folders, but its `meta.json` spreads them (`"---Lecture Notes---", "...notes", "---Notebooks---", "...notebooks"`), so the sidebar shows them flat.
 3. **A unit with one page is a page, not a folder.** Give it an `icon` in its front matter (Library chapters, Workshop sections, Tokenizer, Academy module 1).
-4. **Titles say what the page is.** Not three "Lecture Notes" in a row: "Set A · Counting Bigrams", "Set A · Notebook", "Exercise 2 · Cross-Entropy", "Graded Lab: Reflective Writing". Keep sidebar labels to about 27 characters where you can, or they wrap onto two lines. Numbered single pages use `sidebarTitle` ("6a · Retrieval Augmented Generation") and keep a plain `title`.
+4. **Titles say what the page is.** Not three "Lecture Notes" in a row: "Set A · Counting Bigrams", "Set A · Notebook", "Exercise 2 · Cross-Entropy", "Graded Lab · Reflective Writing". Separate parts with ` · `, not `:` or `-`. Keep sidebar labels to about 27 characters where you can, or they wrap onto two lines. **No index or chapter numbers in sidebar labels** of Library, Academy and Workshop pages: the order shows the sequence, and the chapter number is in the note at the top of the page.
 5. **Group overview pages** are titled `"<Group> – Overview"` with `sidebarTitle: "Overview"`. **A unit's first page is never titled "Overview".**
 6. **No repeated navigation in page bodies.** Don't add cards or tables that only list what the sidebar already lists. Keep ones that add information (the Neural Networks status table, the Academy lab cards with their one-line descriptions).
 7. **Icons** are Lucide names registered in `sectionIcons` in `lib/sections.tsx` (the build fails with "Unknown icon" otherwise). Unit icons stay neutral; only the section icons in the dropdown carry the section's accent colour.
@@ -115,8 +115,18 @@ What it looks like (Neural Networks):
 **Headings inside a page** (they build the right-hand table of contents, which indents `##`, `###` and `####`):
 - `##` is a topic, `###` a sub-topic, `####` a point or a timestamp (Micrograd's Master Notes: `##` topic, `####` timestamp; skipping `###` like that is fine).
 - Never `#` (the title is the page's `#`), never `#####` or deeper (use `####` or bold text), never a deeper heading before its parent (no page starting at `###`).
-- Keep every explicit `[#id]`: old links point at them. If a heading must stop being a heading, keep its id on an element, e.g. `<span id="chapter-1" />**Chapter 1**` (as the Library chapters do).
+- **Plain words only**, because headings are also the table of contents: no `**bold**`, no icons, no trailing `:` or `-`. Write "Batch normalization summary" instead of "Batch normalization: summary"; when two parts are needed, use ` · ` ("Set A · Intro") or parentheses. Hyphenated words (GPT-2) are fine. The notebook converter does this to notebook headings by itself.
+- Give every content page headings, so its table of contents isn't empty (notebooks too: section 7).
+- Keep every explicit `[#id]`, also when you reword the heading: old links point at them. If a heading must stop being a heading, keep its id on an element, e.g. `<span id="chapter-1" />` (as the Library chapters do).
 - Notebook pages take their headings from the notebook's markdown cells: fix them in the `.ipynb` (only the `source` strings) and re-run `npm run notebooks`.
+
+**Dividers and spacing come from the design; don't add them by hand.** The page title (shown in caps) and every `##` get a line under them and space above them (`.page-title` and `.prose h2` in `app/global.css`). So no `&nbsp;` or `---` around headings, and none at the start or end of a page. The notebook converter drops them.
+
+**Notes at the top of a page are callouts**, not loose text:
+- `<Callout type="info" title="Timeline">` for when a lecture was studied (the first page of a Neural Networks unit);
+- `<Callout type="info" title="Chapter 7">` with `**Topic:** … | **Date:** …` for a Library chapter;
+- `<Callout type="info" title="Note from the author">` for a personal remark about the page;
+- `<Callout type="warn" title="Work in progress">` (or "Coming soon", "On a hiatus") for anything unfinished, and `title="Credits"` for course material.
 
 **Sidebar headings and dividers** are `meta.json` separators: `"---Label---"` renders as a caps heading, `"---[Icon]Label---"` as a caps heading with an icon (groups), `"---"` as a thin line. The caps and the line come from `.sidebar-heading` / `.sidebar-divider` in `app/global.css` (added by the `sidebar-separators` plugin in `lib/source.ts`). Separators never change a URL.
 
@@ -144,9 +154,12 @@ Then list `"<Unit>"` in the section's `meta.json`, under its group's separator.
 ```mdx
 ---
 title: "Finetuning"
-sidebarTitle: "7 · Finetuning"
 icon: SlidersHorizontal
 ---
+
+<Callout type="info" title="Chapter 7">
+**Topic:** Finetuning | **Date:** January, 2027
+</Callout>
 
 ## First topic [#first-topic]
 ```
@@ -168,7 +181,7 @@ and in the section's `meta.json`: `"---[<GroupIcon>]<Book title>---", "...<Book>
 
 ```json
 {
-  "title": "3 · Tool Use",
+  "title": "Tool Use",
   "icon": "Plug",
   "pages": ["../notes/3-tool-use", "---Notebooks---", "../notebooks/Tool-Use/index", "../notebooks/Tool-Use/graded-assignment"]
 }
@@ -183,10 +196,13 @@ Example: a new chapter in the AI Engineering book. A chapter is a single-page un
 ```mdx
 ---
 title: "Finetuning"
-sidebarTitle: "7 · Finetuning"
 icon: SlidersHorizontal
 description: "Optional one-line summary, shown under the title"
 ---
+
+<Callout type="info" title="Chapter 7">
+**Topic:** Finetuning | **Date:** January, 2027
+</Callout>
 
 ## When to finetune [#when-to-finetune]
 
@@ -215,14 +231,14 @@ A new icon must be registered in `sectionIcons` in `lib/sections.tsx` (import it
 | `title` | yes | page heading, browser tab, and the sidebar label unless `sidebarTitle` is set |
 | `description` | no | subtitle under the title, and the page's meta description |
 | `icon` | no | sidebar icon (a Lucide name registered in `sectionIcons` in `lib/sections.tsx`): the `List` icon of each section's "Contents" page, and the icon of a single-page unit. Folder units set `icon` in their `meta.json`; groups put theirs on the separator |
-| `sidebarTitle` | no | shorter label for the sidebar and breadcrumbs, e.g. `"Overview"` while the title is `"AI Engineering – Overview"`, or `"7 · Finetuning"` for a numbered chapter |
+| `sidebarTitle` | no | shorter label for the sidebar and breadcrumbs, e.g. `"Overview"` while the title is `"AI Engineering – Overview"` |
 | `hideToc: true` | no | hides the "On this page" table of contents (for pages without headings) |
 
 ## 6. Add a group: a book, course or series
 
 Example: a second book, `content/docs/Library/Designing-ML-Systems/` (skeleton in section 4).
 
-1. **Group overview:** create `Designing-ML-Systems/index.mdx` with `title: "Designing ML Systems – Overview"`, `sidebarTitle: "Overview"` and a `description`. Write an intro; don't list the chapters again (the sidebar does).
+1. **Group overview:** create `Designing-ML-Systems/index.mdx` with `title: "Designing ML Systems – Overview"`, `sidebarTitle: "Overview"` and a `description`. Write an intro, with a "Work in progress" callout until it is complete; don't list the chapters again (the sidebar does).
 2. **Chapters:** put them in `Designing-ML-Systems/(chapter-notes)/` as single-page units (section 5), with a `meta.json`:
    ```json
    { "title": "Chapter Notes", "pages": ["chapter-1", "chapter-2"] }
@@ -237,7 +253,7 @@ Example: a second book, `content/docs/Library/Designing-ML-Systems/` (skeleton i
 
 **A new series in Neural Networks:** its own separator (`"---[Icon]<Series>---"`) and an overview page (`"<Series> – Overview"`, `sidebarTitle: "Overview"`), then one unit folder per lecture (skeleton in section 4). Zero to Hero lists its units one by one in `NeuralNetworks/meta.json`; bare `"---"` entries divide it into its three parts (language modelling, transformers, talks).
 
-**A new course in Academy:** a folder such as `content/docs/Academy/<Course>/` with `index` ("Overview"), `notes/` and `notebooks/<Lab group>/`, listed in `content/docs/Academy/meta.json` as `"---[Icon]<Course name>---", "...<Course>"`. Group the sidebar **by module**: a module with only notes is a single page (`"notes/1-introduction"` in the course's `meta.json`, with `sidebarTitle: "1 · Introduction"` and an `icon`); a module with labs is a `(module-N)/meta.json` folder that lists `"../notes/N-…"` (its first page, `sidebarTitle: "Lecture Notes"`), then `"---Notebooks---"` and the labs from `notebooks/` (see `Agentic-AI/`). `notes/` and `notebooks/` then need no `meta.json` of their own. Then add a course card to `content/docs/Academy/index.mdx`:
+**A new course in Academy:** a folder such as `content/docs/Academy/<Course>/` with `index` ("Overview"), `notes/` and `notebooks/<Lab group>/`, listed in `content/docs/Academy/meta.json` as `"---[Icon]<Course name>---", "...<Course>"`. Group the sidebar **by module**: a module with only notes is a single page (`"notes/1-introduction"` in the course's `meta.json`, with `sidebarTitle: "Introduction"` and an `icon`); a module with labs is a `(module-N)/meta.json` folder that lists `"../notes/N-…"` (its first page, `sidebarTitle: "Lecture Notes"`), then `"---Notebooks---"` and the labs from `notebooks/` (see `Agentic-AI/`). `notes/` and `notebooks/` then need no `meta.json` of their own. Then add a course card to `content/docs/Academy/index.mdx`:
 
 ```mdx
 <CourseCards>
@@ -277,6 +293,7 @@ Notebooks are never run by the site. It converts their **saved outputs**, so run
    "NeuralNetworks/GPT-2/section-3.ipynb": "Section 3"
    ```
    Give it a title that says what the notebook is ("Section 3 · Distributed Training", "Set A · Notebook"), not just "Jupyter Notebook" (section 4).
+   Also give the notebook `##` headings in its markdown cells (they become the page's table of contents).
 3. Add `section-3` to `content/docs/NeuralNetworks/GPT-2/meta.json`, under its `"---Notebooks---"` heading. (In Academy, list it in the module's `(module-N)/meta.json` as `"../notebooks/<Lab group>/<name>"`.)
 4. Run `npm run notebooks`. This creates:
    - `content/docs/…/section-3.mdx` (the page);
@@ -378,10 +395,10 @@ Some paragraph.
 
 ---
 
-## Next heading
+Another paragraph.
 ```
 
-Without the empty line above, Markdown turns `---` into an underline for the text before it, making that text a heading. Use dividers sparingly; headings already separate sections.
+Without the empty line above, Markdown turns `---` into an underline for the text before it, making that text a heading. Only use dividers inside a section: titles and `##` headings bring their own (section 4).
 
 **Links and images:**
 ```mdx

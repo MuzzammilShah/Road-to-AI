@@ -232,8 +232,8 @@ html > body[data-scroll-locked] {
   opacity: 1;
 }
 
-/* Coloured note boxes of the course notebooks: everything inside keeps the box's own text colour. */
-.prose div[style*="background"] :is(h4, strong, b, code, li, a) {
+/* Coloured note boxes of the course notebooks: text inside keeps the box's own colour. */
+.prose div[style*="background"] :is(h4, strong, b, li, a) {
   color: inherit;
 }
 
