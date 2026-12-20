@@ -6,7 +6,7 @@ title: "Set A · Building the MLP"
 
 #### Timestamp [00:00:00](https://www.youtube.com/watch?v=TCH_1BHY58I&t=0s) [#timestamp-000000]
 
-In the previous lecture, we had implemented a Bigram character level language model where we took one character and tried to predict the next one. This was all and good if we just wanted to predict two different characters. But we saw that it didn't do very well when we tried to predict words out of it, plus we only implemented a single layer of neuron.
+In the [previous lecture](/NeuralNetworks/Makemore-part1/), we had implemented a Bigram character level language model where we took one character and tried to predict the next one. This was all and good if we just wanted to predict two different characters. But we saw that it didn't do very well when we tried to predict words out of it, plus we only implemented a single layer of neuron.
 Now, if we go with the same approach (where we did counts and build a graph matrix), for each character the number of matrix rows and columns will increase i.e. from 27x27 to 27x27x27 and so on. 
 
 So now we will be moving on to another model called MLP (Multi Layer Perceptron).
@@ -124,7 +124,7 @@ So finally, our output layer (logits) dimension will be `[32, 27]`
 
 #### Timestamp [00:29:53](https://www.youtube.com/watch?v=TCH_1BHY58I&t=1793s) [#timestamp-002953]
 
-Now as we've seen in the part 1 of makemore, we need to take those logits values and first exponentiate them to get our "fake counts" and then normalize them to get the probability.
+Now as we've seen in the [part 1 of makemore](/NeuralNetworks/Makemore-part1/), we need to take those logits values and first exponentiate them to get our "fake counts" and then normalize them to get the probability.
 
 ```
 counts = logits.exp()

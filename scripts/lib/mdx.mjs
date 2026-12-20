@@ -305,14 +305,19 @@ function convertInline(line, ctx) {
 }
 
 /**
- * Headings also appear in the table of contents, so they carry no bold, no trailing `:` or `-`, and
- * `·` (the separator of the sidebar titles) instead of `: ` and ` - `. Code spans stay as they are.
+ * Headings also appear in the table of contents, so they carry no bold, no emoji, no trailing `:` or
+ * `-`, and `·` (the separator of the sidebar titles) instead of `: ` and ` - `. Code spans stay as they are.
  */
 export function tidyHeading(text) {
   return text
     .split(/(`+[^`]*?`+)/)
     .map((part, idx) =>
-      idx % 2 === 1 ? part : part.replace(/\*\*/g, '').replace(/\s*:\s+|\s+[-–—]\s+/g, ' · '),
+      idx % 2 === 1
+        ? part
+        : part
+            .replace(/\*\*/g, '')
+            .replace(/(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)\s*/gu, '')
+            .replace(/\s*:\s+|\s+[-–—]\s+/g, ' · '),
     )
     .join('')
     .replace(/[\s:·–—-]+$/, '');
@@ -420,6 +425,12 @@ function convertText(text, ctx, heading = false) {
       }
       return `[${label}](${hold(resolveHref(href, ctx, ctx.markdownBase))}${title})`;
     },
+  );
+
+  // The end of a link whose label is a code span ([`gpt.py`](url)): convertInline split it at the code.
+  out = out.replace(
+    /^\]\(([^)\s]+)\)/,
+    (_, href) => `](${hold(resolveHref(href, ctx, ctx.markdownBase))})`,
   );
 
   // Icon shortcodes.

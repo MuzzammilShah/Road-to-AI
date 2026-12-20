@@ -9,7 +9,7 @@ title: "Section 1a · GPT-2 Model"
 > **How to read this section?**
 > - Section Headers (In Bold) to segregate the main categories.
 > - Sub Headers to represent the respective section explained by sensei in the video
-> - The code snippet breakdown: Till that point along with explanation on what was done. The final code snippet is in the `Train.py` file.
+> - The code snippet breakdown: Till that point along with explanation on what was done. The final code snippet is in the [`train.py`](https://github.com/MuzzammilShah/GPT-TransformerModel-2/blob/main/train.py) file.
 
 ## Introduction [#introduction]
 
@@ -61,7 +61,7 @@ So basically there have been some reshuffling of the order of the layers and the
 
 ## Implementing the GPT-2 nn.Module [#implementing-the-gpt-2-nnmodule]
 
-Now, we will be implementing our `nn.Modules` and we will be using the schema reference of the GPT 2 model which we loaded from HuggingFace in **section 0**, which were:
+Now, we will be implementing our `nn.Modules` and we will be using the schema reference of the GPT 2 model which we loaded from HuggingFace in **[section 0](/NeuralNetworks/GPT-2/section-0/)**, which were:
 
 ![GPT 2 Schema](/assets/images/gpt2/gpt-2-schema.png)
 
@@ -139,7 +139,7 @@ All the initializations have been done based on the schema: (ln_1) `self.ln_1 = 
 
 And as discussed the order of the implementation of the attention, mlp and ln layers are different, which is what we are seeing here. The ln_1 is fed into attn and then ln_2 is fed into mlp. 
 
-*Note: There was another point mentioned here by sensei that, if you look at the diagram, the layer norm of the previous block were fed into the next layer as well, as residuals. But turns out that is not desirable. There we are doing them separately itself. We are also keeping in mind what we learnt in Micrograd, where during backpropagation, the gradients are passed equally across the NN when there is an addition '+' operation.*
+*Note: There was another point mentioned here by sensei that, if you look at the diagram, the layer norm of the previous block were fed into the next layer as well, as residuals. But turns out that is not desirable. There we are doing them separately itself. We are also keeping in mind what we learnt in [Micrograd](/NeuralNetworks/Micrograd/), where during backpropagation, the gradients are passed equally across the NN when there is an addition '+' operation.*
 
 **Attention `self.attn`:**
 
@@ -352,7 +352,7 @@ Also note, the breakdown of `vocab_size` can be understood better once we also f
 
 Okay so here, we dont really have to go for a detailed breakdown of the code. Its the standard one when it comes to loading models.
 
-At the start we load the model from HF as we saw in Section 0, we need to select from one of the model options, creating its own state dict, ignoring the buffers (`.attn.bias`) and finally we transpose some of the weights (something interesting happened here btw) - this part was hard coded by sensei as the usual code was done in tensorflow, so this was modified by him so that it fits our usecase.
+At the start we load the model from HF as we saw in [Section 0](/NeuralNetworks/GPT-2/section-0/), we need to select from one of the model options, creating its own state dict, ignoring the buffers (`.attn.bias`) and finally we transpose some of the weights (something interesting happened here btw) - this part was hard coded by sensei as the usual code was done in tensorflow, so this was modified by him so that it fits our usecase.
 
 ```python
 model = GPT.from_pretrained('gpt2')
@@ -365,7 +365,7 @@ After having done that, we tried to run the python script to see if we are able 
 
 1. `TypeError: descriptor '__init__' of 'super' object needs an argument` in CasualSeltAttention Module. The issue was i had written `super.__init__()` which had to be `super().__init__()`
 
-2. `AssertionError: assert sd_hf[k].shape == sd[k].shape` (Here is where the interesting part happened as i mentioned). So, there was some issue with the values. There were multiple reasons, so inorder to find the root cause, we (we as in, me and chatgpt ofcourse) modified the code given by sensei and printed the values that are actually been passed (his original part of that code is commented in the *train.py* file). Like this:
+2. `AssertionError: assert sd_hf[k].shape == sd[k].shape` (Here is where the interesting part happened as i mentioned). So, there was some issue with the values. There were multiple reasons, so inorder to find the root cause, we (we as in, me and chatgpt ofcourse) modified the code given by sensei and printed the values that are actually been passed (his original part of that code is commented in the *[train.py](https://github.com/MuzzammilShah/GPT-TransformerModel-2/blob/main/train.py)* file). Like this:
 
 ```python
 for k in sd_keys_hf:
@@ -429,7 +429,7 @@ So, this was the forward pass of our network and we are getting our logits, now 
 
 ## Sampling init, prefix tokens, tokenization [#sampling-init-prefix-tokens-tokenization]
 
-So there is just one step left before we start sampling. We are going to do the same setup as we did in section 0 with huggingface, where we load the model, sample 5 times with a token limit of 30 characters. So that is exactly what we are going to do now.
+So there is just one step left before we start sampling. We are going to do the same setup as we did in [section 0](/NeuralNetworks/GPT-2/section-0/) with huggingface, where we load the model, sample 5 times with a token limit of 30 characters. So that is exactly what we are going to do now.
 
 The following code from section 0 is what we are going to write:
 
@@ -469,7 +469,7 @@ tokens = tokens.unsqueeze(0).repeat(num_return_sequences, 1) #(5,8)
 x = tokens.to("cuda")
 ```
 
-Here, our aim is to set a **prefix tokens** like how we did in section 0, where we added the initial line "Hello, I'm a language model,".
+Here, our aim is to set a **prefix tokens** like how we did in [section 0](/NeuralNetworks/GPT-2/section-0/), where we added the initial line "Hello, I'm a language model,".
 
 - We import the tokenizer by openai `import tiktoken` and import the encoder used for gpt2 `enc = tiktoken.get_encoding("gpt2")`
 
@@ -531,7 +531,7 @@ Now, we run the python script and see what our model generates!
 
 ### Dubugging moment, yay! (part 2) [#dubugging-moment-yay-part-2]
 
-So, i had faced several issues which i would like to point out. I haven't updated them in this notebook (coz i want to revisit them) but its been updated in the main *train.py* file :)
+So, i had faced several issues which i would like to point out. I haven't updated them in this notebook (coz i want to revisit them) but its been updated in the main *[train.py](https://github.com/MuzzammilShah/GPT-TransformerModel-2/blob/main/train.py)* file :)
 
 Okay lets start,
 

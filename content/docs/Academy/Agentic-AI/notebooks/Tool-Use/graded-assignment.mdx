@@ -8,7 +8,7 @@ title: "Graded Lab · Research with Tools"
 
 In this lab, you will explore how AI agents can enhance research workflows by leveraging external tools and engaging in critical self-reflection. You'll learn how to build and integrate callable tools—such as web and academic search functions, and connect them to a language model using OpenAI's tool-calling API. Then, you’ll guide the agent to not only generate content but also **reflect** on its own output, improving the quality and depth of the final report. By the end of this lab, you will have implemented a mini agent capable of searching, reasoning, and publishing structured reports in HTML—laying the foundation for more advanced multi-step and autonomous AI systems.
 
-## 🎯 Learning Objectives [#learning-objectives]
+## Learning Objectives [#learning-objectives]
 
 By the end of this lab, you can:
 - Chain steps into a research pipeline (**search → reflection → formatting**).
@@ -528,7 +528,7 @@ unittests.test_convert_report_to_html(convert_report_to_html)
  All tests passed!
 ```
 
-### 🚀 End-to-End Pipeline [#end-to-end-pipeline]
+### End-to-End Pipeline [#end-to-end-pipeline]
 
 Run this cell to execute the full workflow:
 
@@ -692,7 +692,7 @@ References: [Insert updated references in appropriate format]
 
 <NotebookHtmlOutput src="/notebook-outputs/Academy/Agentic-AI/notebooks/Tool-Use/graded-assignment/cell-23-2.html" />
 
-### 📌 “Expected Output” note (for the notebook text cell) [#expected-output-note-for-the-notebook-text-cell]
+### “Expected Output” note (for the notebook text cell) [#expected-output-note-for-the-notebook-text-cell]
 
 - `generate_research_report_with_tools` should return a **non-trivial string** (> 50 chars).
 
@@ -700,7 +700,7 @@ References: [Insert updated references in appropriate format]
 
 - `convert_report_to_html` should return a **string that looks like HTML** (e.g., includes `<html>`, `<h1>`, `<p>`, or closing tags).
 
-## ✅ Wrap-Up [#wrap-up]
+## Wrap-Up [#wrap-up]
 
 You built a mini research agent that can:
 - 🔎 call tools (arXiv + Tavily),

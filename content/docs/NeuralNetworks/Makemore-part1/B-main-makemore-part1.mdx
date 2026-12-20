@@ -89,13 +89,13 @@ It is gonna be the most simplest, *dumest* NN which is just a single linear laye
 
 Now **we are essentially trying to predict the probability of the next occurring character in the input.**
 
-For the output, we are obviously trying to achieve what we did in A-Main, where (that blue matrix table) each cell had a count of the prob of the character to occur next.
+For the output, we are obviously trying to achieve what we did in [A-Main](/NeuralNetworks/Makemore-part1/A-Main-Notebook/), where (that blue matrix table) each cell had a count of the prob of the character to occur next.
 
 - In NN, we cannot output integers. So we will be calculating the **Log Counts (a.k.a. logits)** instead and then **exponentiate** them.
 
 - So when we exponentiate them, the negative value numbers will turn into values \<1 and the positive value numbers will turn into more positive. So now we have values within a specific range.
 
-- Finally, for those values we normalize them to get the probability distributions (As we had done in A-main with `keepdims=True`)
+- Finally, for those values we normalize them to get the probability distributions (As we had done in [A-main](/NeuralNetworks/Makemore-part1/A-Main-Notebook/) with `keepdims=True`)
 
 Now as we tune the weights `W` we can control the probability value coming out. So the aim is to find a good `W` such that the probability distribution is pretty good and the way we measure the "pretty good" is by the loss function.
 

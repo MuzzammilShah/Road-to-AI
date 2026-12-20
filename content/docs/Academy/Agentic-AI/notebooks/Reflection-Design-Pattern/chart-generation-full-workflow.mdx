@@ -36,7 +36,7 @@ Produce a refined version of the plotting code based on reflection insights and 
 
 *[Image not included: course material, property of DeepLearning.AI.]*
 
-### 🎯 1.2. Learning outcome [#12-learning-outcome]
+### 1.2. Learning outcome [#12-learning-outcome]
 
 By the end of this lab, you will have implemented the reflection pattern in code and used it to improve a data visualization.
 
@@ -82,7 +82,7 @@ In this step, you’ll prompt an LLM to write Python code that generates a chart
 The question you’ll ask the model is the same one used in the lecture:  
 **“Create a plot comparing Q1 coffee sales in 2024 and 2025 using the data in coffee_sales.csv.”**
 
-The LLM’s output will be Python code using the **matplotlib** library. Instead of displaying the chart directly, the code will be written between `<execute_python>` tags so it can be extracted and run in later steps. You’ll learn more about these tags in Module 3.
+The LLM’s output will be Python code using the **matplotlib** library. Instead of displaying the chart directly, the code will be written between `<execute_python>` tags so it can be extracted and run in later steps. You’ll learn more about these tags in [Module 3](/Academy/Agentic-AI/notes/3-tool-use/).
 
 ```python
 def generate_chart_code(instruction: str, model: str, out_path_v1: str) -> str:
@@ -147,7 +147,7 @@ Great! You've generated some python code to create a chart!
 
 Notice that the code is wrapped between `<execute_python>` tags. These tags make it easy to automatically extract and run the code in the next step of the workflow.  
 
-You don’t need to worry about the details yet — you’ll learn more about how these tags work in **Module 3**.
+You don’t need to worry about the details yet — you’ll learn more about how these tags work in **[Module 3](/Academy/Agentic-AI/notes/3-tool-use/)**.
 
 ### 3.2. Step 2 · Execute Code and Create Chart [#32-step-2-execute-code-and-create-chart]
 
