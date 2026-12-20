@@ -193,13 +193,12 @@ html > body[data-scroll-locked] {
 }
 
 /*
- * Dividers: one line under the page title and one under every main heading (`##`, the un-indented TOC
- * entries), with generous space above each section. Pages need no manual `&nbsp;`/`---` around headings.
+ * Page titles are in caps, with no line under them. Dividers belong to the main headings (`##`, the
+ * un-indented TOC entries), with generous space above each section, and to the end of the page (the
+ * `<hr>` in app/(docs)/[...slug]/page.tsx). Pages need no manual `&nbsp;`/`---` around headings.
  * Remove `text-transform` + `letter-spacing` for page titles in normal case.
  */
 .page-title {
-  border-bottom: 1px solid var(--color-fd-border);
-  padding-bottom: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
